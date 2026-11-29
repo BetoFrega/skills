@@ -26,17 +26,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Walk main's history oldest first. The commit that first sets a
-          # version is that version's release target, and the previous
-          # version's tag bounds its notes.
+          # version is that version's release target, and the newest
+          # published tag before it bounds its notes.
+          #
+          # GitHub rejects a release created with github.token when the
+          # target commit's workflow files differ from main's, because that
+          # needs the workflows permission. Report such a version and keep
+          # going, so later versions still publish.
+          last=""
           previous=""
+          blocked=""
           for sha in $(git log --first-parent --reverse --format=%H -- .claude-plugin/plugin.json); do
             tag="v$(git show "$sha:.claude-plugin/plugin.json" | jq -r .version)"
-            if [ "$tag" = "$previous" ]; then
+            if [ "$tag" = "$last" ]; then
               continue
             fi
+            last="$tag"
             if ! gh release view "$tag" >/dev/null 2>&1; then
-              gh release create "$tag" --target "$sha" --title "$tag" --generate-notes \
-                ${previous:+--notes-start-tag "$previous"}
+              if ! gh release create "$tag" --target "$sha" --title "$tag" --generate-notes \
+                ${previous:+--notes-start-tag "$previous"}; then
+                echo "::error::Could not publish $tag at $sha. Publish it with a token that has the workflows permission: gh release create $tag --target $sha --title $tag --generate-notes${previous:+ --notes-start-tag $previous}"
+                blocked="$blocked $tag"
+                continue
+              fi
             fi
             previous="$tag"
           done
+          if [ -n "$blocked" ]; then
+            echo "::error::Unpublished versions:$blocked"
+            exit 1
+          fi
