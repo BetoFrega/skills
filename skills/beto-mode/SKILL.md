@@ -10,7 +10,25 @@ authority over decisions and permissions.
 
 Once read, beto-mode stays active for the rest of the session, across every task,
 until the user turns it off. Every turn, before acting, recall its name and what it
-does, then check which principles and routes the new message triggers.
+does, then plan as Plan First says.
+
+## Plan First
+
+Before starting work, and again when a new message changes the task, state a short
+plan, then act on it without waiting for approval:
+
+- the steps, in order;
+- the principles from the index below that the task triggers, each with the step or
+  choice it will shape;
+- the routes the task takes.
+
+`Principles: Pin Behavior Before Changing (step 1, characterize the parser); Keep It
+Lean (step 2, no new option). Routes: tdd, code-review.`
+
+Read each named principle's file before the step it shapes. When a step meets a
+trigger the plan missed, add that principle before continuing. Size the plan to the
+task: one line for a small change. The Signal line then reports which of these
+principles changed a decision.
 
 ## Signal
 
