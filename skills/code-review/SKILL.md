@@ -84,7 +84,9 @@ classification and feature-isolation evidence requirements in full. Require:
 - at most 400 words, ordered by triage classification;
 - only actionable findings introduced or materially exposed by the diff; no praise,
   pass lists, or speculative hardening;
-- findings, `No findings`, or `N/A — <evidence-backed reason>`.
+- findings, `No findings`, or `N/A — <evidence-backed reason>`;
+- with `No findings` for a path, the inputs and data shapes it was checked with,
+  flagging a check that used only one id source or one shape.
 
 For runner, gate, or diagnostic changes, give Spec and Observability reviewers the
 canonical repository command, its effective configuration, and observed output.
@@ -97,6 +99,23 @@ than infer compliance from passing probes.
 Provide all standards and paste the smell baseline in full. Cite file and controlling
 rule for breaches. Smells are judgement calls: name the smell and cite the
 changed hunk.
+
+Follow failure paths. For each changed function, list every early return, `catch`,
+`finally`, `await`, and `yield`
+(`git diff -U0 <fixed-point>...HEAD | grep -nE 'return|catch|finally|await|yield'`),
+and state what each leaves in the store, UI, logs, analytics, and server. Report a
+side effect that still runs after a refusal, data a `catch` drops, and a stale value
+an early return keeps.
+
+Compare siblings. For each new file, hook, helper, type, guard, or `catch`, find the
+nearest sibling (`git ls-files '*<suffix>'`, `git grep -n '<same call>'`) and report
+where the diff departs from it: a hand-written copy of an existing helper, a file
+whose suffix the repository keeps for another kind of code, a guard a sibling path
+doing the same job has and this one lacks (compare them line by line).
+
+Check stale names. For every value, flag, or name the diff changes, grep the touched
+files for comments that still name the old one. For every ordering or lifecycle
+dependency found, require a one-line comment stating it alongside any reorder.
 
 Also paste [Describe what exists now](../writing-for-humans/SKILL.md#describe-what-exists-now)
 in full. Report as findings the commit messages in the reviewed range, and the PR
@@ -116,6 +135,9 @@ Also paste [Keep It Lean](../beto-mode/principles/keep-it-lean.md) and
 what the diff could delete or flatten with the same behavior: duplicates it created,
 leftover scaffolding, dead code, layers with one caller, copied state, and hunks
 larger than the problem needs. Cite the hunk, the rule, and the simpler shape.
+Before recommending a deletion, grep sibling files for the construct; one that two or
+more siblings use, such as typed event names or an explicit interface, is the
+convention, so keep it.
 
 When the diff adds, edits, or removes comments, also paste
 [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md) in
@@ -128,6 +150,11 @@ the fact's destination.
 
 Provide spec path and contents. Find missing/partial requirements, unrequested scope,
 and incorrect apparent compliance; quote or precisely cite the controlling passage.
+
+Treat earlier human review asks on the same files as requirements. Find recent PRs
+with `git log --oneline -n 40 <fixed-point> -- <changed files>`, read the human
+review comments on the last three (`gh api repos/<owner>/<repo>/pulls/<n>/comments`),
+and report each ask this diff repeats the cause of.
 
 ### Performance reviewer
 
@@ -145,7 +172,12 @@ acknowledgement sources.
 Provide the complete repository baseline. Check applicability to runtime behavior,
 failure modes, operational dependencies, or diagnostics. Examine lost failure
 visibility, unusable context/correlation, unsafe data, unbounded cardinality/volume,
-and unverifiable operation. Cite an actual baseline rule for every finding.
+and unverifiable operation. For each new or changed log call, check that the message
+is a constant string with variables only in the context, the context carries the
+entity id and stack, a log that can repeat goes through the repository's existing
+once-only guard, and the `try` block covers only the operation the message names.
+Cite the baseline rule for every finding, or label it a judgement call when the
+baseline is silent.
 
 ### Accessibility reviewer
 

@@ -28,3 +28,12 @@ enforces.
   Call the underlying behavior directly.
 - **Refused Bequest**: an implementation ignores or replaces most inherited behavior.
   Prefer composition over the unsuitable inheritance relationship.
+- **Re-declared Type**: a new union of literals, `string` status, `any`, or
+  `ReturnType<>` restates a type the repository already exports. Derive it with
+  `Pick`, `Exclude`, or the exported enum.
+- **Lossy Default**: a default value turns "unknown" into "none", or a sentinel
+  reaches a renderer. Keep the unknown state distinct.
+- **Absence as Signal**: callers can tell an error apart only by a missing field.
+  Give the error an explicit kind.
+- **Long Parameter List**: a positional list over three parameters. Pass a named
+  object or an existing type.
