@@ -137,7 +137,10 @@ leftover scaffolding, dead code, layers with one caller, copied state, and hunks
 larger than the problem needs. Cite the hunk, the rule, and the simpler shape.
 Before recommending a deletion, grep sibling files for the construct; one that two or
 more siblings use, such as typed event names or an explicit interface, is the
-convention, so keep it.
+convention, so keep it. A deletion that removes a guard, branch, or check changes
+behavior unless a test fails without it: name that test, or report the deletion as a
+behavior change with the input that now takes another path. Report hunks that only
+reformat, reorder, or rename lines the change did not need to touch.
 
 When the diff adds, edits, or removes comments, also paste
 [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md) in

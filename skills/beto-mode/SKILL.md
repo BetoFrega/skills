@@ -140,7 +140,8 @@ in settled decisions or records.
 - Hard bug or performance regression → `diagnosing-bugs`.
 - Stuck, repeated errors, or a consequential diagnosis → `advisory`.
 - Delegating work → `model-selection`; in Claude, spawn delegates as the
-  `beto-frega-skills:beto-agent` subagent.
+  `beto-frega-skills:beto-agent` subagent. Name only principles from the index above
+  in a delegate's brief, and paste any other rule it must follow.
 
 **Review and deliver**
 
