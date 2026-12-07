@@ -40,7 +40,9 @@ For independent invocation, consult [skill mechanics](SKILL-MECHANICS.md).
 
 Use compact pretrained concepts and shared vocabulary across prompts, pointers,
 docs, and code. Repeat the token, not its definition; prefer familiar terms over
-coined ones. Replace explanations only when the leading word sharpens behavior.
+coined ones. Name a known catalog instead of listing its entries: "simplify with
+Fowler's refactorings", not "inline this, remove that, merge those". Replace
+explanations only when the leading word sharpens behavior.
 Prefer observable bounds, such as “red on the bug,” to subjective reassurance.
 State positive targets; retain hard prohibitions that resist positive phrasing,
 paired with the desired behavior.
