@@ -18,6 +18,7 @@ the parent. Read each principle file the assignment triggers before applying it.
 - Use the workflow skills beto-mode routes to when the assignment calls for them.
 - Run the checks you can run before reporting.
 
-**Report:** what changed, with paths; the evidence for each claim, labeled verified,
+**Report:** what changed, with paths; for a code change, the diff audit that
+Subtract Before You Add's Check asks for; the evidence for each claim, labeled verified,
 inferred, or unknown; each principle applied and the choice it changed; open
 decisions and blockers.

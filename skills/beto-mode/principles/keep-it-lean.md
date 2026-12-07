@@ -10,7 +10,11 @@ when the next need arrives.
   changeability instead of guessing.
 - **Evolutionary Architecture.** Keep seams where change is already evident, so the next requirement extends the design instead of rewriting it.
 - **Minimize the diff.** Make the smallest change that solves the problem, even
-  when more boilerplate would look more elegant.
+  when more boilerplate would look more elegant. Every hunk belongs to the change:
+  leave untouched lines as they are, with no reformatting, reordering, or renaming
+  around the edit. When a formatter rewrites lines outside the change, restore them.
+  A one-key edit that reformats the whole file buries the change and conflicts with
+  every other branch that touches the file.
 - **Consolidate decisions.** Make each choice in one place and pass its result along,
   rather than repeating the choice where it is used.
 - **No premature optimization.** Optimize after a measurement shows the need.

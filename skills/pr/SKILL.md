@@ -72,7 +72,8 @@ the action a Feature Blocker still needs.
 
 ## Sections
 
-Keep prose brief, without preambles. Use the user's domain vocabulary from `CONTEXT.md`.
+Keep prose brief, without preambles. Cut every sentence the diff or the Summary's
+view already shows. Use the user's domain vocabulary from `CONTEXT.md`.
 
 ### Summary
 
