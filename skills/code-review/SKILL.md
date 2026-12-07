@@ -74,7 +74,7 @@ omit findings for tooling-enforced rules.
 Read [review-triage](../review-triage/SKILL.md) for classification, follow-up tickets,
 and approval. Use [model-selection](../model-selection/SKILL.md) for each assignment;
 disclose each concrete model, effort, and substitution before or alongside dispatch.
-Run reviewers concurrently within capacity and queue the rest. Give each axis its own reviewer.
+Run reviewers concurrently within capacity and queue the rest.
 
 Give every reviewer the fixed point, exact diff/log commands, changed files,
 repository instructions, and authoritative sources. Paste review-triage's

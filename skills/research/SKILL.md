@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture findings at the configured research location. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: Investigate a question against high-trust primary sources and save findings at the configured research location. Use to research a topic, gather docs or API facts, or delegate reading to a background agent.
 ---
 
 For product discovery, read relevant canonical knowledge through
