@@ -15,16 +15,14 @@ capable, behind the same or a smaller surface than you found.
   drop with the same behavior: helpers with one caller, options and guards no
   current path uses, tests whose failure another test already catches, comments
   that restate the code or tell the history of the work, and lines a formatter
-  changed outside the edit. Delete the marked lines. The diff is ready for review
-  when the marked lines left are fewer than 10% of its added lines: a diff that
-  adds 200 lines keeps at most 19. Deleting a guard, branch, or check changes
-  behavior unless a test fails without it: apply Pin Behavior Before Changing first,
-  and keep the guard when its reason still holds.
+  changed outside the edit. Delete every marked line; the diff is ready for review
+  when none is left. Deleting a guard, branch, or check changes behavior unless a
+  test fails without it: apply Pin Behavior Before Changing first, and keep the
+  guard when its reason still holds.
 - Cut before you polish. Reach the minimum before investing in quality.
 - Design for observed usage.
 - Simplify instructions as well as code: remove redundant rules, excessive templates,
   and stub references with no novel content.
 
-**Check:** before review, the report gives the diff's added lines, the marked lines
-left (fewer than 10% of the added lines), and the test that fails without each
-deleted guard, branch, or check.
+**Check:** before review, the report states that the audit left no marked line and
+names the test that fails without each deleted guard, branch, or check.
