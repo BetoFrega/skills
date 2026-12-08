@@ -17,9 +17,9 @@ installed entries. Preserve unrelated instructions.
    Reconcile approved changes in place without duplicates; retain equivalent policy.
    Remove superseded global paragraphs whose policy the canonical block or `beto-mode`
    principles now own. Keep project-specific instructions separate.
-3. Claude receives the policy only from plugin `SessionStart` hooks: require
-   `beto-frega-skills` and `beto-frega-personal` installed and enabled. Then retire
-   the global `CLAUDE.md`:
+3. Claude receives the policy only from the `beto-frega-personal` `SessionStart`
+   hook: require `beto-frega-personal` installed and enabled. Then retire the global
+   `CLAUDE.md`:
    - Symlink (usually to Codex's `AGENTS.md`): record its target and remove only the
      link; never edit or delete the target.
    - Regular file: reconcile its unique instructions by scope, keep a copy, then
@@ -30,32 +30,29 @@ installed entries. Preserve unrelated instructions.
    once, because this repository ships no Codex hooks.
 5. Route other agents through supported global symlinks, imports, or always-loaded
    references. For required inline copies, install this block and record reconciliation.
+6. Remove the `beto-mode` routing block, which begins "Use
+   `beto-frega-skills:advisory` skill when stuck.", so `beto-mode` starts off as in
+   Claude and activates through its skill description.
 
 Include edits, reconciled content, backups, entries, and symlink targets in setup's
 complete draft. Apply within approved scope; no repeat approval for approved drafts.
 
 ## Canonical instruction block
 
-This reference owns installation. The policy text lives in two files, which the
-plugin hooks inject into every Claude session:
-
-- [`hooks/beto-mode-routing.md`](../../../hooks/beto-mode-routing.md), injected by
-  `beto-frega-skills`;
-- [`personal/global-rules.md`](../../../personal/global-rules.md), injected by
-  `beto-frega-personal`.
-
-For inline entries such as Codex's `AGENTS.md`, install both files' contents once, in
-that order. Remove any `@bufferapp/cli` managed block (`!buffer context`) from global
+This reference owns installation. The policy text lives in
+[`personal/global-rules.md`](../../../personal/global-rules.md), which the
+`beto-frega-personal` hook injects into every Claude session. For inline entries such
+as Codex's `AGENTS.md`, install its contents once. Remove any `@bufferapp/cli` managed block (`!buffer context`) from global
 entries.
 
 ## Verify
 
 Read back all configured agents' global entries: every maintained rule, including
 revisions/removals, must match approved behavior. Check preserved content, references,
-that no global Claude `CLAUDE.md` remains unless restored after a reported hook gap, that both plugins are enabled, and overrides
+that no global Claude `CLAUDE.md` remains unless restored after a reported hook gap, that `beto-frega-personal` is enabled, and overrides
 hiding policy.
-Check that the `beto-mode` pointer is present and that no global paragraph outside
-the canonical block restates or contradicts the block. Verify native loading in fresh sessions where
+Check that the `beto-mode` routing block is absent and that no global paragraph
+outside the canonical block restates or contradicts the block. Verify native loading in fresh sessions where
 available without pasting the policy into the prompt; report unsupported probes.
 Distinguish filesystem verification, fresh-session loading, and reload in running
 chats. Identical reruns must propose no edits. Report canonical source, configured entries, and discovery limits.
