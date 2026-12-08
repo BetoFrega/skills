@@ -78,9 +78,11 @@ errors.
 
 ## Make every reference reachable
 
-The reader sees only what you showed them in this conversation. When you cite a
-page, ticket, file, list item, commit, message, or earlier result, give a link or
-path the reader can open, and say what the cited part contains:
+The reader sees only what you showed them in this conversation. Assume they do not
+remember earlier sessions, other threads, or the project's history, their own past
+decisions included: give that context yourself, and never imply they should remember
+it. When you cite a page, ticket, file, list item, commit, message, or earlier result,
+give a link or path the reader can open, and say what the cited part contains:
 
 - "item 12 on the page": name the page, link it, and quote or summarize item 12.
 - "ticket 1234": link the ticket and say what it is about.
