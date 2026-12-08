@@ -20,6 +20,8 @@ the sources or name the gap, and skip a recap of the whole task.
 
 ## Current work incomplete
 
+Open with progress toward the goal per
+[Sequence Verifiable Units](../beto-mode/principles/sequence-verifiable-units.md).
 List the required actions in execution order, immediate action first, with blockers
 and decisions next to the actions they affect. Take the requirements from the goal,
 acceptance, and project workflow: evidence, a rehearsed demo script ([demo-day](../demo-day/SKILL.md)) and the user's
@@ -49,7 +51,8 @@ its value toward the goal. Resolve consequential findings that invalidate its sc
 readiness before it starts. A future idea is not yet selected or ready, and having no
 known blockers does not make work ready. Without tickets, the successor needs support
 from the goal and verified relationships. Leave out unsupported successors, report
-unavailable sources, and keep current requirements apart from later work.
+unavailable sources, and keep current requirements apart from later work. Close every
+open item per [Protect the User's Focus](../beto-mode/principles/protect-the-users-focus.md).
 
 ## Invocation boundary
 
