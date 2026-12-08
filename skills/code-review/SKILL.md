@@ -100,6 +100,13 @@ Provide all standards and paste the smell baseline in full. Cite file and contro
 rule for breaches. Smells are judgement calls: name the smell and cite the
 changed hunk.
 
+Paste in full every principle in the [beto-mode](../beto-mode/SKILL.md) Principles
+index whose trigger the diff's work meets; a diff that adds tests meets Tests Earn
+Their Runtime. Keep It Lean, Least Surprise, and Subtract Before You Add always
+apply. Report each hunk that breaks a pasted principle, citing the hunk, the
+principle, and the rule it breaks. The paragraphs below set the minimum report for
+the principles most diffs meet.
+
 Follow failure paths. For each changed function, list every early return, `catch`,
 `finally`, `await`, and `yield`
 (`git diff -U0 <fixed-point>...HEAD | grep -nE 'return|catch|finally|await|yield'`),
@@ -123,18 +130,20 @@ body when the target is a PR, that narrate the history of the work instead of th
 change: earlier iterations, review rounds, who asked, failed attempts. Cite the
 message and the sentence.
 
-When the diff adds or changes tests, also paste
-[Tests Earn Their Runtime](../beto-mode/principles/tests-earn-their-runtime.md) in
-full. For each added test, require the failure only it catches; report as findings
+For [Tests Earn Their Runtime](../beto-mode/principles/tests-earn-their-runtime.md),
+require for each added test the failure only it catches; report as findings
 tests with none, tests at a slower level than their failure needs, one case per value
 where one per class suffices, real waits or network, and tests the diff made
 redundant but kept. Cite the test and the rule it breaks.
 
-Also paste [Keep It Lean](../beto-mode/principles/keep-it-lean.md) and
-[Least Surprise](../beto-mode/principles/least-surprise.md) in full. Report as findings
-what the diff could delete or flatten with the same behavior: duplicates it created,
-leftover scaffolding, dead code, layers with one caller, copied state, and hunks
-larger than the problem needs. Cite the hunk, the rule, and the simpler shape.
+Run the "Audit the diff before review" step of
+[Subtract Before You Add](../beto-mode/principles/subtract-before-you-add.md) on the
+whole diff yourself, whatever the author reports. Report as findings every line it
+marks and what else the diff could delete or flatten with the same behavior:
+duplicates it created, leftover scaffolding, dead code, layers with one caller, copied
+state, and hunks larger than the problem needs. Cite the hunk, the rule from
+[Keep It Lean](../beto-mode/principles/keep-it-lean.md) or
+[Least Surprise](../beto-mode/principles/least-surprise.md), and the simpler shape.
 Before recommending a deletion, grep sibling files for the construct; one that two or
 more siblings use, such as typed event names or an explicit interface, is the
 convention, so keep it. A deletion that removes a guard, branch, or check changes
@@ -142,9 +151,8 @@ behavior unless a test fails without it: name that test, or report the deletion 
 behavior change with the input that now takes another path. Report hunks that only
 reformat, reorder, or rename lines the change did not need to touch.
 
-When the diff adds, edits, or removes comments, also paste
-[Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md) in
-full. Report as findings comments that restate the code, carry task history, hold a
+For [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md),
+report as findings comments that restate the code, carry task history, hold a
 `TODO` without a ticket link, keep commented-out code, or are false against the code,
 and removed comments whose rationale has no new home. Cite the comment, the rule, and
 the fact's destination.
