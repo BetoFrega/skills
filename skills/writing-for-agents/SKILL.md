@@ -47,6 +47,27 @@ Prefer observable bounds, such as “red on the bug,” to subjective reassuranc
 State positive targets; retain hard prohibitions that resist positive phrasing,
 paired with the desired behavior.
 
+## Fit structure to the model
+
+Structure written to patch an older model's gap costs a current model turns and
+tokens and can anchor a worse plan. When adding or editing a rule:
+
+- Give the goal, why it matters, and the completion criteria. Prescribe steps only
+  where their order or completeness matters.
+- Say when each rule applies and why; drop a rule whose reason no longer holds.
+- Check finished work against its completion criteria. Leave out generic "double-check
+  your work" lines and review gates between stages.
+- Write at normal volume, without IMPORTANT, MUST, or CRITICAL as effort signals or
+  scripted reasoning. When work looks shallow, raise effort before adding text.
+  Descriptions and routing triggers may keep calibrated emphasis, since skills
+  under-trigger.
+- Say when delegation pays, and let the agent divide work by the context each part
+  needs. Avoid mandatory delegation and fixed specialist or reviewer roles.
+- State the real time, token, or cost limits the agent should plan around, and
+  whether to finish fast or use what is available.
+- In unattended work, ask the agent to report problems with its task or environment:
+  a missing file, a failing credential, a tool that fails silently.
+
 ## Pruning
 
 Keep each meaning authoritative in one place; intentional token repetition differs
