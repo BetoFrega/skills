@@ -1,6 +1,6 @@
 ---
 name: explain-code
-description: Walk through code from entrypoint to the end of execution as a navigable HTML guide with editor links to exact lines, or explain a large pull request through its user journeys. Use for code walkthroughs, "how does this get from X to Y", or understanding a PR.
+description: Walk through code from entrypoint to end of execution, or a large PR through its user journeys, as an HTML guide with editor links to exact lines. Use for "how does X get to Y" or understanding a PR.
 ---
 
 # Explain code

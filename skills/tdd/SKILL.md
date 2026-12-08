@@ -11,10 +11,11 @@ present and relevant ADRs; use domain vocabulary in tests and interfaces.
 ## What a good test is
 
 Test behavior through public interfaces. Tests read as specifications and survive
-internal rewrites. Consult [tests.md](tests.md) for examples and
-[mocking.md](mocking.md) for dependency strategy.
-Each test must also earn its runtime: apply
-[Tests Earn Their Runtime](../beto-mode/principles/tests-earn-their-runtime.md).
+internal rewrites. Apply
+[Test Behavior, Not Implementation](../beto-mode/principles/test-behavior-not-implementation.md)
+and [Tests Earn Their Runtime](../beto-mode/principles/tests-earn-their-runtime.md).
+Consult [tests.md](tests.md) for examples and [mocking.md](mocking.md) for dependency
+strategy.
 
 ## Seams: where tests go
 
@@ -27,11 +28,9 @@ When interface shape, module depth, or seam placement is unresolved, consult
 
 ## Anti-patterns
 
-- **Implementation-coupled:** internal mocks, private methods, or side-channel
-  verification such as querying storage past the interface; refactors break tests
-  without changed behavior.
-- **Tautological:** expected values recompute implementation, so assertions cannot
-  disagree. Use independent literals, worked examples, or the spec.
+- **Implementation-coupled:** internal mocks, private methods, internal call counts or
+  order, or side-channel verification such as querying storage past the interface;
+  refactors break tests without changed behavior.
 - **Horizontal slicing:** all tests before all code locks in imagined behavior.
   Use vertical tracer bullets informed by the previous cycle.
 

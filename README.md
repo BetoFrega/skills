@@ -40,9 +40,8 @@ that interval, or `0` to silence the reminders. The marketplace also lists
 rules into every Claude session; other users should not install it.
 
 Skills are namespaced in both agents, for example `beto-frega-skills:grilling`.
-Agents receive a change to skills, agents, or hooks only after its plugin version is
-published and updated: bump `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
-and `.codex-plugin/plugin.json` together.
+Agents receive a change to skills, agents, or hooks only after the plugin is updated
+to a version that carries it.
 
 In Codex, name the skill and provide its scope, references, and intended result:
 

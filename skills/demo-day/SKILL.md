@@ -1,6 +1,6 @@
 ---
 name: demo-day
-description: Prepare a feature-review demo for a demo day — a story planned with the user, demo script, setup scenarios that seed the environment and print test data and users, a rehearsal recording each feature's demonstrability, and polished demo videos.
+description: Prepare a demo day's feature-review demo: a story planned with the user, demo script, setup scenarios that seed test data and users, a rehearsal of each feature, and polished demo videos.
 ---
 
 # Demo day
