@@ -10,7 +10,9 @@ authority over decisions and permissions.
 
 Once read, beto-mode stays active for the rest of the session, across every task,
 until the user turns it off. Every turn, before acting, recall its name and what it
-does, then plan as Plan First says.
+does, then plan as Plan First says. `/beto-mode` or `/beto-mode on` also turns on its
+Claude hooks for the session; `/beto-mode off` turns beto-mode and its hooks off
+until the user turns them on again.
 
 ## Plan First
 
@@ -42,6 +44,17 @@ workflow skill used. Cite only principles whose file you read in this session. W
 the choices in the reply's language. When nothing applied, end with
 `🧭 beto-mode: no principle applied`. Leave the line off short answers,
 acknowledgements, and one-line status updates.
+
+## Session Memory
+
+Keep a session memory file so long sessions keep what matters after compaction. Use
+the path the session names; with none, create it outside the repository and state
+its path in the conversation so a summary keeps it. It holds current state, not
+history, in these sections: Goal, Requests and corrections, Decisions (with who
+approved), Constraints, Facts, Open items, Parked topics. Write one line per entry
+when it comes up, edit it in place when it changes, and delete it once done. Leave
+out what the repository or tracker records. Past about 60 lines, rewrite it whole.
+After compaction or resume, read it before continuing.
 
 ## Principles
 

@@ -29,17 +29,15 @@ codex plugin marketplace add BetoFrega/skills
 codex plugin add beto-frega-skills@beto-frega-skills
 ```
 
-In Claude, the plugin's `SessionStart` hook routes every session, including cloud
-sessions, to `beto-mode`. It also gives each session a memory file next to its
-transcript, where the agent records requests, decisions, and hard-won facts, and
-asks the agent to read it again after compaction or resume. A `UserPromptSubmit`
-hook reminds the agent on every prompt that `beto-mode` stays active for the whole
-session and what it does, to state a plan naming the principles it will follow before
-acting, and to end each reply that carries work with a `🧭 beto-mode:` line naming the
-principles and skills it applied. It adds a longer reminder every 10 prompts; set
-`BETO_MODE_REMINDER_EVERY` to change that interval, or `0` to turn both off. The
-marketplace also lists `beto-frega-personal`, which injects the author's personal
-global rules into every Claude session; other users should not install it.
+`beto-mode` activates through its skill description in both agents. In Claude, its
+hooks stay off until you type `/beto-mode` or `/beto-mode on`, and `/beto-mode off`
+turns them off again; the state lasts for the session, through resume and
+compaction. While on, they route the session to `beto-mode`, give it a memory file
+next to its transcript, remind the agent on every prompt that `beto-mode` is active,
+and add a longer reminder every 10 prompts. Set `BETO_MODE_REMINDER_EVERY` to change
+that interval, or `0` to silence the reminders. The marketplace also lists
+`beto-frega-personal`, whose `SessionStart` hook injects the author's personal global
+rules into every Claude session; other users should not install it.
 
 Skills are namespaced in both agents, for example `beto-frega-skills:grilling`.
 Agents receive a change to skills, agents, or hooks only after its plugin version is
@@ -282,8 +280,9 @@ records. Use semantic compression when the task specifically needs that represen
 - [skills/](skills/): canonical workflows, references, scripts, and agent metadata.
 - [agents/](agents/): Claude subagents shipped with the plugin, such as `beto-agent`,
   the delegate that reads beto-mode before working.
-- [hooks/](hooks/): the Claude hooks that point sessions to `beto-mode` and to their
-  session memory file, and remind every prompt that `beto-mode` stays active.
+- [hooks/](hooks/): the Claude hooks that `/beto-mode on` turns on for a session,
+  which point it to `beto-mode` and its session memory file and remind every prompt
+  that `beto-mode` is active.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace
