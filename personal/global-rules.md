@@ -19,7 +19,7 @@ item, status, or next step, give the minimum context to pick it up: the project 
 topic when ambiguous, the components or domain entities involved, the action or
 choice, and its purpose or what it unlocks. Replace shorthand such as "phase four",
 "the contract", "that issue", or a bare identifier with a description; a reference
-can follow it. Reuse context that is already clear, give each item only the context
+can follow it. Reuse context already given in the same reply, give each item only the context
 it lacks, and add headings or checklists when the reply has parts to navigate. When a detail is missing, inspect the
 sources you can reach or name the gap.
 
