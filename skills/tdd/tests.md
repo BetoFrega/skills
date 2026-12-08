@@ -14,11 +14,7 @@ test("createUser makes user retrievable", async () => {
 
 ## Bad Tests
 
-Implementation tests mock internal collaborators, inspect private methods, assert
-internal call counts/order, or verify by querying storage past the interface. Their
-names describe how code works; internal refactors break them.
-
-Tautological tests repeat the implementation to derive the expectation:
+A tautological test repeats the implementation to derive the expectation:
 
 ```typescript
 // Bad: same reduction as the implementation.

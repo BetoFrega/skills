@@ -4,9 +4,7 @@ description: Read product and domain context, grill selected increments, and pre
 disable-model-invocation: true
 ---
 
-Use [grilling](../grilling/SKILL.md) for rounds and closure; read its
-[product branch](../grilling/references/product-increments.md) before product questions
-for canonical context, slice sufficiency, and discovery handoff.
+Use [grilling](../grilling/SKILL.md), including its product branch.
 
 Read glossary definitions; use [domain-modeling](../domain-modeling/SKILL.md) when
 terms, relationships, or architectural choices change. Preserve confirmed knowledge

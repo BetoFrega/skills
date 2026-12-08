@@ -1,6 +1,6 @@
 ---
 name: investigate-low-density
-description: Investigate flagged or suspected low information density in logs, documentation, instructions, or responses. Use for deep analysis of repetition, noisy output, unselected dumps, or reducible content, including issues labeled `low-info-density`; this skill finds causes and safe reductions but does not implement them.
+description: Deeply investigate flagged or suspected low information density (repetition, noise, unselected dumps, reducible content) in logs, docs, instructions, or responses, including `low-info-density` issues. Finds causes and safe reductions; implements none.
 ---
 
 # Investigate low density
