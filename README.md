@@ -203,12 +203,13 @@ $ship-main
 Git delivery, deployment, and audience exposure are separate outcomes.
 Deployment and publication beyond Git need their own authority.
 
-Use [verify](skills/verify/SKILL.md) to inspect evidence for a specific claim without
-performing fixes:
+Use [verify](skills/verify/SKILL.md) when an agent says work is done and you want
+proof: it exercises each claimed outcome as its user would and shows the real output,
+screenshots, or links, without performing fixes. With no argument it proves every
+outcome claimed in the task:
 
 ```text
-$verify Confirm that the delivered increment is available to the intended
-users in the target environment. Report any verification gaps.
+$verify
 ```
 
 Use [demo-day](skills/demo-day/SKILL.md) to prepare a feature-review demo. It first
