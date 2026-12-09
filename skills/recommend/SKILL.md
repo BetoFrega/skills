@@ -56,7 +56,11 @@ option, the recommended one included, judged on the same criteria. For each pro 
 each con, name its concrete consequence for this user (what gets easier, harder,
 faster, riskier, or more expensive, and for whom) and assess its impact as high,
 medium, or low, with the reason: how much it matters under the user's priorities and
-how likely it is to happen. Look for at least one pro and one con per option; when
+how likely it is to happen. A pro or con that rests on a checkable claim (speed,
+cost, support, compatibility, maturity, adoption) needs evidence gathered in this
+session, cited inline; memory is not evidence. When you cannot check a claim, mark
+the item `(unverified)` with the check that would settle it, and let no unverified
+item decide the recommendation. Look for at least one pro and one con per option; when
 an option has no real con, say so and what you checked. Then recommend the option
 whose weighed pros outweigh its weighed cons, and name the high-impact items that
 decided it.
@@ -68,8 +72,8 @@ nested two spaces under it:
 
 ```
 - **A.** <option>: <what happens if chosen>
-  - Pro: <consequence>. Impact: <high|medium|low>, because <reason>.
-  - Con: <consequence>. Impact: <high|medium|low>, because <reason>.
+  - Pro: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
+  - Con: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
 - **B.** <option>: <what happens if chosen>
   - Pro: ...
   - Con: ...
