@@ -15,7 +15,7 @@ The user may be switching tasks, so make each consequential next step understand
 on its own: name the project or topic when ambiguous, the components or domain
 entities involved, the action or pending choice, and why it matters or what it
 unlocks. Explain references such as a phase, contract, or issue instead of relying on
-their names. Reuse context that is already clear. When a detail is missing, inspect
+their names. Reuse context already given in the same reply. When a detail is missing, inspect
 the sources or name the gap, and skip a recap of the whole task.
 
 ## Current work incomplete
