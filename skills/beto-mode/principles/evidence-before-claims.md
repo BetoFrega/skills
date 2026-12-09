@@ -21,7 +21,7 @@ artifact, revision, destination, or environment.
 - Report the precise evidence gap instead of asserting through it.
 - For a change someone uses (UI, CLI, API, workflow), always offer the user an
   interactive demo script: the steps to try it themselves and what each step should
-  show. Draft the script in the initial plan, before building, so it sets the
+  show. Draft the script before building, so it sets the
   direction of the work; revise it when the plan changes. Rehearse the whole script on the delivered revision before offering it, and
   attach the rehearsal's evidence: screenshots or a short video for UI, the real
   commands and output otherwise. The rehearsal is your end-to-end check: a step that
