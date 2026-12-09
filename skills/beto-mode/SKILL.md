@@ -99,7 +99,7 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 - **Build the Lever** (`build-the-lever`). Any non-trivial edit, migration, analysis,
   or check that a script, codemod, or generator could do or prove.
 - **Sequence Verifiable Units** (`sequence-verifiable-units`). Multi-step work, sweeps,
-  migrations, or ordering commits and PRs.
+  migrations, or ordering commits and PRs; reporting progress on them.
 - **Encode Lessons in Structure** (`encode-lessons-in-structure`). Writing the same
   instruction a second time, meeting a recurring correction, or about to change a
   skill or agent instruction.
@@ -110,7 +110,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   rule, term, or other fact that may already be recorded elsewhere.
 - **Protect the User's Focus** (`protect-the-users-focus`). A signal about another
   topic (CI, PR activity, another thread, a finished task, a side discovery) arrives
-  while the user is discussing a topic.
+  while the user is discussing a topic, or a topic closes with items still open.
+- **Keep the User Fluent** (`keep-the-user-fluent`). Delivering a change that relies
+  on a mechanism (library, API, pattern, or part of the system) new to the user.
 - **Separate Documented From Inferred** (`separate-documented-from-inferred`). Writing
   a spec, record, brief, explanation, or citation, or meeting a missing detail.
 

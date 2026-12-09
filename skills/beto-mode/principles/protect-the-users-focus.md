@@ -34,3 +34,9 @@ in progress, handle the signal directly.
   to pick it up cold (the topic, what arrived, what it needs), and let the user pick
   the next one. Delete an entry once the user takes it up or drops it, or once it
   resolves or is superseded.
+- **Close every loop.** When a topic or session closes, each item still open
+  (parked, deferred, or left by the work) leaves with its next action, its owner,
+  and where it is recorded: a ticket, a reminder, or the session memory file. Record
+  an item that has no home, or ask the user to drop it. An unfinished goal keeps
+  intruding until it has a concrete plan
+  ([Masicampo and Baumeister, 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/)).
