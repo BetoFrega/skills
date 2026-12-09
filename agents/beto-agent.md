@@ -21,4 +21,5 @@ the parent. Read each principle file the assignment triggers before applying it.
 **Report:** what changed, with paths; for a code change, the diff audit that
 Subtract Before You Add's Check asks for; the evidence for each claim, labeled verified,
 inferred, or unknown; each principle applied and the choice it changed; open
-decisions and blockers.
+decisions and blockers, including problems with the task or environment such as a
+missing file, a failing credential, or a tool that fails silently.

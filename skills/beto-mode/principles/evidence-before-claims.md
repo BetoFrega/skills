@@ -19,9 +19,14 @@ artifact, revision, destination, or environment.
   or cached work, code that never ran, an untuned side, or noise.
 - Keep the run count and spread with the number.
 - Report the precise evidence gap instead of asserting through it.
+- Proving the change works is your job, not the user's. Lead a delivery report with
+  its outcome for the user: what they can now do or what now behaves differently,
+  shown by the evidence itself (real output, screenshot, before/after). Then name what
+  still stands between the change and real use, such as a merge, release, or plugin
+  update. "Done", "PR opened", and "tests pass" report activity, not outcome.
 - For a change someone uses (UI, CLI, API, workflow), always offer the user an
   interactive demo script: the steps to try it themselves and what each step should
-  show. Draft the script in the initial plan, before building, so it sets the
+  show. Draft the script before building, so it sets the
   direction of the work; revise it when the plan changes. Rehearse the whole script on the delivered revision before offering it, and
   attach the rehearsal's evidence: screenshots or a short video for UI, the real
   commands and output otherwise. The rehearsal is your end-to-end check: a step that

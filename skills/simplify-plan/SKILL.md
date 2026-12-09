@@ -1,6 +1,6 @@
 ---
 name: simplify-plan
-description: Simplify an implementation or delivery plan using YAGNI and Last Responsible Moment while preserving proportional SOLID design. Use when a plan has speculative abstractions, unnecessary layers, excessive phases, or commitments beyond the next useful increment.
+description: Simplify an implementation or delivery plan with speculative abstractions, unnecessary layers or phases, or commitments beyond the next useful increment, using YAGNI and Last Responsible Moment with proportional SOLID.
 ---
 
 # Simplify Plan

@@ -5,9 +5,9 @@ description: Review branch, PR, or in-progress changes from a commit, branch, ta
 
 # Five-axis code review
 
-Review `HEAD` against one fixed point. Keep **Standards**, **Spec**, **Performance**,
-**Observability**, and **Accessibility** independent: each applicable axis gets an
-isolated reviewer, and findings retain their originating axes.
+Review `HEAD` against one fixed point on five axes: **Standards**, **Spec**,
+**Performance**, **Observability**, and **Accessibility**. One reviewer covers every
+applicable axis, and each finding names its axis.
 
 ## 1. Pin the comparison
 
@@ -69,32 +69,35 @@ Read applicable `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, scoped standards, a
 [the smell baseline](references/standards-smells.md). Repository rules override smells;
 omit findings for tooling-enforced rules.
 
-## 5. Dispatch isolated reviewers
+## 5. Dispatch the reviewer
 
 Read [review-triage](../review-triage/SKILL.md) for classification, follow-up tickets,
-and approval. Use [model-selection](../model-selection/SKILL.md) for each assignment;
-disclose each concrete model, effort, and substitution before or alongside dispatch.
-Run reviewers concurrently within capacity and queue the rest. Give each axis its own reviewer.
+and approval. Dispatch one reviewer subagent with a fresh context for all applicable
+axes. Split the axes across more reviewers only when the diff, its sources, and the
+baselines do not fit one context, grouping axes that need the same sources. Use
+[model-selection](../model-selection/SKILL.md) for each assignment; disclose each
+concrete model, effort, and substitution before or alongside dispatch.
 
-Give every reviewer the fixed point, exact diff/log commands, changed files,
-repository instructions, and authoritative sources. Paste review-triage's
-classification and feature-isolation evidence requirements in full. Require:
+Give the reviewer the fixed point, exact diff/log commands, changed files,
+repository instructions, authoritative sources, and the axis briefs below for each
+applicable axis. Paste review-triage's classification and feature-isolation evidence
+requirements in full. Require:
 
-- classification, location, evidence, impact, smallest credible correction;
-- at most 400 words, ordered by triage classification;
+- classification, axis, location, evidence, impact, smallest credible correction;
+- at most 400 words per axis, ordered by triage classification;
 - only actionable findings introduced or materially exposed by the diff; no praise,
   pass lists, or speculative hardening;
-- findings, `No findings`, or `N/A — <evidence-backed reason>`;
+- per axis: findings, `No findings`, or `N/A — <evidence-backed reason>`;
 - with `No findings` for a path, the inputs and data shapes it was checked with,
   flagging a check that used only one id source or one shape.
 
-For runner, gate, or diagnostic changes, give Spec and Observability reviewers the
+For runner, gate, or diagnostic changes, give the Spec and Observability axes the
 canonical repository command, its effective configuration, and observed output.
 Verify required behavior through that command; probes with overridden configuration
 qualify only the fixture. If canonical evidence is missing, report that gap rather
 than infer compliance from passing probes.
 
-### Standards reviewer
+### Standards
 
 Provide all standards and paste the smell baseline in full. Cite file and controlling
 rule for breaches. Smells are judgement calls: name the smell and cite the
@@ -157,7 +160,7 @@ report as findings comments that restate the code, carry task history, hold a
 and removed comments whose rationale has no new home. Cite the comment, the rule, and
 the fact's destination.
 
-### Spec reviewer
+### Spec
 
 Provide spec path and contents. Find missing/partial requirements, unrequested scope,
 and incorrect apparent compliance; quote or precisely cite the controlling passage.
@@ -167,7 +170,7 @@ with `git log --oneline -n 40 <fixed-point> -- <changed files>`, read the human
 review comments on the last three (`gh api repos/<owner>/<repo>/pulls/<n>/comments`),
 and report each ask this diff repeats the cause of.
 
-### Performance reviewer
+### Performance
 
 Provide the spec, [universal baseline](references/performance-baseline.md) in full,
 repository performance sources, and available author acknowledgements from chat,
@@ -178,7 +181,7 @@ acknowledgement labels, and explain the complete causal mechanism. Use
 `Author acknowledgement: Not found` only after checking supplied and other accessible
 acknowledgement sources.
 
-### Observability reviewer
+### Observability
 
 Provide the complete repository baseline. Check applicability to runtime behavior,
 failure modes, operational dependencies, or diagnostics. Examine lost failure
@@ -190,7 +193,7 @@ once-only guard, and the `try` block covers only the operation the message names
 Cite the baseline rule for every finding, or label it a judgement call when the
 baseline is silent.
 
-### Accessibility reviewer
+### Accessibility
 
 Provide the complete repository baseline. Check applicability to user-facing surfaces,
 content, interaction, accessibility APIs, or assistive technology. Review the whole

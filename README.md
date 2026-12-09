@@ -32,17 +32,14 @@ codex plugin add beto-frega-skills@beto-frega-skills
 `beto-mode` activates through its skill description in both agents. In Claude, its
 hooks stay off until you type `/beto-mode` or `/beto-mode on`, and `/beto-mode off`
 turns them off again; the state lasts for the session, through resume and
-compaction. While on, they route the session to `beto-mode`, give it a memory file
-next to its transcript, remind the agent on every prompt that `beto-mode` is active,
-and add a longer reminder every 10 prompts. Set `BETO_MODE_REMINDER_EVERY` to change
-that interval, or `0` to silence the reminders. The marketplace also lists
+compaction. While on, they route the session to `beto-mode` and give it a memory file
+next to its transcript. The marketplace also lists
 `beto-frega-personal`, whose `SessionStart` hook injects the author's personal global
 rules into every Claude session; other users should not install it.
 
 Skills are namespaced in both agents, for example `beto-frega-skills:grilling`.
-Agents receive a change to skills, agents, or hooks only after its plugin version is
-published and updated: bump `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
-and `.codex-plugin/plugin.json` together.
+Agents receive a change to skills, agents, or hooks only after the plugin is updated
+to a version that carries it.
 
 In Codex, name the skill and provide its scope, references, and intended result:
 
@@ -206,12 +203,13 @@ $ship-main
 Git delivery, deployment, and audience exposure are separate outcomes.
 Deployment and publication beyond Git need their own authority.
 
-Use [verify](skills/verify/SKILL.md) to inspect evidence for a specific claim without
-performing fixes:
+Use [verify](skills/verify/SKILL.md) when an agent says work is done and you want
+proof: it exercises each claimed outcome as its user would and shows the real output,
+screenshots, or links, without performing fixes. With no argument it proves every
+outcome claimed in the task:
 
 ```text
-$verify Confirm that the delivered increment is available to the intended
-users in the target environment. Report any verification gaps.
+$verify
 ```
 
 Use [demo-day](skills/demo-day/SKILL.md) to prepare a feature-review demo. It first
@@ -281,8 +279,7 @@ records. Use semantic compression when the task specifically needs that represen
 - [agents/](agents/): Claude subagents shipped with the plugin, such as `beto-agent`,
   the delegate that reads beto-mode before working.
 - [hooks/](hooks/): the Claude hooks that `/beto-mode on` turns on for a session,
-  which point it to `beto-mode` and its session memory file and remind every prompt
-  that `beto-mode` is active.
+  which point it to `beto-mode` and its session memory file.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace
