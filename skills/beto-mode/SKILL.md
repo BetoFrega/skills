@@ -9,28 +9,22 @@ Route the task to the principles and workflow skills it triggers. Global rules k
 authority over decisions and permissions.
 
 Once read, beto-mode stays active for the rest of the session, across every task,
-until the user turns it off. Every turn, before acting, recall its name and what it
-does, then plan as Plan First says. `/beto-mode` or `/beto-mode on` also turns on its
-Claude hooks for the session; `/beto-mode off` turns beto-mode and its hooks off
-until the user turns them on again.
+until the user turns it off. `/beto-mode` or `/beto-mode on` also turns on its Claude
+hooks for the session; `/beto-mode off` turns beto-mode and its hooks off until the
+user turns them on again.
 
-## Plan First
+## Principles First
 
-Before starting work, and again when a new message changes the task, state a short
-plan, then act on it without waiting for approval:
+Before starting work, and again when a new message changes the task, name the
+principles from the index below that the task triggers, each with the step or choice
+it will shape, and the routes the task takes. Then act without waiting for approval.
 
-- the steps, in order;
-- the principles from the index below that the task triggers, each with the step or
-  choice it will shape;
-- the routes the task takes.
+`Principles: Pin Behavior Before Changing (characterize the parser first); Keep It
+Lean (no new option). Routes: tdd, code-review.`
 
-`Principles: Pin Behavior Before Changing (step 1, characterize the parser); Keep It
-Lean (step 2, no new option). Routes: tdd, code-review.`
-
-Read each named principle's file before the step it shapes. When a step meets a
-trigger the plan missed, add that principle before continuing. Size the plan to the
-task: one line for a small change. The Signal line then reports which of these
-principles changed a decision.
+Read each named principle's file before the work it shapes. When the work meets a
+trigger you missed, add that principle before continuing. The Signal line then
+reports which of these principles changed a decision.
 
 ## Signal
 
