@@ -66,10 +66,14 @@ say in one sentence which topic closed and which one starts, and show the tree.
 A question asks for one decision. When answering it would require another decision
 first, or weighing several things at once, split it and ask the prerequisite first.
 
-Group questions only when each one is a [trivial](#alternatives) decision on the same
-branch. Keep a group to three. Questions requiring comparison, reflection, missing
-context, or meaningful tradeoffs get their own round. Leave unasked frontier questions
-pending.
+Group questions only when each one is a [trivial](#alternatives) decision and they
+are closely related: they settle parts of one thing, such as one flag, one file, or
+one message, so one context paragraph serves them all. Keep a group to three. Ask
+unrelated decisions in separate rounds even when each is trivial: the user often
+wants to discuss a decision rather than accept it, and a mixed round buries that
+discussion among answers to other topics. Questions requiring comparison, reflection,
+missing context, or meaningful tradeoffs get their own round. Leave unasked frontier
+questions pending.
 
 ## Context in every question
 
@@ -165,7 +169,7 @@ Before sending, check the question against this list and fix it if any item fail
 
 - every fact it depends on was looked up, or you say which sources lacked it;
 - the context paragraph is there, with a link or path for each fact cited;
-- it asks for one decision;
+- it asks for one decision, or for a group of closely related trivial decisions;
 - it is classified as trivial, non-trivial, or particularly hard, and uses the
   matching format, with the weighing for non-trivial and the advisor for particularly
   hard;
