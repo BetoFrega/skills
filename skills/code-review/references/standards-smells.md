@@ -6,8 +6,9 @@ enforces.
 
 - **Mysterious Name**: a name does not reveal what a function, variable, or type does
   or holds. Rename it; if no honest name emerges, revisit the design.
-- **Duplicated Code**: the same logic shape appears in multiple changed hunks or files.
-  Extract the shared shape and call it from both places.
+- **Duplicated Code**: copies in multiple changed hunks or files would need the same
+  edit for one change. Extract the shared knowledge and call it from both places.
+  Identical code that changes for different reasons is not this smell.
 - **Feature Envy**: a method reaches into another object's data more than its own. Move
   the behavior toward the data it uses.
 - **Data Clumps**: the same fields or parameters repeatedly travel together. Give the

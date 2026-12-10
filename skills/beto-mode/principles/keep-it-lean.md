@@ -17,4 +17,9 @@ when the next need arrives.
   every other branch that touches the file.
 - **Consolidate decisions.** Make each choice in one place and pass its result along,
   rather than repeating the choice where it is used.
+- **DRY by shared change, not by shared text.** Merge two copies only when a change
+  to one would need the same change in the other. Identical chunks that change for
+  different reasons stay apart: merging them couples changes that should be
+  independent, for agents as for humans. Apply the same test to code, tests, and
+  instructions.
 - **No premature optimization.** Optimize after a measurement shows the need.

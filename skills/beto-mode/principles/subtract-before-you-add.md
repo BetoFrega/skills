@@ -8,8 +8,8 @@ capable, behind the same or a smaller surface than you found.
 - Sequence removal before construction: delete dead code, obsolete adapters, redundant
   validators, and stale references before adding the new part.
 - **Simplify again in the same change.** A new part may grow while you find its
-  shape. Once it works and before delivery, merge the duplicates it created, remove
-  its scaffolding, and delete the code it made redundant.
+  shape. Once it works and before delivery, merge the copies it created that would
+  change together, remove its scaffolding, and delete the code it made redundant.
 - **Audit the diff before review.** Once the change works, read the whole diff
   against its base, hunk by hunk, and mark every added line the same behavior could
   do without: helpers with one caller, options and guards no current path uses,
