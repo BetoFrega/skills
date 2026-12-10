@@ -57,9 +57,23 @@ each con, name its concrete consequence for this user (what gets easier, harder,
 faster, riskier, or more expensive, and for whom) and assess its impact as high,
 medium, or low, with the reason: how much it matters under the user's priorities and
 how likely it is to happen. Look for at least one pro and one con per option; when
-an option has no real con, say so and what you checked. Then recommend the option
-whose weighed pros outweigh its weighed cons, and name the high-impact items that
-decided it.
+an option has no real con, say so and what you checked.
+
+Before recommending, check every pro and con that rests on a checkable claim (speed,
+cost, size, support, compatibility, maturity, adoption):
+
+1. Find evidence in this session and cite it inline. Memory is not evidence. When
+   official docs are silent, search where the claim gets measured: issue trackers,
+   benchmarks, user reports; or run a quick experiment.
+2. Mark an item you still cannot check `(unverified: <check that would settle it>)`.
+3. For each unverified item, ask whether the preferred option would change if the
+   claim were false. If it would, the item is a decisive gap: do not weigh it.
+   Resolve it under Resolve decisive gaps, or give a conditional recommendation
+   ("if <claim>, choose A; otherwise B") with the check that picks the branch.
+
+The check is done when every item that decides the recommendation cites evidence.
+Then recommend the option whose weighed pros outweigh its weighed cons, and name the
+high-impact items that decided it.
 
 Present it in that order: the options with their assessed pros and cons, then the
 recommendation. A criteria table supports this list and does not replace it.
@@ -68,8 +82,8 @@ nested two spaces under it:
 
 ```
 - **A.** <option>: <what happens if chosen>
-  - Pro: <consequence>. Impact: <high|medium|low>, because <reason>.
-  - Con: <consequence>. Impact: <high|medium|low>, because <reason>.
+  - Pro: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
+  - Con: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
 - **B.** <option>: <what happens if chosen>
   - Pro: ...
   - Con: ...

@@ -167,7 +167,8 @@ raise new questions.
 
 Before sending, check the question against this list and fix it if any item fails:
 
-- every fact it depends on was looked up, or you say which sources lacked it;
+- every fact it depends on, including each claim inside a pro or con, was looked
+  up, or is marked unverified and decides nothing;
 - the context paragraph is there, with a link or path for each fact cited;
 - it asks for one decision, or for a group of closely related trivial decisions;
 - it is classified as trivial, non-trivial, or particularly hard, and uses the
