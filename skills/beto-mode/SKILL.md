@@ -68,6 +68,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   fixing, migrating, or deleting existing code.
 - **Least Surprise** (`least-surprise`). Writing or reviewing code someone must read,
   trace, or change.
+- **Naming Is Hard** (`naming-is-hard`). Naming or renaming anything (identifier,
+  file, branch, skill, option, event, term, ticket, or PR title), or reviewing a
+  change that does.
 - **Comments Earn Their Place** (`comments-earn-their-place`). Writing, editing, or
   deleting a code comment, or reviewing a change that does.
 - **Fail Loud, Handle on Evidence** (`fail-loud-handle-on-evidence`). Deciding which
