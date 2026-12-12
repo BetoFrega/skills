@@ -212,16 +212,6 @@ outcome claimed in the task:
 $verify
 ```
 
-Use [qa-journeys](skills/qa-journeys/SKILL.md) to test a built feature end to end as a
-QA analyst would. It drafts a matrix of user journeys (happy, error, boundary, and
-permission paths) for you to trim, seeds a clean starting state for each, runs them
-through the real interface with screenshots, and reports each journey's verdict and
-each product defect with reproduction steps. It leaves product code untouched.
-
-```text
-$qa-journeys Test guest checkout end to end before we ship it.
-```
-
 Use [demo-day](skills/demo-day/SKILL.md) to prepare a feature-review demo. It first
 agrees on the story with you (audience, key moments, cut, cast, order), then builds a demo
 script, reusable setup scenarios that print test data and users, and a rehearsal

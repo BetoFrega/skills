@@ -1,5 +1,0 @@
-interface:
-  display_name: "QA Journeys"
-  short_description: "Run user journeys end to end and report defects"
-policy:
-  allow_implicit_invocation: true
