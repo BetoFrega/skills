@@ -157,6 +157,7 @@ in settled decisions or records.
 
 - Review a change → `code-review`; triage its findings → `review-triage`.
 - PR body → `pr`; deliver to main → `ship-main`; confirm a claimed outcome → `verify`.
+- Built feature needing end-to-end testing across user journeys → `qa-journeys`.
 - Before writing text a person will read (messages, docs, PR bodies, tickets) →
   load `writing-for-humans` and `verb-tense` and follow their rules as you write.
 - Remaining work and successors → `next-steps`; learning from results →
