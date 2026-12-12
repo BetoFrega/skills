@@ -2,8 +2,14 @@
 
 Read this once the work passes its tests, when the change is one a user touches (UI,
 CLI, API, or workflow). Find what breaks the change for its users before they do, by
-running their journeys through the interface they touch. Passing tests do not show
-this: they check what the author thought of.
+running their journeys through the interface they touch. Passing tests, the
+project's end-to-end suite included, do not show this: they check what their authors
+thought of.
+
+This is exploratory testing, not test writing. Keep journey scripts outside the
+project's test suites and leave them uncommitted; reuse the suite's helpers and
+fixtures when they fit. A journey becomes a committed test only as the regression
+test for a defect it found.
 
 ## 1. Draft the journey matrix
 
