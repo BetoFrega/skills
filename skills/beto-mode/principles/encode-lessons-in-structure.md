@@ -17,6 +17,12 @@ Fix it at the highest level that works:
    prominent in its one authoritative place and add an example of the failure.
 
 - Prove a new check fails on the real past mistake and passes on the fix.
+- Prove a new text rule before reporting it done: replay each failure that caused it,
+  step by step, with the rule in force. It holds when its trigger is something the
+  agent observes, not a classification it can get wrong; it changes the action and
+  blocks the cheap wrong answer; skipping it leaves a trace; and it sits where the
+  agent reads it at that moment. Strengthen what the replay breaks and report the
+  verdict.
 - When an instruction elsewhere causes the mistake, correct that source instead of
   adding a counter-instruction.
 - Keep a table in the repository's agent instruction file pairing each rule with what
