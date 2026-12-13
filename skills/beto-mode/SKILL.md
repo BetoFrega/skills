@@ -95,6 +95,8 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   branches a lot or repeats a shape assumption across files.
 - **Migrate Callers, Then Delete Legacy** (`migrate-callers-then-delete-legacy`).
   Introducing a new internal API while old callers exist.
+- **Bound the Downside** (`bound-the-downside`). Comparing options, or about to take a
+  step that neither a revert nor a flag flip would undo.
 - **Price the Experiment** (`price-the-experiment`). Tempted to prototype, spike, or
   measure before deciding.
 - **Don't Spend Avoidable Time** (`dont-spend-avoidable-time`). Choosing between paths,
