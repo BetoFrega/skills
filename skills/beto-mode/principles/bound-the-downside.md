@@ -10,10 +10,10 @@ flip would undo.
 
 - **Name each option's worst case and its undo.** Take the worst case that follows
   directly from what the option does, not a hypothetical chain (Fail Loud, Handle on
-  Evidence). Say how it is undone: revert, flag, restore, or "irreversible".
-- **Judge an irreversible worst case by severity alone.** Its likelihood does not
-  discount it. Cap it before choosing the option (backup, flag, small exposure, a
-  refusal), or drop the option.
+  Evidence). Say how it is undone (revert, flag, restore) or what stays lost for good.
+- **Judge a permanent loss by its size alone.** Its likelihood does not discount it.
+  Cap it before choosing the option (backup, flag, small exposure, a refusal), or
+  drop the option.
 - **Be bold where the downside is capped.** When every worst case is cheap to undo,
   take the option with more upside or learning and stop analysing.
 - **Keep exits open.** Between otherwise close options, prefer the one that leaves
@@ -22,4 +22,4 @@ flip would undo.
   failure spreads, and try the new where its failure stays local.
 
 **Check:** the comparison or plan names each option's worst case with its undo, and
-the chosen option's irreversible worst case is capped or accepted by the user.
+the chosen option's permanent loss is capped or accepted by the user.
