@@ -56,8 +56,10 @@ option, the recommended one included, judged on the same criteria. For each pro 
 each con, name its concrete consequence for this user (what gets easier, harder,
 faster, riskier, or more expensive, and for whom) and assess its impact as high,
 medium, or low, with the reason: how much it matters under the user's priorities and
-how likely it is to happen. Look for at least one pro and one con per option; when
-an option has no real con, say so and what you checked.
+how likely it is to happen. A con that cannot be undone is high impact however
+unlikely, per [Bound the Downside](../beto-mode/principles/bound-the-downside.md).
+Look for at least one pro and one con per option; when an option has no real con,
+say so and what you checked. Name each option's worst case and how it is undone.
 
 Before recommending, check every pro and con that rests on a checkable claim (speed,
 cost, size, support, compatibility, maturity, adoption):
@@ -84,6 +86,7 @@ nested two spaces under it:
 - **A.** <option>: <what happens if chosen>
   - Pro: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
   - Con: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
+  - Worst case: <outcome>; undone by <revert | flag | restore | irreversible>.
 - **B.** <option>: <what happens if chosen>
   - Pro: ...
   - Con: ...
