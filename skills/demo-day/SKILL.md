@@ -52,17 +52,8 @@ Key moment and Cast lines. The scenarios in step 3 seed exactly that cast and da
 
 ## 3. Build setup scenarios
 
-Target the local environment. Use staging or another shared environment only when
-the user names it for this demo day; then isolate demo data under a per-demo marker,
-provide a cleanup command, and keep credentials out of tracked files and output
-records ([Security by Design](../beto-mode/principles/security-by-design.md)).
-
-Give each feature a reusable, idempotent scenario, versioned in the project and built
-on its existing seed, factories, or fixtures. Extend that tooling before adding a new
-mechanism; when the project has no seed entry point, add the smallest one the
-scenarios need. Compose the demo day's setup from the scenarios: one command that
-brings the environment to the demo state and prints what the presenter needs — URLs,
-test users and credentials, record identifiers, and the state each feature starts in.
+Build one scenario per feature and the demo day's setup command following
+[setup scenarios](references/setup-scenarios.md).
 
 ## 4. Write the demo script
 

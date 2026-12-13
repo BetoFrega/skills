@@ -26,7 +26,9 @@ verification establishes or leaves uncertain. Keep detail proportional to signif
 
 Use [tdd](../tdd/SKILL.md) where possible, at pre-agreed seams. Run typechecking and
 single test files regularly, then the full suite once at the end. Once the work
-passes, make a simplification pass per
+passes and the change is one a user touches, run its
+[QA journeys](references/qa-journeys.md) and fix the defects they find. Then make a
+simplification pass per
 [Subtract Before You Add](../beto-mode/principles/subtract-before-you-add.md)'s
 "Simplify again in the same change", check the comments you wrote against
 [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md),
