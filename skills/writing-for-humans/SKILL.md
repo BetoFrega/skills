@@ -65,10 +65,19 @@ draft contains. Read it only for review; write the draft from the register above
 
 Before drafting from your own work, list what the reader will use: the result, what
 they must decide or do, and what changes how far they can rely on the result. Leave
-everything else out: steps taken, intermediate errors, tooling, choices the reader
-already approved, and internal mechanics they will not touch. Keep each side finding
-the reader could act on, with the offer or question it raises. Rules that ask for context, rationale, or citations apply to
-what passes this filter, not to everything you know.
+everything else out: how you found or confirmed the result, steps taken, problems you
+already fixed (even ones found while testing), tooling, how many tests changed (say
+that they pass), choices the reader already approved, and
+mechanics the diff shows or the reader will not touch, such as which file holds the
+change, types, configuration values, and why one library beat another. Keep each side finding the
+reader could act on, with the offer or question it raises. Answer a quick question
+in one or two sentences: the answer and, at most, its source in a few words. Leave
+out how you confirmed it, such as the logs or runs you checked, and findings about
+neighbouring topics; raise those in a separate
+message only if they cannot wait.
+Rules that ask for context, rationale, or citations apply to what passes this filter,
+not to everything you know. State each fact once: a closing next step does not
+repeat a question or a fact already in the text.
 
 Aim for the length a person who knows the subject would write for this reader. On
 review, ask whether a person would have written this much, and cut until the answer
