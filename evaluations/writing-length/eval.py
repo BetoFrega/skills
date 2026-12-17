@@ -126,7 +126,8 @@ def combine(scores):
 
 
 def claude(prompt, model, system=None):
-    cmd = ["claude", "-p", "--model", model, "--tools", ""]
+    # --safe-mode keeps the installed plugins, hooks, and CLAUDE.md out, so the writer sees only this checkout's rules.
+    cmd = ["claude", "-p", "--safe-mode", "--model", model, "--tools", ""]
     if system is not None:
         cmd += ["--system-prompt", system]
     out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, check=True).stdout

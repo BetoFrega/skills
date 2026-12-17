@@ -44,13 +44,15 @@ python3 eval.py run --reps 3 --rules-ref main      # the same with the rules as 
 python3 eval.py report runs/<after> runs/<before>  # compare two runs per scenario
 ```
 
-`run` writes replies and judgments to `runs/<timestamp>/` (ignored by git). Defaults: writer `sonnet`, judge `opus`, 3 judgments per reply.
+`run` writes replies and judgments to `runs/<timestamp>/` (ignored by git). Every CLI call runs with `--safe-mode`, so the installed plugin's hooks and the user's CLAUDE.md don't add a second copy of the rules. Defaults: writer `sonnet`, judge `opus`, 3 judgments per reply.
 
 Without the CLI, an agent runs the same steps with subagents:
 
 1. `python3 eval.py prepare DIR --reps 3 [--split dev] [--rules-ref REF]` writes one writer prompt per scenario. A fresh subagent per reply reads it and writes the reply to `DIR/<scenario>-<rep>.md`.
 2. `python3 eval.py judge-prompts DIR` writes a judge prompt per reply. Subagents write 3 independent judgments of each to `DIR/<scenario>-<rep>.j<k>.json`.
 3. `python3 eval.py report DIR [BEFORE_DIR]`.
+
+Subagents inherit the session's own hooks and CLAUDE.md, so the writer also sees the installed version of the rules. Both sides of a comparison get the same extra copy, which keeps the comparison fair but inflates absolute shares; prefer the CLI for absolute numbers.
 
 For calibration, `python3 eval.py prompts DIR` writes one judge prompt per calibration reply, judgments go to `DIR/<scenario>-<name>-<rep>.json`, and `python3 eval.py calibrate --judgments DIR [--scenario S]` scores them.
 
