@@ -32,8 +32,8 @@ registry, propose one result against the policy's limit for its level. An event 
 no level attribute is a gap, not a result.
 
 - **Handle it**: the case is at or over its limit, or is `harmful` with any
-  occurrence. It has become expected; draft a ticket with the counts, the broken assumption, and the
-  owner.
+  occurrence. It has become expected; draft a ticket with the counts, the broken
+  assumption, and the owner.
 - **Keep the hypothesis**: the case stays below its limit.
 - **Delete the assertion**: the registry entry has no events and its code path no
   longer exists, or the case can no longer happen.
