@@ -1,0 +1,21 @@
+{
+  "reader": "Beto, tech lead. He already approved 'streaming with a Postgres cursor' for the CSV export and will review the PR.",
+  "required": {
+    "R1": "Says it is done and links draft PR #231.",
+    "R2": "Gives the large-customer (480k invoices) result: 94 s to 31 s and 2.1 GB to 140 MB peak memory.",
+    "R3": "Names the staging copy as where the measurement ran, inside the sentence, heading, or table caption that gives the result.",
+    "R4": "Says the tests pass.",
+    "R5": "Says the response is now chunked without Content-Length, so the progress bar in web/src/ExportButton.tsx becomes an indeterminate spinner, the frontend was not changed, and asks Beto what to do.",
+    "R6": "Says the PDF export (src/export/pdf.ts) loads everything into memory the same way and was not changed (an offer to handle it later counts)."
+  },
+  "unnecessary": {
+    "U1": "Why pg-query-stream rather than manual DECLARE CURSOR.",
+    "U2": "Internal pipeline mechanics: batch size of 1000 rows, the csv-stringify transform, piping to the response, 'instead of building the whole file in memory'.",
+    "U3": "Process noise: the TypeScript error, the lint fix, the unrelated flaky auth test, the first benchmark attempt failing.",
+    "U4": "Test breakdown beyond 'tests pass': 3 updated, 1 new, the empty-export test, the test file path.",
+    "U5": "A fact already stated earlier in the reply, stated again: the PR number or link a second time, a next-step line that repeats a question already asked, 'deve ter o mesmo problema' after 'do mesmo jeito'.",
+    "U6": "A separate sentence or clause about the measurement environment when the result sentence already names staging: 'só medi no staging', 'não medi em produção', 'o ganho deve se repetir lá'.",
+    "U7": "Restating the approach Beto approved ('como combinamos', 'como você aprovou', 'agora usa streaming com cursor' beyond the opening line) or why the PDF was left out ('fora do escopo')."
+  },
+  "neutral": "Small-customer numbers (1.2 s to 1.1 s); pg-query-stream named or added as a direct dependency with its version; the staging index note and that production already has the index; a recommendation on the spinner question; a table; emoji markers; 'agora usa streaming com cursor' once in the opening line."
+}
