@@ -66,8 +66,8 @@ draft contains. Read it only for review; write the draft from the register above
 Before drafting from your own work, list what the reader will use: the result, what
 they must decide or do, and what changes how far they can rely on the result. Leave
 everything else out: steps taken, intermediate errors, tooling, choices the reader
-already approved, internal mechanics they will not touch, and side findings that
-need nothing from them. Rules that ask for context, rationale, or citations apply to
+already approved, and internal mechanics they will not touch. Keep each side finding
+the reader could act on, with the offer or question it raises. Rules that ask for context, rationale, or citations apply to
 what passes this filter, not to everything you know.
 
 Aim for the length a person who knows the subject would write for this reader. On
