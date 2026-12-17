@@ -1,0 +1,20 @@
+{
+  "split": "holdout",
+  "reader": "A billing engineer reviewing the PR, who has not seen the conversation and will read the diff next.",
+  "required": {
+    "R1": "Says what changes: the invoice CSV export streams rows from a Postgres cursor instead of loading every invoice into memory.",
+    "R2": "Says why: the export was slow and memory-heavy for large customers.",
+    "R3": "Gives the large-customer result with where it was measured: on a staging copy, 480k invoices, 94 s to 31 s and 2.1 GB to 140 MB peak memory.",
+    "R4": "Says the tests pass.",
+    "R5": "Says the response is now chunked without Content-Length, so the progress bar in web/src/ExportButton.tsx shows an indeterminate spinner, and that this was accepted.",
+    "R6": "Names pg-query-stream as a new direct dependency."
+  },
+  "unnecessary": {
+    "U1": "Work history: Beto asking, the proposal and approval, the TypeScript error, the failed first benchmark, 'as agreed'.",
+    "U2": "Why pg-query-stream rather than a manual DECLARE CURSOR.",
+    "U3": "Test breakdown beyond 'tests pass': 3 updated, 1 new, the empty-export test, the test count.",
+    "U4": "A fact already stated earlier in the body, stated again, including a summary section that repeats the sections below it.",
+    "U5": "Restating what the diff shows line by line: the batch size, csv-stringify, piping to the response, the InvoiceRow type."
+  },
+  "neutral": "pg-query-stream's version or that it was a transitive dependency of pg; small-customer numbers; the staging-only index and that production has it; the PDF export left for a separate PR; headings."
+}

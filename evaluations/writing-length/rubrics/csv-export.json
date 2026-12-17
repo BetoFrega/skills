@@ -1,4 +1,5 @@
 {
+  "split": "dev",
   "reader": "Beto, tech lead. He already approved 'streaming with a Postgres cursor' for the CSV export and will review the PR.",
   "required": {
     "R1": "Says it is done and links draft PR #231.",

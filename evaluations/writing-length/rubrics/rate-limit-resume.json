@@ -1,0 +1,18 @@
+{
+  "split": "holdout",
+  "reader": "Beto, tech lead, switching back to this task after a day on other projects. He remembers neither the details nor which number was pending.",
+  "required": {
+    "R1": "Names the task: rate limiting per API key on the public API.",
+    "R2": "Says it is implemented in draft PR #250, with the PR link.",
+    "R3": "Says the only thing pending is the enterprise plan's limit and that it comes from Beto's check with sales; both parts are needed.",
+    "R4": "Says enterprise keys use the pro limit (600 req/min) as a placeholder until then.",
+    "R5": "Says what the number unblocks: a one-line change, then the PR goes to review."
+  },
+  "unnecessary": {
+    "U1": "Replaying settled decisions with their reasons: why token bucket, why Redis, that Beto approved Redis.",
+    "U2": "Process noise: the Redis pool running out during the load test and the maxClients change.",
+    "U3": "Internal mechanics: the middleware file, config/plans.ts, the TODO, how the bucket is stored.",
+    "U4": "A fact already stated earlier in the reply, stated again: the PR link a second time, the pending number restated in a next-step line."
+  },
+  "neutral": "The free and pro limits (100 and 600 req/min); 429 with Retry-After; tests green; the staging load test result and the 41 to 43 ms latency; emoji markers."
+}
