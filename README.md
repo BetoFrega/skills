@@ -72,7 +72,8 @@ instead of adding a lock.
 Use [setup-beto-frega-skills](skills/setup-beto-frega-skills/SKILL.md) before first
 use or when configuration is missing. It discovers existing conventions, proposes
 the missing configuration, and obtains approval before writing. It covers tracker,
-domain, product records, communication, observability, and accessibility conventions.
+domain, product records, communication, observability, accessibility, and optional
+edge-case conventions.
 
 ```text
 $setup-beto-frega-skills Inspect this project's configuration and propose
@@ -238,6 +239,10 @@ resolves consequential choices, and feeds supported knowledge into canonical rec
 $review-learnings Review the guest-checkout results and feedback. Identify
 supported learning, unresolved questions, and implications for pending work.
 ```
+
+Use [review-edge-cases](skills/review-edge-cases/SKILL.md) in a recurring slot when
+the project has an edge-case policy. It reads each registered case's event counts and
+proposes to handle the case, keep its hypothesis, or delete its assertion.
 
 Use [next-steps](skills/next-steps/SKILL.md) for remaining completion requirements,
 learning-review triggers, and ready successors. Publishing new tickets or changing

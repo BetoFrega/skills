@@ -1,12 +1,12 @@
 ---
 name: code-review
-description: Review branch, PR, or in-progress changes from a commit, branch, tag, or merge-base across standards, spec, performance, observability, and accessibility.
+description: Review branch, PR, or in-progress changes from a commit, branch, tag, or merge-base across standards, spec, performance, observability, accessibility, and edge cases.
 ---
 
-# Five-axis code review
+# Six-axis code review
 
-Review `HEAD` against one fixed point on five axes: **Standards**, **Spec**,
-**Performance**, **Observability**, and **Accessibility**. One reviewer covers every
+Review `HEAD` against one fixed point on six axes: **Standards**, **Spec**,
+**Performance**, **Observability**, **Accessibility**, and **Edge Cases**. One reviewer covers every
 applicable axis, and each finding names its axis.
 
 ## 1. Pin the comparison
@@ -46,6 +46,9 @@ pointers. Repository rules override generic heuristics.
 Read optional `PERFORMANCE.md` or its normative replacement when present. It can add
 critical paths, workloads, budgets, benchmarks, and acceptance rules; its absence
 never blocks Performance review or removes the universal baseline.
+
+Read the edge-case policy (default `EDGE-CASES.md`) when present. Its absence never
+blocks review; the Edge Cases axis then checks the principle alone.
 
 ## 3. Resolve the spec
 
@@ -199,6 +202,23 @@ Provide the complete repository baseline. Check applicability to user-facing sur
 content, interaction, accessibility APIs, or assistive technology. Review the whole
 journey, states, and errors against applicable rules; cite each controlling rule.
 Automated checks do not prove requirements needing human or assistive verification.
+
+### Edge Cases
+
+Provide [Fail Loud, Handle on Evidence](../beto-mode/principles/fail-loud-handle-on-evidence.md)
+in full and the edge-case policy when present. Return `N/A` only when the diff
+changes no runtime behavior. Check:
+
+- A new handler for a case with no evidence (spec, observed case, or the system's
+  scale): a non-blocking finding that asks the author for that evidence.
+- A case whose harm is irreversible and that the diff does not refuse.
+- A case that would produce a wrong result with no assertion on that result.
+- The PR body's exposure estimate, as an order of magnitude of users who could reach
+  the condition, for each case the diff handles or leaves unhandled.
+
+With a policy, also check each new assertion: its case name is in the registry, its
+level fits the policy's definition, the entry has a hypothesis and an owner, and the
+event follows the policy's shape.
 
 ## 6. Triage findings and determine approval readiness
 
