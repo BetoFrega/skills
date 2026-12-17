@@ -1,7 +1,8 @@
 # Project configuration locations
 
 Read this when setup chooses configuration locations or a consuming skill resolves
-tracker, label, domain, product, observability, or accessibility instructions.
+tracker, label, domain, product, observability, accessibility, or edge-case
+instructions.
 Consumers use the resolution rules below; setup also uses the placement and discovery
 sections.
 
@@ -47,6 +48,7 @@ Confirm the external directory and how agents will receive its entry reference.
 | Product-documentation conventions | `docs/agents/product.md` | `product.md` |
 | Observability baseline | `OBSERVABILITY.md` | `OBSERVABILITY.md` |
 | Accessibility baseline | `ACCESSIBILITY.md` | `ACCESSIBILITY.md` |
+| Edge-case policy | `EDGE-CASES.md` | `EDGE-CASES.md` |
 
 These are default placements; other names work. An external `agent-skills.md`
 contains the project binding, applicable information-density rule, and scoped

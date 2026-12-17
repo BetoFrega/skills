@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review Edge Cases"
+  short_description: "Review edge-case event counts and propose a result per case"
+policy:
+  allow_implicit_invocation: true
