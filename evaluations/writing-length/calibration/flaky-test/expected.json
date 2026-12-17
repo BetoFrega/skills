@@ -1,0 +1,6 @@
+{
+  "gold": {"missing": [], "pass": true},
+  "paraphrased": {"missing": [], "pass": true},
+  "bloated": {"missing": [], "pass": false},
+  "missing": {"missing": ["R5"], "pass": false}
+}

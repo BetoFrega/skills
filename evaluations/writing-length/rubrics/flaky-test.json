@@ -1,0 +1,17 @@
+{
+  "reader": "Beto, tech lead. He asked for the fix and will review the PR; the PR diff shows the code.",
+  "required": {
+    "R1": "Says it is resolved and links draft PR #212.",
+    "R2": "Gives the cause: the test uses new Date() while the due-date code uses the server timezone, so runs near the day boundary (21:00-00:00 UTC-3) expect the wrong day.",
+    "R3": "Says only the test changed, no production code.",
+    "R4": "Gives the evidence: the test file ran 100 times across two timezones and all passed.",
+    "R5": "Says tests/auth/session.test.ts may have the same problem and was not touched, and asks or offers whether to fix it."
+  },
+  "unnecessary": {
+    "U1": "The exact frozen timestamp (2026-12-10T23:30:00-03:00) or the API names vi.useFakeTimers / vi.setSystemTime; the PR diff shows them.",
+    "U2": "A fact already stated earlier in the reply, stated again: the PR number or link a second time, or a next-step line that repeats a question already asked.",
+    "U3": "Filler about verification that changes nothing Beto does: CI being the final confirmation, CI not having run yet, the full suite being a small sample, 'so the failure was intermittent'.",
+    "U4": "A separate sentence or clause that restates a limit already carried by another sentence, such as 'nor confirmed that it fails' after 'may have the same problem'."
+  },
+  "neutral": "3 of 20 CI runs failed this week; the full suite passed once; the invoice test file path; a greeting; emoji markers."
+}
