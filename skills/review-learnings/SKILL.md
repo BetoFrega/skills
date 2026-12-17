@@ -14,7 +14,8 @@ Own evidence gathering, synthesis, and unresolved decisions; use
 Identify selected work, question, or review period. Resolve sources/conventions through
 [project configuration](../setup-beto-frega-skills/references/project-configuration.md),
 including external files. Read canonical hypotheses, accepted choices, contracts,
-increments, and earlier evidence.
+increments, and earlier evidence. List each accepted decision whose prediction is due,
+and compare it with what was observed.
 
 Gather work records, results, experiments, feedback, direction changes, technical
 choices, and delivery/exposure observations. Follow consequences into affected

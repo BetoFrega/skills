@@ -14,6 +14,7 @@ short paragraphs; complex trade-offs can justify more detail.
 | Decision | The concrete choice and where it applies. |
 | Rationale | Why the choice fits the context, including meaningful alternatives and the reasons for rejecting them when known. |
 | Consequences | Expected benefits, costs, limitations, and commitments. Identify observed outcomes separately from expectations. |
+| Prediction | The observation that would show the decision working or failing, when to check it, and the signal that reopens it. |
 
 `proposed` means acceptance has not been established. Use `accepted` only with
 approval evidence under the project's convention. Use `deprecated` for a retired
@@ -48,11 +49,14 @@ their rejection reasons when they were actually considered.
 ## Consequences
 
 Describe expected benefits, costs, limitations, and commitments.
+
+## Prediction
+
+Expected: <observable outcome> by <date or milestone>. Reopen if: <signal>.
 ```
 
 Add references to approval evidence, research, related ADRs, specs, tickets, or PRs
-when they support the record. Add open questions or conditions for reconsideration
-only when they affect the decision. Use repository-relative links for local files.
+when they support the record. Add open questions only when they affect the decision. Use repository-relative links for local files.
 
 The default builds on [Michael Nygard's ADR format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions),
 with an explicit rationale and date.

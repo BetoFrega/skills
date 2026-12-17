@@ -26,7 +26,9 @@ Map the applicable meanings to the native representation:
 - rationale, expected value and cost, consequences, and risks;
 - authority, approval evidence, and relevant contributors;
 - related decisions, shared rules, features, proposals, and derived work;
-- relevant reconsideration and supersession relationships.
+- the prediction: the observable outcome expected by a stated date or milestone,
+  and the signal that reopens the choice;
+- supersession relationships.
 
 Scale detail to the deliberation. A routine approval can be metadata plus the
 consolidated rule; a significant cross-functional choice, or one that is costly to
