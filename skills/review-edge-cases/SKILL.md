@@ -28,7 +28,8 @@ and report a comparability gap when that history is unavailable.
 ## Propose
 
 For every registry case, and every case name in the events that is missing from the
-registry, propose one result against the policy's limit for its level. An event with
+registry, propose one result against the policy's limit for its level. For a rate,
+divide the count by its denominator before comparing. An event with
 no level attribute is a gap, not a result.
 
 - **Handle it**: the case is at or over its limit, or is `harmful` with any
