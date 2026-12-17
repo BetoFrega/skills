@@ -22,6 +22,7 @@ Inspect existing instructions/configuration, installed skills and actual agent l
 | Missing equivalent information-density rule | Apply [density rules](references/information-density.md), including only available skill branches. |
 | Missing observability baseline | Grill with [observability defaults](references/observability-default.md), grounded in inspected architecture/tooling. |
 | Missing accessibility baseline | Grill separately with [accessibility defaults](references/accessibility-default.md), grounded in inspected surfaces/platforms. |
+| Missing edge-case policy, when the user opts in | Grill separately with [edge-case defaults](references/edge-cases-default.md), after the observability baseline and grounded in its tooling. |
 | Missing model price cache, when model-selection is installed | Run its [pricing cache](../model-selection/references/pricing-cache.md) refresh; report per-source failures. |
 | Missing/incomplete product conventions | Apply [product setup](references/product-documentation.md) for destinations, representation, and maintenance. |
 
