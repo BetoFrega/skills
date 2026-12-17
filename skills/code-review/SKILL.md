@@ -206,8 +206,8 @@ Automated checks do not prove requirements needing human or assistive verificati
 ### Edge Cases
 
 Provide [Fail Loud, Handle on Evidence](../beto-mode/principles/fail-loud-handle-on-evidence.md)
-in full and the edge-case policy when present. Return `N/A` only when the diff adds or
-changes no handler, assertion, refusal, or check for an unexpected case. Check:
+in full and the edge-case policy when present. Return `N/A` only when the diff
+changes no runtime behavior. Check:
 
 - A new handler for a case with no evidence (spec, observed case, or the system's
   scale): a non-blocking finding that asks the author for that evidence.

@@ -19,11 +19,14 @@ when a case stops being rare. It is optional; create it only when the user opts 
   - a rate;
   - a score: the app computes points from the level and the user segment before it
     sends the event, and a case above a point limit must be addressed.
-- **Evidence source**: a command, an MCP tool, or an API that returns counts per case
-  for a time window. A user export is the fallback.
+- **Evidence source**: a command, an MCP tool, or an API that returns, per case name
+  and level attribute for a time window, the quantity the criterion compares: the
+  count, the count with its denominator and the denominator's source for a rate, or
+  the summed points for a score. A user export is the fallback.
 - **Registry**: one YAML file. Each entry holds the case name, level, hypothesis
   ("this case is rare enough not to need code"), owner, and score weights when the
-  project uses scores.
+  project uses scores. The registry stays under version control, so its history
+  shows the weights in force in each window.
 - **Generated types**: a project generator makes types from the registry, so an
   unknown case name does not compile. Record its command.
 - **CI check**, in both directions: every case name in the code is in the registry,

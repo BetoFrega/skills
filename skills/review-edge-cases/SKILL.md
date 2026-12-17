@@ -16,21 +16,25 @@ edits, or deletes nothing without the user's approval.
 Resolve the edge-case policy (default `EDGE-CASES.md`) through
 [project configuration](../setup-beto-frega-skills/references/project-configuration.md).
 Without one, stop and suggest `setup-beto-frega-skills`. Read the registry, then
-query the policy's evidence source for counts or points per case over the review
-window; ask for an export only when the source is unreachable, and name the failure.
+query the policy's evidence source over the review window for the quantity the
+policy's criterion compares, grouped by the event's case-name and level attributes:
+counts, counts with the rate's denominator, or summed points. Ask for an export only
+when the source is unreachable, and name the failure.
 
 Compare windows only when they used the same score weights: old points cannot be
-recomputed. Record the weights in force for each window.
+recomputed. Read the weights in force for each window from the registry's history,
+and report a comparability gap when that history is unavailable.
 
 ## Propose
 
-For every registry case, and every event name missing from the registry, propose one
-result against the policy's limit for its level:
+For every registry case, and every case name in the events that is missing from the
+registry, propose one result against the policy's limit for its level. An event with
+no level attribute is a gap, not a result.
 
-- **Handle it**: the case is over its limit or is `harmful` with any occurrence. It
-  has become expected; draft a ticket with the counts, the broken assumption, and the
+- **Handle it**: the case is at or over its limit, or is `harmful` with any
+  occurrence. It has become expected; draft a ticket with the counts, the broken assumption, and the
   owner.
-- **Keep the hypothesis**: the case stays under its limit.
+- **Keep the hypothesis**: the case stays below its limit.
 - **Delete the assertion**: the registry entry has no events and its code path no
   longer exists, or the case can no longer happen.
 
