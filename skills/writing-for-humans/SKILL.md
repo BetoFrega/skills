@@ -22,8 +22,9 @@ what to do, once, and stop when the reader has what they need.
 
 ## Relevant — content selection
 
-Name the reader before editing, and keep the content that reader will use. Move
-uncertain cuts to the end. Preserve every fact, number, condition, and honest uncertainty.
+Name the reader before writing, and keep the content that reader will use. When
+rewriting existing text, move uncertain cuts to the end and preserve every fact,
+number, condition, and honest uncertainty.
 
 ### Describe what exists now
 
@@ -62,9 +63,16 @@ draft contains. Read it only for review; write the draft from the register above
 
 ## Write at human length
 
-Before drafting, estimate how much a person who knows the subject would write for
-this reader. Aim for that length; an unchecked draft runs longer. On review, ask
-whether a person would have written this much, and cut until the answer is yes.
+Before drafting from your own work, list what the reader will use: the result, what
+they must decide or do, and what changes how far they can rely on the result. Leave
+everything else out: steps taken, intermediate errors, tooling, choices the reader
+already approved, internal mechanics they will not touch, and side findings that
+need nothing from them. Rules that ask for context, rationale, or citations apply to
+what passes this filter, not to everything you know.
+
+Aim for the length a person who knows the subject would write for this reader. On
+review, ask whether a person would have written this much, and cut until the answer
+is yes.
 
 Read the text as the reader would hear it. Vary sentence length, and join short
 related sentences so the text reads with rhythm.
@@ -99,6 +107,6 @@ inventing a link.
 Verify the named reader understands the intended knowledge/action after one reading;
 the main point appears in the first two lines; sentences/paragraphs hold one
 idea/topic; terms have one name and no unexplained jargon; all facts, numbers,
-conditions, and honest hedges survive; no pattern from ai-isms.md remains; durable text carries no history of the work; the length matches what a person would write and every word has a reason to be there; each verb's tense matches when its event happens; every cited page, ticket, file, or item has a link or path and says what it contains.
+conditions, and honest hedges of a rewritten text survive; nothing from the work log stays unless the reader will use it; no pattern from ai-isms.md remains; durable text carries no history of the work; the length matches what a person would write and every word has a reason to be there; each verb's tense matches when its event happens; every cited page, ticket, file, or item has a link or path and says what it contains.
 
 For local rewrites, report [document delivery](../consolidate/references/local-document-delivery.md).
