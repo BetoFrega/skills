@@ -37,6 +37,8 @@ Use this PR-body template:
 - **Before:** <screenshot/output/failing test run>
   **After:** <screenshot/output/passing test run>
 
+<UI changes: before and after screenshots of every changed screen and state>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -113,9 +115,17 @@ single-purpose PR, where the Summary already shows where to look.
 
 ### Evidence
 
-Show concrete before/after evidence. Prefer screenshots for visual changes when the
-environment supports them; otherwise use execution evidence, such as tests or output.
-For test evidence, show the exact failing/passing case, using pseudocode.
+Show concrete before/after evidence. For test evidence, show the exact
+failing/passing case, using pseudocode.
+
+A PR that changes what a user sees or does on screen needs before and after
+screenshots of each changed screen and state (empty, error, loading, narrow
+viewport) its diff reaches; tests and output do not replace them. Capture them
+from the running app, with Playwright when no project tool covers it. Reference each
+file by its local path in the body and pass it to `gh pr create` or `gh pr edit`
+with `--attach` (gh 2.99 or later), which uploads it and swaps the path for the
+uploaded URL. Until the body shows them, keep the PR in draft and name the missing
+screenshots and what blocks capturing or uploading them.
 
 ### Merge Danger
 
