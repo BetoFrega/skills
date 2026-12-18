@@ -108,7 +108,7 @@ changed hunk.
 
 Paste in full every principle in the [beto-mode](../beto-mode/SKILL.md) Principles
 index whose trigger the diff's work meets; a diff that adds tests meets Tests Earn
-Their Runtime. Keep It Lean, Least Surprise, and Subtract Before You Add always
+Their Runtime. Keep It Lean, Least Surprise, and Subtract Around What You Add always
 apply. Report each hunk that breaks a pasted principle, citing the hunk, the
 principle, and the rule it breaks. The paragraphs below set the minimum report for
 the principles most diffs meet.
@@ -143,7 +143,7 @@ where one per class suffices, real waits or network, and tests the diff made
 redundant but kept. Cite the test and the rule it breaks.
 
 Run the "Audit the diff before review" step of
-[Subtract Before You Add](../beto-mode/principles/subtract-before-you-add.md) on the
+[Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md) on the
 whole diff yourself, whatever the author reports. Report as findings every line it
 marks and what else the diff could delete or flatten with the same behavior:
 duplicates it created, leftover scaffolding, dead code, layers with one caller, copied

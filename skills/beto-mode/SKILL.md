@@ -61,9 +61,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   testing, or asking someone to deliver it.
 - **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, or tempted
   to add an abstraction, option, dependency, or optimization.
-- **Subtract Before You Add** (`subtract-before-you-add`). Adding to an existing area,
+- **Subtract Around What You Add** (`subtract-around-what-you-add`). Adding to an existing area,
   refactoring, migrating, or simplifying a plan or document; finishing a working change
-  before review. Remove first, then build.
+  before review. Remove first, build, then simplify again.
 - **Pin Behavior Before Changing** (`pin-behavior-before-changing`). Refactoring,
   fixing, migrating, or deleting existing code.
 - **Least Surprise** (`least-surprise`). Writing or reviewing code someone must read,

@@ -41,5 +41,5 @@ When interface shape, module depth, or seam placement is unresolved, consult
 - **One slice:** one seam, one test, one minimal implementation per cycle.
 - **Refactoring:** stays outside the red-green cycle. Once the slices pass, make a
   simplification pass per
-  [Subtract Before You Add](../beto-mode/principles/subtract-before-you-add.md)
+  [Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md)
   with the tests green; [code-review](../code-review/SKILL.md) checks what it missed.

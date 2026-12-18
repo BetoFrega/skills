@@ -9,7 +9,7 @@ Reduce work, dependencies, concepts, and operations for the next usable outcome.
 Preserve requirements, accepted decisions, and authority;
 flag evidence-based challenges separately. Apply
 [Keep It Lean](../beto-mode/principles/keep-it-lean.md),
-[Subtract Before You Add](../beto-mode/principles/subtract-before-you-add.md), and
+[Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md), and
 [Fail Loud, Handle on Evidence](../beto-mode/principles/fail-loud-handle-on-evidence.md)
 to failure handling in the plan.
 
