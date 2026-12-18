@@ -3,13 +3,13 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: [.claude-plugin/plugin.json]
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# Overlapping runs would each create the same missing releases.
+# Overlapping runs would bump from the same version and create the same
+# missing releases.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -18,9 +18,45 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # Check out main's tip rather than the pushed commit: an earlier run may
+      # have pushed a version bump on top of it.
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
+      # PRs leave the versions alone, so parallel PRs never conflict on them.
+      # The bump lands here, after the merge: patch when the merged PR has the
+      # `patch` label, minor otherwise. The push uses github.token, so it does
+      # not start another run.
+      - name: Bump the versions the merge changed
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          labels=$(gh api "repos/${{ github.repository }}/commits/$AFTER/pulls" --jq '[.[].labels[].name] | join(" ")')
+          level=minor
+          case " $labels " in *" patch "*) level=patch ;; esac
+          version=$(.github/scripts/bump-version.sh "$BEFORE" "$AFTER" "$level")
+          if git diff --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          message="Bump beto-frega-personal version"
+          if [ -n "$version" ]; then
+            message="Release v$version"
+          fi
+          git commit -am "$message"
+          # Another PR can merge while this runs; replay the bump on top of it.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          exit 1
       - name: Publish a release for each version without one
         env:
           GH_TOKEN: ${{ github.token }}
