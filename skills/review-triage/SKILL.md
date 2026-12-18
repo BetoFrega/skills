@@ -20,6 +20,10 @@ The class does not depend on severity or review axis.
 | **Tech Debt** | Significant maintainability cost without a regression. | Fix and verify, or defer explicitly with a verified ticket. The reviewer decides whether the fix or ticket must come before approval. |
 | **Improvement** | Optional maintainability improvement. | Advisory; an accepted deferral needs a verified ticket. |
 
+A defect that already exists on the base is materially exposed when the diff adds a
+caller, input, or timing that reaches it; classify it by that new reach. Dismissing
+one as out of scope names the check that the diff adds none.
+
 Record the location, evidence, impact, smallest credible correction, and the axis
 that reported it.
 
@@ -36,7 +40,9 @@ a PR Blocker.
 ## 2. Resolve or defer
 
 Verify each fix against the evidence and acceptance conditions. A promise or changed
-lines alone are not enough.
+lines alone are not enough. For a finding stated as an invariant over a window,
+recheck every call in the window on the fixed revision, not only the call the finding
+named.
 
 For deferred Feature Blockers, Tech Debt, and accepted Improvements:
 

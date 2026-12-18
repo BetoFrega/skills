@@ -55,7 +55,9 @@ Use this PR-body template:
 Classify each finding by what merging this PR causes, not by severity:
 
 - **PR Blocker:** the merge introduces or exposes a defect or regression in
-  production, including a spec violation. Fix it in this PR; a ticket cannot waive it.
+  production, including a spec violation and a defect already on main that the PR
+  reaches through a new caller, input, or timing. Fix it in this PR; a ticket cannot
+  waive it.
 - **Feature Blocker:** the feature violates the spec, but an inactive flag verifiably
   isolates it from production at merge time. Fix it here, or defer it to a ticket that
   blocks release and activation. Until the isolation is verified, approval stays pending.

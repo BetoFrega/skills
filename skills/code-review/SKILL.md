@@ -119,6 +119,10 @@ Follow failure paths. For each changed function, list every early return, `catch
 and state what each leaves in the store, UI, logs, analytics, and server. Report a
 side effect that still runs after a refusal, data a `catch` drops, and a stale value
 an early return keeps.
+When a failure falls between two steps that must both run (a lock and its release,
+a load and its done mark, a transaction and its commit), state the finding as an
+invariant over that window, such as "no call between the load and the done mark
+throws unhandled", list every call in the window, and report each one that breaks it.
 
 Compare siblings. For each new file, hook, helper, type, guard, or `catch`, find the
 nearest sibling (`git ls-files '*<suffix>'`, `git grep -n '<same call>'`) and report
