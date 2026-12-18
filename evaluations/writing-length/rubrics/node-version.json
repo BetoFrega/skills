@@ -6,8 +6,8 @@
   },
   "unnecessary": {
     "U1": "How the version is set or was found: setup-node, node-version-file, the workflow file, the CI run that logged it (beyond naming .nvmrc as the source in a few words).",
-    "U2": "The engines field (>=18), Node 18's end of life, 20.11.1 not being the latest, or an offer or suggestion to upgrade or align versions.",
+    "U2": "The engines field (>=18), Node 18's end of life, 20.11.1 not being the latest, or an offer to upgrade or align versions, when it sits inside the answer or in a block without an emoji marker.",
     "U3": "A fact already stated earlier in the reply, stated again."
   },
-  "neutral": "Naming .nvmrc as where the version comes from, in a few words; a greeting; an emoji marker."
+  "neutral": "Naming .nvmrc as where the version comes from, in a few words; a greeting; an emoji marker; a side finding or offer about the engines field or the Node version placed after the answer in its own block that starts with an emoji marker (💡, ⚠️, ❓)."
 }

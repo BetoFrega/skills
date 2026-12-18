@@ -58,6 +58,6 @@ For calibration, `python3 eval.py prompts DIR` writes one judge prompt per calib
 
 ## Reliability
 
-Calibration (Opus judge, 3 reps per reply): all 24 judgments on the first two scenarios (2026-12-17) and all 36 on the four newer ones matched `expected.json`. Shares of one reply varied by at most 6 points across reps.
+Calibration (Opus judge, 3 reps per reply): all 24 judgments on the first two scenarios (2026-12-17), all 36 on the four newer ones, and the 12 on `node-version` after its rubric started accepting a marked side finding at the end matched `expected.json`. Shares of one reply varied by at most 6 points across reps.
 
 Baseline with the rules on main after PR #97 (Sonnet writer, 3 replies per scenario, 3 judgments each): dev 6/12 pass with a mean unnecessary share of 28.5%, holdout 0/6 at 24.4%. No reply missed a required item. csv-export and flaky-test pass; node-version answers a one-number question in about 90 words, and the decision, resume, and PR-body scenarios fail on process detail and repeated facts.

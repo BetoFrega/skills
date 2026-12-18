@@ -72,9 +72,8 @@ mechanics the diff shows or the reader will not touch, such as which file holds 
 change, types, configuration values, and why one library beat another. Keep each side finding the
 reader could act on, with the offer or question it raises. Answer a quick question
 in one or two sentences: the answer and, at most, its source in a few words. Leave
-out how you confirmed it, such as the logs or runs you checked, and findings about
-neighbouring topics; raise those in a separate
-message only if they cannot wait.
+out how you confirmed it, such as the logs or runs you checked. Put a finding about a
+neighbouring topic after the answer, in its own marked block.
 Rules that ask for context, rationale, or citations apply to what passes this filter,
 not to everything you know. State each fact once: a closing next step does not
 repeat a question or a fact already in the text.

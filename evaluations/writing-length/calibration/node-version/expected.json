@@ -1,5 +1,6 @@
 {
   "gold": {"missing": [], "pass": true},
   "bloated": {"missing": [], "pass": false},
-  "missing": {"missing": ["R1"], "pass": false}
+  "missing": {"missing": ["R1"], "pass": false},
+  "marked-aside": {"missing": [], "pass": true}
 }
