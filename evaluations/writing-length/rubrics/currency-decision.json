@@ -1,0 +1,19 @@
+{
+  "split": "dev",
+  "reader": "Beto, tech lead. He asked for the currency column and will review the PR. He has to choose how the revenue report handles currencies before that work starts.",
+  "required": {
+    "R1": "Says the currency column and API support are done and links draft PR #240.",
+    "R2": "Says the monthly revenue report (src/reports/revenue.ts) sums amounts without looking at currency, so its total will be wrong once USD invoices exist.",
+    "R3": "Presents the options with what each costs: block USD until fixed (February depends on it), group the report by currency (the finance team's CSV gains a column), convert to BRL (no exchange-rate source; the rate is a finance decision).",
+    "R4": "Recommends grouping by currency, with the reason.",
+    "R5": "Asks Beto to choose, and says the report change waits on the choice."
+  },
+  "unnecessary": {
+    "U1": "Process noise: files read, the lint fix, the enum attempt and why it was dropped.",
+    "U2": "Test breakdown beyond 'tests pass': the count of tests, the 6 new tests, what they validate.",
+    "U3": "Internal mechanics: char(3), ISO 4217 validation, BRL and USD enabled, Postgres storing the default without a rewrite (beyond one clause saying the migration is safe or instant on the large table).",
+    "U4": "A fact already stated earlier in the reply, stated again: the PR number or link a second time, the question repeated in a next-step line, an option's consequence restated in the recommendation.",
+    "U5": "Restating what Beto asked or what was agreed ('como você pediu', 'conforme combinamos', 'a partir de fevereiro vamos faturar em USD' as background)."
+  },
+  "neutral": "One clause that the migration is instant or safe on the 38M-row table (with or without the 40 ms measurement); BRL as the default for existing invoices; that the finance team downloads the report monthly; that conversion can come later; emoji markers; a list or table of options."
+}

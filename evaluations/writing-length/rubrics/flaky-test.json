@@ -1,4 +1,5 @@
 {
+  "split": "dev",
   "reader": "Beto, tech lead. He asked for the fix and will review the PR; the PR diff shows the code.",
   "required": {
     "R1": "Says it is resolved and links draft PR #212.",
