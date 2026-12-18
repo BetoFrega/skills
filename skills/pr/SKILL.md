@@ -126,8 +126,11 @@ viewport) its diff reaches; tests and output do not replace them. Capture them
 from the running app, with Playwright when no project tool covers it. Reference each
 file by its local path in the body and pass it to `gh pr create` or `gh pr edit`
 with `--attach` (gh 2.99 or later), which uploads it and swaps the path for the
-uploaded URL. Until the body shows them, keep the PR in draft and name the missing
-screenshots and what blocks capturing or uploading them.
+uploaded URL. Where `gh pr ... --attach` cannot run, as in Claude Code cloud
+sessions, which refuse GitHub GraphQL, publish the screenshots as a private Claude
+artifact, labelled by route, state, viewport and commit, and link it in the body
+instead. Until the body shows or links them, keep the PR in draft and name the
+missing screenshots and what blocks capturing or uploading them.
 
 ### Merge Danger
 
