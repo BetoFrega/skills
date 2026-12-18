@@ -136,6 +136,10 @@ body when the target is a PR, that narrate the history of the work instead of th
 change: earlier iterations, review rounds, who asked, failed attempts. Cite the
 message and the sentence.
 
+When the target is a PR whose diff changes what a user sees or does on screen,
+report as a finding each changed screen or state that the PR body shows no before
+and after screenshot of.
+
 For [Tests Earn Their Runtime](../beto-mode/principles/tests-earn-their-runtime.md),
 require for each added test the failure only it catches; report as findings
 tests with none, tests at a slower level than their failure needs, one case per value
