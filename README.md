@@ -58,8 +58,8 @@ necessarily run its actions.
 ## Working principles
 
 [beto-mode](skills/beto-mode/SKILL.md) is the entry point for non-trivial work. It
-routes a task to short working principles, such as Keep It Lean, Subtract Before You
-Add, and Fail Loud, Handle on Evidence, and to the workflow skills below. Setup
+routes a task to short working principles, such as Keep It Lean, Subtract Around What
+You Add, and Fail Loud, Handle on Evidence, and to the workflow skills below. Setup
 installs a global pointer to it. Use a principle's name to steer an agent:
 
 ```text

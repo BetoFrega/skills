@@ -1,6 +1,7 @@
-# Subtract Before You Add
+# Subtract Around What You Add
 
-When evolving a system, remove complexity first, then build on the simpler base.
+When evolving a system, remove complexity first, build on the simpler base, then
+simplify again what the addition left behind before delivery.
 
 Make simplification a continual investment. Leave the design slightly simpler and more
 capable, behind the same or a smaller surface than you found.
