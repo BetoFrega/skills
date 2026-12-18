@@ -28,23 +28,26 @@ Report blocked destinations and Git delivery separately; local-only changes are 
 ## Skill installation
 
 Install repository skills only through the `beto-frega-skills` plugin in each agent;
-do not create local copies or symlinks of repository skills. Bump the version only
-when the change alters what the plugin loads: skills, agents, hooks, or the manifests
-themselves. Changes limited to `evaluations/`, `docs/`, README, or tests keep the
-current version. When a bump is needed, change `version` in
-`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and
-`.codex-plugin/plugin.json` together. A change under `personal/` bumps only its
-`marketplace.json` entry instead. `beto-frega-personal` has no `plugin.json`: its
-marketplace entry (`strict: false`) is its manifest, because the claude.ai sync
-rejects a plugin whose root holds another `.claude-plugin/plugin.json`, and
-`personal/` sits inside the root of `beto-frega-skills`. After
-synchronizing delivered changes into the primary checkout, update the plugin in each
-configured agent and verify that a fresh session loads the changed skill.
+do not create local copies or symlinks of repository skills. PRs never change a
+`version` field: parallel PRs would all edit the same lines and conflict. After a
+merge to `main`, `.github/workflows/release.yml` runs `.github/scripts/bump-version.sh`,
+which bumps `beto-frega-skills` in `.claude-plugin/plugin.json`,
+`.claude-plugin/marketplace.json`, and `.codex-plugin/plugin.json` when the merge
+changed what that plugin loads (`skills/`, `agents/`, `hooks/`, `commands/`, or the
+manifests), and bumps the `beto-frega-personal` entry in `marketplace.json` when it
+changed `personal/`. Changes limited to `evaluations/`, `docs/`, README, or tests
+keep the current version. The bump is minor, or patch when the PR carries the
+`patch` label: add that label to PRs that fix behavior. A PR that needs a specific
+version, such as a major release, may set it; the workflow then leaves it. `beto-frega-personal` has no
+`plugin.json`: its marketplace entry (`strict: false`) is its manifest, because the
+claude.ai sync rejects a plugin whose root holds another `.claude-plugin/plugin.json`,
+and `personal/` sits inside the root of `beto-frega-skills`. After synchronizing
+delivered changes into the primary checkout, update the plugin in each configured
+agent and verify that a fresh session loads the changed skill.
 
-A merge to `main` that changes the version in `.claude-plugin/plugin.json` publishes
-a GitHub Release `v<version>` through `.github/workflows/release.yml`. Its notes list
-the titles of the PRs merged since the previous release, so give each PR a title that
-says what changes for plugin users.
+The same workflow publishes a GitHub Release `v<version>` for each new version. Its
+notes list the titles of the PRs merged since the previous release, so give each PR
+a title that says what changes for plugin users.
 
 ## Portable paths
 
