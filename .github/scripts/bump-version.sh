@@ -46,12 +46,13 @@ set_entry() { # <plugin name> <version>: the first version line after its name
   mv "$market.tmp" "$market"
 }
 
-if grep -qE '^(skills|agents|hooks|commands|\.claude-plugin|\.codex-plugin)/' <<<"$changed" &&
+if grep -qE '^(skills|agents|hooks|commands|\.claude-plugin|\.codex-plugin|\.antigravity-plugin)/' <<<"$changed" &&
   [ "$(version_at "$before" .claude-plugin/plugin.json .version)" = \
     "$(version_at "$after" .claude-plugin/plugin.json .version)" ]; then
   new=$(next "$(jq -r .version .claude-plugin/plugin.json)")
   set_version .claude-plugin/plugin.json "$new"
   set_version .codex-plugin/plugin.json "$new"
+  set_version .antigravity-plugin/plugin.json "$new"
   set_entry beto-frega-skills "$new"
   echo "$new"
 fi
