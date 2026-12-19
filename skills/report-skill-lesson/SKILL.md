@@ -14,8 +14,9 @@ are working in are edited directly instead.
 
 ## Resolve the destination
 
-Read the installed plugin's manifest (`.claude-plugin/plugin.json` or
-`.codex-plugin/plugin.json` in the plugin's install directory) and take its
+Read the installed plugin's manifest (`.claude-plugin/plugin.json`,
+`.codex-plugin/plugin.json`, or `.antigravity-plugin/plugin.json` in the plugin's
+install directory) and take its
 `repository`. Record the plugin name and installed `version`. Without a repository
 field, name the gap and return the prepared issue for the user to file.
 

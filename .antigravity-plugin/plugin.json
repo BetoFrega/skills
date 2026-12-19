@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "beto-frega-skills",
+  "displayName": "Beto Frega Skills",
+  "version": "0.76.2",
+  "description": "Beto Frega's agent skills: grilling, planning, implementation, review, decisions, and delivery workflows.",
+  "suggestedPrompts": [
+    "Grill me on this plan before I build it",
+    "Implement this ticket, then review the change",
+    "Review this branch's changes"
+  ],
+  "author": { "name": "Beto Frega" },
+  "homepage": "https://github.com/BetoFrega/skills",
+  "repository": "https://github.com/BetoFrega/skills",
+  "license": "MIT",
+  "keywords": ["planning", "implementation", "code-review", "decisions", "workflows"]
+}

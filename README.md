@@ -8,8 +8,8 @@ reuse accepted decisions and existing records instead of repeating earlier stage
 
 ## Install and invoke
 
-The repository is a plugin marketplace for Claude and Codex. Both install every skill
-in `skills/` through the `beto-frega-skills` plugin.
+The repository is a plugin marketplace for Claude and Codex and an Antigravity plugin.
+All three install every skill in `skills/` through the `beto-frega-skills` plugin.
 
 Claude Code:
 
@@ -29,7 +29,16 @@ codex plugin marketplace add BetoFrega/skills
 codex plugin add beto-frega-skills@beto-frega-skills
 ```
 
-`beto-mode` activates through its skill description in both agents. In Claude, its
+Antigravity (App, CLI, and IDE share the install):
+
+```sh
+agy plugin install https://github.com/BetoFrega/skills
+```
+
+Antigravity loads the skills and the `beto-agent` subagent. The `beto-mode` hooks
+and `beto-frega-personal` are Claude-only.
+
+`beto-mode` activates through its skill description in every agent. In Claude, its
 hooks stay off until you type `/beto-mode` or `/beto-mode on`, and `/beto-mode off`
 turns them off again; the state lasts for the session, through resume and
 compaction. While on, they route the session to `beto-mode` and give it a memory file
@@ -37,7 +46,7 @@ next to its transcript. The marketplace also lists
 `beto-frega-personal`, whose `SessionStart` hook injects the author's personal global
 rules into every Claude session; other users should not install it.
 
-Skills are namespaced in both agents, for example `beto-frega-skills:grilling`.
+Skills are namespaced in Claude and Codex, for example `beto-frega-skills:grilling`.
 Agents receive a change to skills, agents, or hooks only after the plugin is updated
 to a version that carries it.
 
@@ -281,14 +290,15 @@ records. Use semantic compression when the task specifically needs that represen
 ## Repository layout
 
 - [skills/](skills/): canonical workflows, references, scripts, and agent metadata.
-- [agents/](agents/): Claude subagents shipped with the plugin, such as `beto-agent`,
-  the delegate that reads beto-mode before working.
+- [agents/](agents/): Claude and Antigravity subagents shipped with the plugin, such
+  as `beto-agent`, the delegate that reads beto-mode before working.
 - [hooks/](hooks/): the Claude hooks that `/beto-mode on` turns on for a session,
   which point it to `beto-mode` and its session memory file.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace
-  manifests for Claude and Codex.
+  manifests for Claude and Codex. `.antigravity-plugin/` holds the Antigravity
+  manifest.
 
 To try unmerged changes, add the checkout itself as a local marketplace, for example
 `codex plugin marketplace add "$(git rev-parse --show-toplevel)"`, and install the

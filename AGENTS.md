@@ -32,7 +32,8 @@ do not create local copies or symlinks of repository skills. PRs never change a
 `version` field: parallel PRs would all edit the same lines and conflict. After a
 merge to `main`, `.github/workflows/release.yml` runs `.github/scripts/bump-version.sh`,
 which bumps `beto-frega-skills` in `.claude-plugin/plugin.json`,
-`.claude-plugin/marketplace.json`, and `.codex-plugin/plugin.json` when the merge
+`.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and
+`.antigravity-plugin/plugin.json` when the merge
 changed what that plugin loads (`skills/`, `agents/`, `hooks/`, `commands/`, or the
 manifests), and bumps the `beto-frega-personal` entry in `marketplace.json` when it
 changed `personal/`. Changes limited to `evaluations/`, `docs/`, README, or tests
