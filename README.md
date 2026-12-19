@@ -35,16 +35,20 @@ Antigravity (App, CLI, and IDE share the install):
 agy plugin install https://github.com/BetoFrega/skills
 ```
 
-Antigravity loads the skills and the `beto-agent` subagent. The `beto-mode` hooks
-and `beto-frega-personal` are Claude-only.
+Antigravity loads the skills, the `beto-agent` subagent, and the `beto-mode` hooks
+(`hooks.json` at the plugin root -> `hooks/agy-hook.py`). For the author's personal
+global rules, install the `personal/` subdirectory as a separate Antigravity plugin
+(`agy plugin install ./personal` from a checkout), which loads `personal/global-rules.md`
+via `personal/rules/AGENTS.md`; other users should not install it.
 
-`beto-mode` activates through its skill description in every agent. In Claude, its
-hooks stay off until you type `/beto-mode` or `/beto-mode on`, and `/beto-mode off`
-turns them off again; the state lasts for the session, through resume and
-compaction. While on, they route the session to `beto-mode` and give it a memory file
-next to its transcript. The marketplace also lists
-`beto-frega-personal`, whose `SessionStart` hook injects the author's personal global
-rules into every Claude session; other users should not install it.
+`beto-mode` activates through its skill description in every agent. In Claude and
+Antigravity, its hooks stay off until you type `/beto-mode` or `/beto-mode on`, and
+`/beto-mode off` turns them off again; the state lasts for the session, through
+resume and compaction. While on, they route the session to `beto-mode` and give it a
+memory file next to its transcript (or in the conversation's artifact directory in
+Antigravity). The Claude marketplace also lists `beto-frega-personal`, whose
+`SessionStart` hook injects the author's personal global rules into every Claude
+session; other users should not install it.
 
 Skills are namespaced in Claude and Codex, for example `beto-frega-skills:grilling`.
 Agents receive a change to skills, agents, or hooks only after the plugin is updated

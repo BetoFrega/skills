@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "beto-frega-personal",
+  "displayName": "Beto Frega Personal",
+  "version": "0.5.2",
+  "description": "Beto Frega's personal global agent rules. Not meant for other users.",
+  "author": { "name": "Beto Frega" },
+  "homepage": "https://github.com/BetoFrega/skills",
+  "repository": "https://github.com/BetoFrega/skills",
+  "license": "MIT"
+}
