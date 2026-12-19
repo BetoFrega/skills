@@ -46,7 +46,7 @@ set_entry() { # <plugin name> <version>: the first version line after its name
   mv "$market.tmp" "$market"
 }
 
-if grep -qE '^(skills|agents|hooks|commands|\.claude-plugin|\.codex-plugin|\.antigravity-plugin)/' <<<"$changed" &&
+if grep -qE '^(skills|agents|hooks|commands|\.claude-plugin|\.codex-plugin|\.antigravity-plugin)/|^hooks\.json$' <<<"$changed" &&
   [ "$(version_at "$before" .claude-plugin/plugin.json .version)" = \
     "$(version_at "$after" .claude-plugin/plugin.json .version)" ]; then
   new=$(next "$(jq -r .version .claude-plugin/plugin.json)")
@@ -60,5 +60,7 @@ fi
 if grep -q '^personal/' <<<"$changed" &&
   [ "$(version_at "$before" "$market" "$personal_entry")" = \
     "$(version_at "$after" "$market" "$personal_entry")" ]; then
-  set_entry beto-frega-personal "$(next "$(jq -r "$personal_entry" "$market")")"
+  new_personal=$(next "$(jq -r "$personal_entry" "$market")")
+  set_entry beto-frega-personal "$new_personal"
+  set_version personal/.antigravity-plugin/plugin.json "$new_personal"
 fi
