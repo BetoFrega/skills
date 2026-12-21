@@ -100,7 +100,8 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 - **Price the Experiment** (`price-the-experiment`). Tempted to prototype, spike, or
   measure before deciding.
 - **Don't Spend Avoidable Time** (`dont-spend-avoidable-time`). Choosing between paths,
-  sequencing work, or deliberating longer than the next step needs.
+  sequencing work, deliberating longer than the next step needs, or about to run a
+  test suite, benchmark, or other slow check.
 - **Build the Lever** (`build-the-lever`). Any non-trivial edit, migration, analysis,
   or check that a script, codemod, or generator could do or prove.
 - **Sequence Verifiable Units** (`sequence-verifiable-units`). Multi-step work, sweeps,

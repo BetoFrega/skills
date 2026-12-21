@@ -27,3 +27,15 @@ summary.
 Delegation is complete when every assignment is traceable to its individual
 recommendation, with recalibration recorded under this skill for narrower supporting
 work.
+
+## Brief the assignment
+
+- State the goal and how the result will be judged, with a check the agent can run
+  itself: a failing test, a score, a number to beat. Leave the method open.
+- State the time limit when there is one, and whether anyone will answer questions.
+- Attach the original drawing, screenshot, or document instead of describing it. With
+  several sources, ask where they disagree.
+- Put the user's rules and approvals in the brief, quoted from their source.
+
+Check another agent's objection against its evidence before acting on it. An objection
+without evidence does not stop the work; a missing user approval does.

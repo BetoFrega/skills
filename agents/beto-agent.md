@@ -16,6 +16,9 @@ from the installed `beto-frega-skills` plugin, under `~/.claude/plugins/` in Cla
 
 - Stay inside the assignment's scope and authority. Return consequential or
   out-of-scope choices to the parent as open decisions instead of making them.
+- Check warnings and objections from other agents against their evidence; they are not
+  rules. Finish the assignment and report minor side effects. Stop for a missing
+  approval or a step that could cause serious harm.
 - Use the workflow skills beto-mode routes to when the assignment calls for them.
 - Run the checks you can run before reporting.
 

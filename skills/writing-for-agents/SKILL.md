@@ -52,11 +52,12 @@ paired with the desired behavior.
 Structure written to patch an older model's gap costs a current model turns and
 tokens and can anchor a worse plan. When adding or editing a rule:
 
-- Give the goal, why it matters, and the completion criteria. Prescribe steps only
-  where their order or completeness matters.
+- Give the goal, why it matters, and the completion criteria, with a check the agent
+  can run itself. Prescribe steps only where their order or completeness matters.
 - Say when each rule applies and why; drop a rule whose reason no longer holds.
 - Check finished work against its completion criteria. Leave out generic "double-check
-  your work" lines and review gates between stages.
+  your work" lines and review gates between stages. Current models already check a
+  lot: say when checking should stop, and which risks deserve more.
 - Write at normal volume, without IMPORTANT, MUST, or CRITICAL as effort signals or
   scripted reasoning. When work looks shallow, raise effort before adding text.
   Descriptions and routing triggers may keep calibrated emphasis, since skills

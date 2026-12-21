@@ -37,14 +37,19 @@ decisions whose errors would be silent, expensive, or spread.
 Review: a balanced model; a strong workhorse for subtle invariants; the highest for
 frontier decisions.
 
-Current Claude anchors: Fable 5.1 is the highest, frontier capability, and Opus 5.5 is
-a strong workhorse at lower rates. Capability does not decide effort or cost.
+Current Claude anchors: Fable 5.2 is the highest, frontier capability, and the choice
+for leading many agents or for days of unattended work. Opus 5.6 is a strong workhorse
+at lower rates, and the choice for work from drawings or screenshots, 3D, mouse-driven
+screens, and open problems with a score to beat. Capability does not decide effort or
+cost.
 
 ## Choose effort
 
 Choose effort separately: the lowest for obvious edits with precedent, middle for
 settled contained work, high for investigation, competing approaches, or subtle
-judgment, and the top level only for broad frontier decisions.
+judgment, and the top level only for broad frontier decisions. Effort levels do not
+map across models: when the model changes, start again from its default instead of
+carrying the old level over.
 
 ## Compare expected cost
 
