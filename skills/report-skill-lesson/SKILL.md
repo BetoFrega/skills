@@ -55,8 +55,9 @@ Before showing the draft, trace each name, path, identifier, number, date, link,
 quote, and domain detail in it to the plugin's own files or issues, or to the public
 documentation or generic output of a third-party tool the lesson depends on. Replace
 each one that traces only to the source with its generic form, then check that the
-remaining details together do not identify the source. When the lesson cannot be understood without a
-source fact, publish nothing and tell the user which fact it needs.
+remaining details together do not identify the source. When the lesson cannot be
+understood without a source fact, publish nothing and tell the user which fact it
+needs.
 
 ## Check duplicates and publish
 
