@@ -10,8 +10,8 @@ reveal risk, especially in the cases the description lists. Whether to consult i
 your call, and it needs no per-call approval. A change that spans many layers is not
 by itself a reason.
 
-Choose the model with [model-selection](../model-selection/SKILL.md). Prefer Fable 5.1
-for consequential decisions, diagnoses, plans, and reviews, and Opus 5.5 for stalls,
+Choose the model with [model-selection](../model-selection/SKILL.md). Prefer Fable 5.2
+for consequential decisions, diagnoses, plans, and reviews, and Opus 5.6 for stalls,
 repeated errors, complex algorithms, or cross-layer interactions without such a
 decision. These preferences override lowest-cost selection when the model is available
 and compatible with the tools, context, and data retention; otherwise use the next

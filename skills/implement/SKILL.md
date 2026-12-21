@@ -15,7 +15,11 @@ configuration entry and affected record references into delegated work.
 Before coding a ticket, read its related tickets: parent, siblings, dependencies, and
 the tickets it blocks. Keep the code within the contracts they fix, such as
 interfaces, data formats, and accepted decisions, and bring a needed change through
-recommend before making it.
+recommend before making it. Open the original drawings, screenshots, and sketches the
+ticket links, and report where its sources disagree.
+
+When a requirement changes midway, everything the change does not mention stays as it
+was, and the earlier acceptance criteria still hold. Recheck the ones the rework touches.
 
 Explain the intended behavior and responsibility changes in conversation without
 assuming the user read the spec. Bring unresolved consequential domain, product, or
