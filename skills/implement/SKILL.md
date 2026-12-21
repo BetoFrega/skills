@@ -31,8 +31,11 @@ verification establishes or leaves uncertain. Keep detail proportional to signif
 Use [tdd](../tdd/SKILL.md) where possible, at pre-agreed seams. Run typechecking and
 single test files regularly, then the full suite once at the end. Once the work
 passes and the change is one a user touches, run its
-[QA journeys](references/qa-journeys.md) and fix the defects they find. Then make a
-simplification pass per
+[QA journeys](references/qa-journeys.md) and fix the defects they find. When the
+change alters what a user sees on screen, run the
+[visual critique](../demo-day/references/visual-critique.md) on the changed screens,
+reusing the journeys' screenshots. Fix the flaws this change introduced or was asked
+to improve, and report the others. Then make a simplification pass per
 [Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md)'s
 "Simplify again in the same change", check the comments you wrote against
 [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md),
