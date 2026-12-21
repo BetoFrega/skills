@@ -21,6 +21,10 @@ Use one shared component, located with shared UI, fixed at bottom-center and vis
 - Keyboard left/right arrows cycle except while an input, textarea, or contenteditable element has focus.
 - Hide the switcher in production builds.
 
+## Critique and hand over
+
+Run the [visual critique](../demo-day/references/visual-critique.md) on the variants before handing them over. Fix flaws within each variant and keep the variants different from one another.
+
 Give the user the URL and variant keys; allow combining parts from different variants.
 
 ## Capture and integrate

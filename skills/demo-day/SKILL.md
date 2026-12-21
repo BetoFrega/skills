@@ -94,7 +94,9 @@ passes, following [recording](references/recording.md).
    story. Be bold on the key moment and brisk elsewhere. Record the answers in the
    Staging column.
 2. **Record** from a clean setup, following the Staging column, and check the frames.
-3. **Get approval.** Send each video and ask for direction notes. Turn each note into
+3. **Critique** each video through [visual critique](references/visual-critique.md)
+   before the user sees it.
+4. **Get approval.** Send each video and ask for direction notes. Turn each note into
    a Staging change and record that feature again. A video is done only when the user
    approves it ([Evidence Before Claims](../beto-mode/principles/evidence-before-claims.md));
    until then the report marks it awaiting approval.
