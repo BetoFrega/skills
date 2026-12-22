@@ -296,8 +296,10 @@ records. Use semantic compression when the task specifically needs that represen
 - [skills/](skills/): canonical workflows, references, scripts, and agent metadata.
 - [agents/](agents/): Claude and Antigravity subagents shipped with the plugin, such
   as `beto-agent`, the delegate that reads beto-mode before working.
-- [hooks/](hooks/): the Claude hooks that `/beto-mode on` turns on for a session,
-  which point it to `beto-mode` and its session memory file.
+- [hooks/](hooks/): the Claude hooks. `/beto-mode on` turns on the ones that point a
+  session to `beto-mode` and its session memory file. `pr-screenshots.py` is always on:
+  it denies opening, or marking ready, a PR that changes UI files when its body has no
+  screenshots. It needs `python3`.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace

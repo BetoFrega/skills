@@ -1,5 +1,28 @@
 {
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(gh *)",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-screenshots.py\"",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*__(create|update)_pull_request$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-screenshots.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
