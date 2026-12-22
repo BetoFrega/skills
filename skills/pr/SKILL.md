@@ -129,8 +129,12 @@ with `--attach` (gh 2.99 or later), which uploads it and swaps the path for the
 uploaded URL. Where `gh pr ... --attach` cannot run, as in Claude Code cloud
 sessions, which refuse GitHub GraphQL, publish the screenshots as a private Claude
 artifact, labelled by route, state, viewport and commit, and link it in the body
-instead. Until the body shows or links them, keep the PR in draft and name the
-missing screenshots and what blocks capturing or uploading them.
+instead. Until the body shows or links them, keep the PR in draft with a
+`Missing screenshots:` line that names which are missing and what blocks capturing or
+uploading them. When the diff touches UI files but nothing on screen changes, write
+`No visual change:` with the reason. In Claude, a plugin hook reads these lines and
+denies opening or marking ready a UI PR whose body has neither visuals nor the
+line that applies.
 
 ### Merge Danger
 
