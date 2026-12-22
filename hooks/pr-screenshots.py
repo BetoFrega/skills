@@ -273,10 +273,10 @@ class Script:
         self.found.append(Creation(repo, base, head, draft, body, self.cwd, self.commits))
 
     def ready(self, repo: str | None, selector: str | None) -> None:
+        here = checkout_repo(self.cwd) if self.edits else None
+
         def same_pr(edit: BodyEdit) -> bool:
-            if edit.selector != selector:
-                return False
-            return edit.repo == repo or checkout_repo(self.cwd) == (edit.repo or repo)
+            return edit.selector == selector and (edit.repo or here) == (repo or here)
 
         edit = next(filter(same_pr, reversed(self.edits)), None)
         self.found.append(Readying(repo, selector, self.cwd, edit))
