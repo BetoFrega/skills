@@ -97,7 +97,7 @@ class PrScreenshots(unittest.TestCase):
         self.change("src/Cart.tsx")
         create = "gh pr create --title Cart --body '**No visual change:**{}'"
         self.assertIsNone(self.bash(create.format(" renames a prop")))
-        self.assertDenied(self.bash(create.format("")))
+        self.assertDenied(self.bash(create.format("\n\n## Merge Danger")))
 
     def test_pr_without_shipped_ui_files_passes(self):
         self.change("src/cart.ts")
@@ -106,7 +106,7 @@ class PrScreenshots(unittest.TestCase):
 
     def test_reads_heredoc_and_body_file(self):
         self.change("src/Cart.tsx")
-        heredoc = "gh pr create --title Cart --body \"$(cat <<'EOF'\nDon't merge \"yet\".\n{}\nEOF\n)\""
+        heredoc = "# Cart's PR\ngh pr create --title Cart --body \"$(cat <<'EOF'\nDon't merge \"yet\".\n{}\nEOF\n)\""
         self.assertDenied(self.bash(heredoc.format("")))
         self.assertIsNone(self.bash(heredoc.format(ARTIFACT)))
         body = self.root / "body.md"
@@ -174,6 +174,7 @@ class PrScreenshots(unittest.TestCase):
 
     def test_mentioning_the_command_is_not_running_it(self):
         self.change("src/Cart.tsx")
+        self.assertIsNone(self.bash("# don't gh pr create yet\ngit status"))
         self.assertIsNone(self.bash("gh issue create --title x --body 'run gh pr create'"))
 
     def test_unreadable_pr_passes_with_a_notice(self):

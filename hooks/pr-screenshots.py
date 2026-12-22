@@ -29,7 +29,7 @@ VISUAL = re.compile(
     re.I,
 )
 MISSING = re.compile(r"missing screenshots\W{0,2}:", re.I)
-NO_VISUAL_CHANGE = re.compile(r"no visual change\W{0,2}:\W*\w", re.I)
+NO_VISUAL_CHANGE = re.compile(r"no visual change\W{0,2}:[^\w\n]*\w", re.I)
 
 DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
 `beto-frega-skills:pr` and do one of these:
@@ -46,6 +46,9 @@ BODY_FILE = re.compile(
     r"\s*[\"']?(?:body=@)?([^\s\"')]+)"
 )
 HEREDOC = re.compile(r"<<-?\s*([\"']?)(\w+)\1([^\n]*)\n.*?^\s*\2\b", re.S | re.M)
+QUOTED_OR_COMMENT = re.compile(
+    r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?:^|(?<=\s))#[^\n]*""", re.S | re.M
+)
 PULLS_PATH = re.compile(r"^/?repos/([^/]+/[^/]+)/pulls$")
 READY_PATH = re.compile(r"^/?repos/([^/]+/[^/]+)/pulls/(\d+)/ccr/ready_for_review$")
 PR_URL = re.compile(r"github\.com/([^/]+/[^/]+)/pull/(\d+)")
@@ -87,7 +90,7 @@ def run(args: list[str], cwd: str) -> str:
 
 def shell_commands(script: str) -> list[list[str]]:
     script = HEREDOC.sub(r"\3", script).replace("\\\n", " ")
-    script = re.sub(r"^\s*#.*$", "", script, flags=re.M)
+    script = QUOTED_OR_COMMENT.sub(lambda m: "" if m[0].startswith("#") else m[0], script)
     lexer = shlex.shlex(script, posix=True, punctuation_chars=";&|()\n")
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
