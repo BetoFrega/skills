@@ -218,7 +218,7 @@ class Script:
             self.create(repo, base, head, "--draft" in args or "-d" in args, body)
         elif args[:2] == ["pr", "edit"]:
             if passes_body(args):
-                self.edits.append(BodyEdit(*target_pr(repo, args[2:]), self.pr_body(args)))
+                self.edit(*target_pr(repo, args[2:]), self.pr_body(args))
         elif args[:2] == ["pr", "ready"] and "--undo" not in args:
             self.ready(*target_pr(repo, args[2:]))
         elif args[:1] == ["api"]:
@@ -254,7 +254,7 @@ class Script:
                     named_repo(pulls[1]), fields.get("base"), fields.get("head"), draft, body
                 )
             elif method == "PATCH" and "body" in fields and (pull := PULL_PATH.match(path)):
-                self.edits.append(BodyEdit(named_repo(pull[1]), pull[2], fields["body"]))
+                self.edit(named_repo(pull[1]), pull[2], fields["body"])
             elif ready := READY_PATH.match(path):
                 self.ready(named_repo(ready[1]), ready[2])
         if "graphql" in args:
@@ -272,13 +272,12 @@ class Script:
     def create(self, repo, base, head, draft: bool, body: str | None) -> None:
         self.found.append(Creation(repo, base, head, draft, body, self.cwd, self.commits))
 
+    def edit(self, repo: str | None, selector: str | None, body: str | None) -> None:
+        self.edits.append(BodyEdit(repo or checkout_repo(self.cwd), selector, body))
+
     def ready(self, repo: str | None, selector: str | None) -> None:
-        here = checkout_repo(self.cwd) if self.edits else None
-
-        def same_pr(edit: BodyEdit) -> bool:
-            return edit.selector == selector and (edit.repo or here) == (repo or here)
-
-        edit = next(filter(same_pr, reversed(self.edits)), None)
+        target = (repo or checkout_repo(self.cwd), selector)
+        edit = next((e for e in reversed(self.edits) if (e.repo, e.selector) == target), None)
         self.found.append(Readying(repo, selector, self.cwd, edit))
 
 

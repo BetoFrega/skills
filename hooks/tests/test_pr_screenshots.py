@@ -190,6 +190,8 @@ class PrScreenshots(unittest.TestCase):
         self.assertIsNone(self.bash(f"gh pr edit 7 --body '{ARTIFACT}' && gh pr ready 7"))
         edit_elsewhere = f"gh pr edit 7 -R acme/web --body '{ARTIFACT}'"
         self.assertDenied(self.bash(f"{edit_elsewhere} && gh pr ready 7"))
+        edit_outside = f"cd /tmp && gh pr edit 7 --body '{ARTIFACT}'; cd {self.repo}"
+        self.assertDenied(self.bash(f"{edit_outside}; gh pr ready 7"))
         edit_here = f"gh pr edit 7 -R acme/shop --body '{ARTIFACT}'"
         self.assertIsNone(self.bash(f"{edit_here} && gh pr ready 7"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
