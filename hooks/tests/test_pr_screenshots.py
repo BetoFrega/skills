@@ -201,6 +201,7 @@ class PrScreenshots(unittest.TestCase):
             "repos/acme/web/pulls/9": "Checked.",
         }
         self.assertDenied(self.bash(ready), "a.css")
+        self.assertIn("2 PR ids", self.bash(ready + " -f client=PR_y")["additionalContext"])
 
     def test_graphql_creation_passes_with_a_notice(self):
         output = self.bash("gh api graphql -f query='mutation { createPullRequest }'")

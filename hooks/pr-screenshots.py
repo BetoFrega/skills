@@ -269,10 +269,10 @@ class Script:
         if "createPullRequest" in query:
             raise Unreadable("PRs created through GraphQL are not read")
         if "markPullRequestReadyForReview" in query:
-            node = re.search(r"\bPR_\w+", fields)
-            if not node:
-                raise Unreadable("the GraphQL call names no PR id")
-            self.found.append(Readying(None, None, self.cwd, node_id=node[0]))
+            nodes = set(re.findall(r"\bPR_[\w-]+", fields))
+            if len(nodes) != 1:
+                raise Unreadable(f"the GraphQL call names {len(nodes)} PR ids instead of one")
+            self.found.append(Readying(None, None, self.cwd, node_id=nodes.pop()))
 
     def create(self, repo, base, head, draft: bool, body: str | None) -> None:
         self.found.append(Creation(repo, base, head, draft, body, self.cwd, self.commits))
