@@ -95,7 +95,7 @@ class PrScreenshots(unittest.TestCase):
         self.assertDenied(self.bash("gh pr create --draft --title Cart --body Cart"))
         label = "gh pr create --draft --title Cart --body '**Missing screenshots:**\n{}'"
         self.assertIsNone(self.bash(label.format("\n- empty cart: no seed")))
-        self.assertDenied(self.bash(label.format("\n## Merge Danger")))
+        self.assertDenied(self.bash(label.format("-\n## Merge Danger")))
 
     def test_no_visual_change_needs_a_reason(self):
         self.change("src/Cart.tsx")

@@ -29,7 +29,7 @@ VISUAL = re.compile(
     r"|https://claude\.ai/(\S*/)?artifacts?/\w|https://github\.com/user-attachments/",
     re.I,
 )
-DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+]\s[^\w\n]*)?\w"
+DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+][ \t][^\w\n]*)?\w"
 MISSING = re.compile("missing screenshots" + DETAILS, re.I)
 NO_VISUAL_CHANGE = re.compile("no visual change" + DETAILS, re.I)
 
