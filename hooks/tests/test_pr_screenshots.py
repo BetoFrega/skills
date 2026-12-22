@@ -172,6 +172,8 @@ class PrScreenshots(unittest.TestCase):
             "repos/{owner}/{repo}/pulls/7": "Checked in the browser.",
             "repos/acme/shop/pulls/7/files?per_page=100": "src/Cart.tsx",
             "repos/acme/shop/pulls/7": "Checked in the browser.",
+            "repos/acme/web/pulls/7/files?per_page=100": "src/Cart.tsx",
+            "repos/acme/web/pulls/7": "Checked in the browser.",
         }
         for ready in (
             "gh pr ready",
@@ -194,6 +196,7 @@ class PrScreenshots(unittest.TestCase):
         self.assertDenied(self.bash(f"{edit_outside}; gh pr ready 7"))
         edit_here = f"gh pr edit 7 -R acme/shop --body '{ARTIFACT}'"
         self.assertIsNone(self.bash(f"{edit_here} && gh pr ready 7"))
+        self.assertDenied(self.bash(f"{edit_here} && gh pr ready 7 -R acme/web"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
         self.assertIsNone(self.bash("gh pr ready --help"))
         self.answers["repos/{owner}/{repo}/pulls/7"] = ARTIFACT
