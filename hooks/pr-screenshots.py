@@ -212,27 +212,22 @@ class Script:
         if "--help" in args:
             return
         if args[:2] in (["pr", "create"], ["pr", "new"]) and "--dry-run" not in args:
-            body = self.pr_body(args)
-            if body == "" and BODY_FROM_ELSEWHERE & {arg.split("=")[0] for arg in args}:
-                body = None
+            elsewhere = BODY_FROM_ELSEWHERE & {arg.split("=")[0] for arg in args}
+            body = self.pr_body(args) if passes_body(args) else None if elsewhere else ""
             base, head = option(args, "-B", "--base"), option(args, "-H", "--head")
             self.create(repo, base, head, "--draft" in args or "-d" in args, body)
         elif args[:2] == ["pr", "edit"]:
-            body = self.pr_body(args)
-            if body != "":
-                self.edits.append(BodyEdit(*target_pr(repo, args[2:]), body))
+            if passes_body(args):
+                self.edits.append(BodyEdit(*target_pr(repo, args[2:]), self.pr_body(args)))
         elif args[:2] == ["pr", "ready"] and "--undo" not in args:
             self.ready(*target_pr(repo, args[2:]))
         elif args[:1] == ["api"]:
             self.follow_api(args)
 
     def pr_body(self, args: list[str]) -> str | None:
-        """The body a `gh pr` command passes; empty when it passes none."""
         if (body := option(args, "-b", "--body")) is not None:
             return self.text(body)
-        if (file := option(args, "-F", "--body-file")) is not None:
-            return self.file(file, args)
-        return ""
+        return self.file(option(args, "-F", "--body-file") or "-", args)
 
     def follow_api(self, args: list[str]) -> None:
         fields: dict = {}
@@ -279,7 +274,9 @@ class Script:
 
     def ready(self, repo: str | None, selector: str | None) -> None:
         def same_pr(edit: BodyEdit) -> bool:
-            return edit.selector == selector and (None in (edit.repo, repo) or edit.repo == repo)
+            if edit.selector != selector:
+                return False
+            return edit.repo == repo or checkout_repo(self.cwd) == (edit.repo or repo)
 
         edit = next(filter(same_pr, reversed(self.edits)), None)
         self.found.append(Readying(repo, selector, self.cwd, edit))
@@ -293,6 +290,10 @@ def option(args: list[str], *names: str) -> str | None:
         if equals and name in names:
             return value
     return None
+
+
+def passes_body(args: list[str]) -> bool:
+    return option(args, "-b", "--body", "-F", "--body-file") is not None
 
 
 def without_repo_option(args: list[str]) -> list[str]:

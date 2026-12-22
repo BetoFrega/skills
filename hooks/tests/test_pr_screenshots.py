@@ -188,10 +188,15 @@ class PrScreenshots(unittest.TestCase):
             with self.subTest(ready):
                 self.assertDenied(self.bash(ready), "src/Cart.tsx")
         self.assertIsNone(self.bash(f"gh pr edit 7 --body '{ARTIFACT}' && gh pr ready 7"))
+        edit_elsewhere = f"gh pr edit 7 -R acme/web --body '{ARTIFACT}'"
+        self.assertDenied(self.bash(f"{edit_elsewhere} && gh pr ready 7"))
+        edit_here = f"gh pr edit 7 -R acme/shop --body '{ARTIFACT}'"
+        self.assertIsNone(self.bash(f"{edit_here} && gh pr ready 7"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
         self.assertIsNone(self.bash("gh pr ready --help"))
         self.answers["repos/{owner}/{repo}/pulls/7"] = ARTIFACT
         self.assertIsNone(self.bash("gh pr ready 7"))
+        self.assertDenied(self.bash("gh pr edit 7 --body '' && gh pr ready 7"))
 
     def test_graphql_ready_checks_the_pr_it_names(self):
         ready = "gh api graphql -f query='mutation($id: ID!) { markPullRequestReadyForReview }' -f id=PR_x"
