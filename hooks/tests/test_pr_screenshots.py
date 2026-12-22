@@ -85,6 +85,7 @@ class PrScreenshots(unittest.TestCase):
         )
         self.assertIsNone(self.bash(create.format(ARTIFACT)))
         self.assertIsNone(self.bash(create.format("![after](./after.png)")))
+        self.assertIsNone(self.bash(create.format("[after](https://cdn.acme.org/after.png)")))
 
     def test_missing_screenshots_line_only_holds_for_a_draft(self):
         self.change("src/Cart.tsx")
@@ -92,6 +93,9 @@ class PrScreenshots(unittest.TestCase):
         self.assertIsNone(self.bash(create + "--draft"))
         self.assertDenied(self.bash(create), "still has a `Missing screenshots:` line")
         self.assertDenied(self.bash("gh pr create --draft --title Cart --body Cart"))
+        label = "gh pr create --draft --title Cart --body '**Missing screenshots:**\n{}'"
+        self.assertIsNone(self.bash(label.format("\n- empty cart: no seed")))
+        self.assertDenied(self.bash(label.format("\n## Merge Danger")))
 
     def test_no_visual_change_needs_a_reason(self):
         self.change("src/Cart.tsx")
@@ -104,18 +108,46 @@ class PrScreenshots(unittest.TestCase):
         self.change("src/Cart.test.tsx")
         self.assertIsNone(self.bash("gh pr create --title Cart --body Cart"))
 
+    def test_only_the_submitted_body_counts(self):
+        self.change("src/Cart.tsx")
+        self.assertDenied(self.bash(f"gh pr create --title '{ARTIFACT}' --body Cart # {ARTIFACT}"))
+        self.assertDenied(self.bash(f"echo '{ARTIFACT}' && gh pr create --title x --body x"))
+
+    def test_body_only_known_by_running_the_command_is_denied(self):
+        self.change("src/Cart.tsx")
+        for source in ("--body \"$(./body.sh)\"", "--fill", "--body-file /nowhere.md"):
+            with self.subTest(source):
+                self.assertDenied(
+                    self.bash(f"gh pr create --title x {source}"), "cannot be read before"
+                )
+
     def test_reads_heredoc_and_body_file(self):
         self.change("src/Cart.tsx")
         heredoc = "# Cart's PR\ngh pr create --title Cart --body \"$(cat <<'EOF'\nDon't merge \"yet\".\n{}\nEOF\n)\""
         self.assertDenied(self.bash(heredoc.format("")))
         self.assertIsNone(self.bash(heredoc.format(ARTIFACT)))
-        body = self.root / "body.md"
+        for given in (
+            "BODY=$(cat <<'EOF'\n{}\nEOF\n)\ngh pr create --title x --body \"$BODY\"",
+            "D=/tmp\ncat > $D/pr-new.md <<'EOF'\n{}\nEOF\ngh pr create --title x --body-file $D/pr-new.md",
+            "gh pr create --title x --body-file - <<'EOF'\n{}\nEOF",
+        ):
+            with self.subTest(given):
+                self.assertDenied(self.bash(given.format("Checked.")), "neither shows")
+                self.assertIsNone(self.bash(given.format(ARTIFACT)))
+        body = self.root / "PR evidence.md"
         body.write_text("Checked.")
-        self.assertDenied(self.bash(f"gh pr create --title Cart --body-file {body}"))
+        self.assertDenied(self.bash(f"gh pr create --title Cart --body-file '{body}'"))
         body.write_text(ARTIFACT)
-        self.assertIsNone(self.bash(f"gh pr create --title Cart --body-file {body}"))
+        self.assertIsNone(self.bash(f"gh pr create --title Cart --body-file '{body}'"))
+        self.assertIsNone(self.bash(f"gh pr create --title Cart --body-file - < '{body}'"))
         rest = "gh api repos/acme/shop/pulls -f base=main -f head=feature -F "
         self.assertIsNone(self.bash(f'{rest}"body=@{body}"'))
+        payload = self.root / "pr.json"
+        fields = {"base": "main", "head": "feature", "draft": True}
+        for text, denied in (("Missing screenshots: cart", False), ("Checked.", True)):
+            payload.write_text(json.dumps({**fields, "body": text}))
+            output = self.bash(f"gh api repos/acme/shop/pulls --input {payload}")
+            self.assertEqual(bool(output), denied)
 
     def test_counts_files_the_same_command_commits(self):
         self.change("src/New.vue", commit=False)
@@ -147,14 +179,36 @@ class PrScreenshots(unittest.TestCase):
             "gh pr ready 7",
             "gh pr ready https://github.com/acme/shop/pull/7",
             "gh api -X POST repos/acme/shop/pulls/7/ccr/ready_for_review",
-            "gh api graphql -f query='mutation { markPullRequestReadyForReview }'",
+            "gh -R acme/shop pr ready 7",
+            "gh pr ready 7 --repo acme/shop",
+            "gh pr ready 8; gh pr ready 7",
+            "gh pr edit 7 --title x && gh pr ready 7",
+            f"gh pr edit 6 --body '{ARTIFACT}' && gh pr ready 7",
         ):
             with self.subTest(ready):
                 self.assertDenied(self.bash(ready), "src/Cart.tsx")
         self.assertIsNone(self.bash(f"gh pr edit 7 --body '{ARTIFACT}' && gh pr ready 7"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
+        self.assertIsNone(self.bash("gh pr ready --help"))
         self.answers["repos/{owner}/{repo}/pulls/7"] = ARTIFACT
         self.assertIsNone(self.bash("gh pr ready 7"))
+
+    def test_graphql_ready_checks_the_pr_it_names(self):
+        ready = "gh api graphql -f query='mutation($id: ID!) { markPullRequestReadyForReview }' -f id=PR_x"
+        self.answers = {
+            "graphql": "acme/web 9",
+            "repos/acme/web/pulls/9/files?per_page=100": "a.css",
+            "repos/acme/web/pulls/9": "Checked.",
+        }
+        self.assertDenied(self.bash(ready), "a.css")
+
+    def test_graphql_creation_passes_with_a_notice(self):
+        output = self.bash("gh api graphql -f query='mutation { createPullRequest }'")
+        self.assertIn("created through GraphQL", output["additionalContext"])
+
+    def test_fork_head_is_compared_on_github(self):
+        self.answers = {"repos/acme/shop/compare/main...ana:feature": "src/Cart.tsx"}
+        self.assertDenied(self.bash("gh pr create -B main -H ana:feature -t x -b x"))
 
     def test_github_mcp_tools(self):
         self.answers = {

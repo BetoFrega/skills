@@ -25,11 +25,13 @@ UI_FILE = re.compile(
 NOT_SHIPPED_UI = re.compile(r"(^|/)(tests?|__tests__|__mocks__|e2e)/|\.(test|spec|stories)\.", re.I)
 VISUAL = re.compile(
     r"!\[[^\]]*\]\([^)\s]+|<(img|video)\b"
+    r"|(\]\(|https?://)[^)\s]+\.(png|jpe?g|gif|webp|mp4|webm|mov)\b"
     r"|https://claude\.ai/(\S*/)?artifacts?/\w|https://github\.com/user-attachments/",
     re.I,
 )
-MISSING = re.compile(r"missing screenshots\W{0,2}:", re.I)
-NO_VISUAL_CHANGE = re.compile(r"no visual change\W{0,2}:[^\w\n]*\w", re.I)
+DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+]\s[^\w\n]*)?\w"
+MISSING = re.compile("missing screenshots" + DETAILS, re.I)
+NO_VISUAL_CHANGE = re.compile("no visual change" + DETAILS, re.I)
 
 DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
 `beto-frega-skills:pr` and do one of these:
@@ -38,17 +40,22 @@ Evidence. Screenshots you already captured count once the body has them.
 - Keep the PR in draft with a `Missing screenshots:` line that names which are missing \
 and what blocks them.
 - If nothing on screen changes, add a `No visual change:` line with the reason.
-The check reads the body from this call or the file it passes; for a PR that already \
-exists, update its body first."""
-
-BODY_FILE = re.compile(
-    r"(?:--body-file[= ]|-F\s|--field[= ]|--input[= ]|\bcat\s|\$\(<)"
-    r"\s*[\"']?(?:body=@)?([^\s\"')]+)"
+For a PR that already exists, update its body first."""
+UNRESOLVED_BODY = (
+    "cannot be read before the call runs (write it to a file in an earlier call and pass that file)"
 )
-HEREDOC = re.compile(r"<<-?\s*([\"']?)(\w+)\1([^\n]*)\n.*?^\s*\2\b", re.S | re.M)
+
+HEREDOC = re.compile(r"<<-?\s*([\"']?)(\w+)\1([^\n]*)\n(.*?)^\s*\2\b", re.S | re.M)
+HEREDOC_MARK = re.compile("\x01(\\d+)\x01")
 QUOTED_OR_COMMENT = re.compile(
     r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?:^|(?<=\s))#[^\n]*""", re.S | re.M
 )
+SUBSTITUTION_ONLY = re.compile(r"^\s*(\$\w+|\$\{[^}]*\}|\$\(.*\)|`.*`)\s*$", re.S)
+BODY_FROM_ELSEWHERE = {
+    "-f", "--fill", "--fill-first", "--fill-verbose", "-e", "--editor", "-w", "--web",
+    "-T", "--template", "--recover",
+}  # fmt: skip
+PULL_PATH = re.compile(r"^/?repos/([^/]+/[^/]+)/pulls/(\d+)$")
 PULLS_PATH = re.compile(r"^/?repos/([^/]+/[^/]+)/pulls$")
 READY_PATH = re.compile(r"^/?repos/([^/]+/[^/]+)/pulls/(\d+)/ccr/ready_for_review$")
 PR_URL = re.compile(r"github\.com/([^/]+/[^/]+)/pull/(\d+)")
@@ -63,16 +70,23 @@ class Creation(NamedTuple):
     base: str | None
     head: str | None
     draft: bool
-    body: str
+    body: str | None  # None: the call takes it from somewhere this hook cannot read
     cwd: str
     commits_first: bool = False
 
 
-class Readying(NamedTuple):
+class BodyEdit(NamedTuple):
     repo: str | None
     selector: str | None
-    new_body: str | None
+    body: str | None
+
+
+class Readying(NamedTuple):
+    repo: str | None
+    selector: str | None  # number or branch; None is the current branch's PR
     cwd: str
+    edit: BodyEdit | None = None
+    node_id: str | None = None
 
 
 def run(args: list[str], cwd: str) -> str:
@@ -88,20 +102,187 @@ def run(args: list[str], cwd: str) -> str:
 # --- Reading the tool call ---------------------------------------------------
 
 
-def shell_commands(script: str) -> list[list[str]]:
-    script = HEREDOC.sub(r"\3", script).replace("\\\n", " ")
-    script = QUOTED_OR_COMMENT.sub(lambda m: "" if m[0].startswith("#") else m[0], script)
-    lexer = shlex.shlex(script, posix=True, punctuation_chars=";&|()\n")
-    lexer.whitespace = " \t\r"
-    lexer.whitespace_split = True
-    lexer.commenters = ""
-    commands: list[list[str]] = [[]]
-    for token in lexer:
-        if set(token) <= set(";&|()\n"):
-            commands.append([])
-        elif commands[-1] or not re.match(r"^\w+=", token):
-            commands[-1].append(token)
-    return [command for command in commands if command]
+class Script:
+    """A Bash command, read far enough to tell which PR calls it makes and what body
+    each one sends. Nothing in it runs."""
+
+    def __init__(self, source: str, cwd: str):
+        self.cwd = cwd
+        self.heredocs: list[str] = []
+        self.variables: dict[str, str] = {}
+        self.written_files: dict[str, str | None] = {}
+        self.commits = False
+        self.edits: list[BodyEdit] = []
+        self.found: list[Creation | Readying | Unreadable] = []
+        for command in self.split(source):
+            self.follow(command)
+
+    def split(self, source: str) -> list[list[str]]:
+        def mark(match: re.Match) -> str:
+            self.heredocs.append(match[4])
+            return f" \x01{len(self.heredocs) - 1}\x01 {match[3]}"
+
+        source = HEREDOC.sub(mark, source).replace("\\\n", " ")
+        source = re.sub("\\$\\(\\s*cat\\s+(\x01\\d+\x01)\\s*\\)", r"\1", source)
+        source = QUOTED_OR_COMMENT.sub(lambda m: "" if m[0].startswith("#") else m[0], source)
+        lexer = shlex.shlex(source, posix=True, punctuation_chars=";&|()\n")
+        lexer.whitespace = " \t\r"
+        lexer.whitespace_split = True
+        lexer.commenters = ""
+        commands: list[list[str]] = [[]]
+        for token in lexer:
+            if token and set(token) <= set(";&|()\n"):
+                commands.append([])
+            else:
+                commands[-1].append(token)
+        return [command for command in commands if command]
+
+    def follow(self, command: list[str]) -> None:
+        if command[0] == "export":
+            command = command[1:]
+        while command and (assignment := re.match(r"^(\w+)=(.*)$", command[0], re.S)):
+            self.variables[assignment[1]] = self.expand(assignment[2])
+            command = command[1:]
+        if not command:
+            return
+        name, args = os.path.basename(command[0]), command[1:]
+        if name == "cd" and args:
+            self.cwd = self.path(args[0])
+        elif name == "git" and "commit" in args:
+            self.commits = True
+        elif name == "gh":
+            try:
+                self.follow_gh(args)
+            except Unreadable as error:
+                self.found.append(error)
+        written = self.redirection(args, ">") or (args[-1] if name == "tee" and args else None)
+        if written:
+            self.written_files[self.path(written)] = (
+                self.stdin(args) if name in ("cat", "tee") else None
+            )
+
+    def expand(self, text: str) -> str:
+        text = re.sub(
+            r"\$(\w+)|\$\{(\w+)\}",
+            lambda m: self.variables.get(m[1] or m[2], os.environ.get(m[1] or m[2], m[0])),
+            text,
+        )
+        text = re.sub(
+            r"\$\((?:cat\s+|<\s*)[\"']?([^)\"']+?)[\"']?\s*\)",
+            lambda m: self.file(m[1], []) or m[0],
+            text,
+        )
+        return HEREDOC_MARK.sub(lambda m: self.heredocs[int(m[1])], text)
+
+    def path(self, text: str) -> str:
+        return os.path.normpath(os.path.join(self.cwd, os.path.expanduser(self.expand(text))))
+
+    def redirection(self, args: list[str], sign: str) -> str | None:
+        for index, arg in enumerate(args):
+            if match := re.match(rf"^{sign}+(.*)$", arg, re.S):
+                return match[1] or (args[index + 1] if index + 1 < len(args) else None)
+        return None
+
+    def stdin(self, args: list[str]) -> str | None:
+        if source := self.redirection(args, "<"):
+            return self.file(source, [])
+        mark = next((m for a in args if (m := HEREDOC_MARK.fullmatch(a))), None)
+        return self.heredocs[int(mark[1])] if mark else None
+
+    def file(self, name: str, args: list[str]) -> str | None:
+        """The text a command reads from `name`, or None when only running it would tell."""
+        if name == "-":
+            return self.stdin(args)
+        path = self.path(name)
+        if path in self.written_files:
+            return self.written_files[path]
+        try:
+            with open(path, encoding="utf-8", errors="replace") as file:
+                return file.read()
+        except OSError:
+            return None
+
+    def text(self, value: str) -> str | None:
+        expanded = self.expand(value)
+        return None if SUBSTITUTION_ONLY.match(expanded) else expanded
+
+    def follow_gh(self, args: list[str]) -> None:
+        repo = named_repo(option(args, "-R", "--repo"))
+        args = without_repo_option(args)
+        if "--help" in args:
+            return
+        if args[:2] in (["pr", "create"], ["pr", "new"]) and "--dry-run" not in args:
+            body = self.pr_body(args)
+            if body == "" and BODY_FROM_ELSEWHERE & {arg.split("=")[0] for arg in args}:
+                body = None
+            base, head = option(args, "-B", "--base"), option(args, "-H", "--head")
+            self.create(repo, base, head, "--draft" in args or "-d" in args, body)
+        elif args[:2] == ["pr", "edit"]:
+            body = self.pr_body(args)
+            if body != "":
+                self.edits.append(BodyEdit(*target_pr(repo, args[2:]), body))
+        elif args[:2] == ["pr", "ready"] and "--undo" not in args:
+            self.ready(*target_pr(repo, args[2:]))
+        elif args[:1] == ["api"]:
+            self.follow_api(args)
+
+    def pr_body(self, args: list[str]) -> str | None:
+        """The body a `gh pr` command passes; empty when it passes none."""
+        if (body := option(args, "-b", "--body")) is not None:
+            return self.text(body)
+        if (file := option(args, "-F", "--body-file")) is not None:
+            return self.file(file, args)
+        return ""
+
+    def follow_api(self, args: list[str]) -> None:
+        fields: dict = {}
+        source = option(args, "--input")
+        if source is not None:
+            try:
+                fields = json.loads(self.file(source, args) or "")
+            except ValueError:
+                fields = {"body": None}
+        for flag, field in zip(args, args[1:]):
+            name, _, value = field.partition("=")
+            if flag in ("-F", "--field") and value.startswith("@"):
+                fields[name] = self.file(value[1:], args)
+            elif flag in ("-f", "-F", "--field", "--raw-field"):
+                fields[name] = self.text(value)
+
+        method = (option(args, "-X", "--method") or ("POST" if fields else "GET")).upper()
+        for arg in args[1:]:
+            path = self.expand(arg)
+            if method == "POST" and (pulls := PULLS_PATH.match(path)):
+                draft = fields.get("draft") in (True, "true")
+                body = fields.get("body", "")
+                self.create(
+                    named_repo(pulls[1]), fields.get("base"), fields.get("head"), draft, body
+                )
+            elif method == "PATCH" and "body" in fields and (pull := PULL_PATH.match(path)):
+                self.edits.append(BodyEdit(named_repo(pull[1]), pull[2], fields["body"]))
+            elif ready := READY_PATH.match(path):
+                self.ready(named_repo(ready[1]), ready[2])
+        if "graphql" in args:
+            self.follow_graphql(str(fields.get("query")), json.dumps(fields))
+
+    def follow_graphql(self, query: str, fields: str) -> None:
+        if "createPullRequest" in query:
+            raise Unreadable("PRs created through GraphQL are not read")
+        if "markPullRequestReadyForReview" in query:
+            node = re.search(r"\bPR_\w+", fields)
+            if not node:
+                raise Unreadable("the GraphQL call names no PR id")
+            self.found.append(Readying(None, None, self.cwd, node_id=node[0]))
+
+    def create(self, repo, base, head, draft: bool, body: str | None) -> None:
+        self.found.append(Creation(repo, base, head, draft, body, self.cwd, self.commits))
+
+    def ready(self, repo: str | None, selector: str | None) -> None:
+        def same_pr(edit: BodyEdit) -> bool:
+            return edit.selector == selector and (None in (edit.repo, repo) or edit.repo == repo)
+
+        edit = next(filter(same_pr, reversed(self.edits)), None)
+        self.found.append(Readying(repo, selector, self.cwd, edit))
 
 
 def option(args: list[str], *names: str) -> str | None:
@@ -114,118 +295,44 @@ def option(args: list[str], *names: str) -> str | None:
     return None
 
 
-def api_field(args: list[str], name: str) -> str | None:
-    return next((a[len(name) + 1 :] for a in args if a.startswith(name + "=")), None)
+def without_repo_option(args: list[str]) -> list[str]:
+    kept, skip = [], False
+    for arg in args:
+        if not skip and arg not in ("-R", "--repo") and not arg.startswith("--repo="):
+            kept.append(arg)
+        skip = arg in ("-R", "--repo")
+    return kept
 
 
-def text_with_body_files(script: str, cwd: str) -> str:
-    """The script plus every file it passes as a body: inline text and heredocs are
-    already in the script."""
-    texts = [script]
-    for path in BODY_FILE.findall(script):
-        full_path = os.path.join(cwd, os.path.expanduser(os.path.expandvars(path)))
-        if os.path.isfile(full_path):
-            with open(full_path, encoding="utf-8", errors="replace") as file:
-                texts.append(file.read())
-    return "\n".join(texts)
+def named_repo(repo: str | None) -> str | None:
+    """`owner/name`, or None when the call leaves it to the checkout."""
+    if repo is None or re.search(r"[{$]", repo):
+        return None
+    return "/".join(repo.split("/")[-2:])
 
 
-def literal_repo(repo: str | None) -> str | None:
-    return None if repo is None or re.search(r"[{$]", repo) else repo
+def target_pr(repo: str | None, args: list[str]) -> tuple[str | None, str | None]:
+    """The repository and PR a `gh pr` command names, first or after its flags."""
+    named = [a for a in args[:1] if not re.match(r"-|\d?[<>]", a)]
+    named += [a for a in args[-1:] if a.isdigit() or PR_URL.search(a)]
+    if not named:
+        return repo, None
+    url = PR_URL.search(named[0])
+    return (url[1], url[2]) if url else (repo, named[0])
 
 
-def ready_selector(args: list[str]) -> str | None:
-    takes_value = ("-R", "--repo")
-    for index, arg in enumerate(args):
-        if ">" in arg:
-            return None
-        if not arg.startswith("-") and (index == 0 or args[index - 1] not in takes_value):
-            return arg
-    return None
-
-
-def from_shell(script: str, cwd: str) -> list[Creation | Readying]:
-    if not re.search(r"\bgh\b", script):
+def from_shell(source: str, cwd: str) -> list[Creation | Readying | Unreadable]:
+    if not re.search(r"\bgh\b", source):
         return []
     try:
-        commands = shell_commands(script)
+        return Script(source, cwd).found
     except ValueError as error:
-        if re.search(r"\bgh\s+pr\s+(create|new|ready)\b", script):
-            raise Unreadable(f"the command could not be parsed: {error}") from error
+        if re.search(r"\bgh\s+pr\s+(create|new|ready)\b", source):
+            return [Unreadable(f"the command could not be parsed: {error}")]
         return []
 
-    found: list[Creation | Readying] = []
-    edits_body = commits = False
-    for command in commands:
-        args = command[1:]
-        if command[0] == "cd" and args:
-            cwd = os.path.join(cwd, os.path.expanduser(os.path.expandvars(args[0])))
-        commits = commits or (command[0] == "git" and "commit" in args)
-        if os.path.basename(command[0]) != "gh":
-            continue
-        text = text_with_body_files(script, cwd)
 
-        if args[:2] in (["pr", "create"], ["pr", "new"]):
-            found.append(
-                Creation(
-                    repo=literal_repo(option(args, "-R", "--repo")),
-                    base=option(args, "-B", "--base"),
-                    head=option(args, "-H", "--head"),
-                    draft="--draft" in args or "-d" in args,
-                    body=text,
-                    cwd=cwd,
-                    commits_first=commits,
-                )
-            )
-        elif args[:2] == ["pr", "edit"]:
-            edits_body = True
-        elif args[:2] == ["pr", "ready"] and "--undo" not in args:
-            found.append(
-                Readying(
-                    repo=literal_repo(option(args, "-R", "--repo")),
-                    selector=ready_selector(args[2:]),
-                    new_body=text if edits_body else None,
-                    cwd=cwd,
-                )
-            )
-        elif args[:1] == ["api"]:
-            method = (option(args, "-X", "--method") or "").upper()
-            sends = any(
-                a.split("=")[0] in ("-f", "-F", "--field", "--raw-field", "--input") for a in args
-            )
-            if any(re.match(r"^/?repos/[^/]+/[^/]+/pulls/\d+$", a) for a in args) and sends:
-                edits_body = True
-            if "graphql" in args and "markPullRequestReadyForReview" in text:
-                found.append(Readying(None, None, text if edits_body else None, cwd))
-            for arg in args:
-                if (created := PULLS_PATH.match(arg)) and (method == "POST" or not method and sends):
-                    found.append(
-                        Creation(
-                            repo=literal_repo(created[1]),
-                            base=api_field(args, "base") or json_value(text, "base"),
-                            head=api_field(args, "head") or json_value(text, "head"),
-                            draft=api_field(args, "draft") == "true"
-                            or bool(re.search(r'"draft"\s*:\s*true', text)),
-                            body=text,
-                            cwd=cwd,
-                            commits_first=commits,
-                        )
-                    )
-                elif readied := READY_PATH.match(arg):
-                    found.append(
-                        Readying(
-                            literal_repo(readied[1]), readied[2], text if edits_body else None, cwd
-                        )
-                    )
-    return found
-
-
-def json_value(text: str, key: str) -> str | None:
-    match = re.search(rf'"{key}"\s*:\s*"([^"]+)"', text)
-    return match and match[1]
-
-
-def from_mcp(tool: str, args: dict, cwd: str) -> list[Creation | Readying]:
+def from_mcp(tool: str, args: dict, cwd: str) -> list[Creation | Readying | Unreadable]:
     repo = f"{args.get('owner')}/{args.get('repo')}"
     if tool.endswith("create_pull_request"):
         draft = bool(args.get("draft"))
@@ -233,7 +340,9 @@ def from_mcp(tool: str, args: dict, cwd: str) -> list[Creation | Readying]:
             Creation(repo, args.get("base"), args.get("head"), draft, args.get("body") or "", cwd)
         ]
     if args.get("draft") is False:
-        return [Readying(repo, str(args.get("pullNumber")), args.get("body"), cwd)]
+        number = str(args.get("pullNumber"))
+        edit = BodyEdit(repo, number, args["body"]) if args.get("body") is not None else None
+        return [Readying(repo, number, cwd, edit)]
     return []
 
 
@@ -249,12 +358,12 @@ def resolve_commit(names: list[str], cwd: str) -> str:
     raise Unreadable(f"no local commit for {' or '.join(names)}")
 
 
-def is_checkout_of(repo: str | None, cwd: str) -> bool:
+def checkout_repo(cwd: str) -> str | None:
     try:
         remote = run(["git", "remote", "get-url", "origin"], cwd).strip()
     except Unreadable:
-        return False
-    return repo is None or remote.lower().removesuffix(".git").endswith(repo.lower())
+        return None
+    return "/".join(re.split("[/:]", remote.removesuffix(".git"))[-2:])
 
 
 def listed_files(git_args: list[str], cwd: str) -> list[str]:
@@ -262,18 +371,20 @@ def listed_files(git_args: list[str], cwd: str) -> list[str]:
 
 
 def created_files(pr: Creation) -> list[str]:
-    if not is_checkout_of(pr.repo, pr.cwd):
-        if not (pr.repo and pr.base and pr.head):
-            raise Unreadable(f"{pr.cwd} is not a checkout of the PR's repository")
-        compared = run(
-            ["gh", "api", f"repos/{pr.repo}/compare/{pr.base}...{pr.head}", "--jq", ".files[].filename"],
-            pr.cwd,
-        )
-        return compared.splitlines()
+    here = checkout_repo(pr.cwd)
+    repo = pr.repo or here
+    if repo is None:
+        raise Unreadable(f"{pr.cwd} is not a checkout of the PR's repository")
+    owner, _, branch = (pr.head or "").rpartition(":")
+    from_fork = owner.lower() not in ("", repo.split("/")[0].lower())
+    if from_fork or here is None or repo.lower() != here.lower():
+        if not (pr.base and pr.head):
+            raise Unreadable(f"the call names no base and head to compare in {repo}")
+        compare = f"repos/{repo}/compare/{pr.base}...{pr.head}"
+        return run(["gh", "api", compare, "--jq", ".files[].filename"], pr.cwd).splitlines()
 
     bases = [f"origin/{pr.base}", pr.base] if pr.base else ["origin/HEAD", "origin/main", "origin/master"]
     base = resolve_commit(bases, pr.cwd)
-    branch = pr.head.split(":")[-1] if pr.head else None
     head = resolve_commit([branch, f"origin/{branch}"] if branch else ["HEAD"], pr.cwd)
     if not pr.commits_first:
         return listed_files(["diff", "--name-only", f"{base}...{head}"], pr.cwd)
@@ -284,33 +395,34 @@ def created_files(pr: Creation) -> list[str]:
     )
 
 
-def existing_pr(pr: Readying) -> tuple[list[str], str]:
+def existing_pr(pr: Readying) -> tuple[list[str], str | None]:
     """The files and body of a PR on GitHub. Uses REST because Claude Code cloud
     sessions refuse GraphQL, which `gh pr view` needs."""
-    repo = pr.repo or "{owner}/{repo}"
-    selector = pr.selector or run(["git", "branch", "--show-current"], pr.cwd).strip()
-    if url := PR_URL.search(selector):
-        repo, number = url.groups()
-    elif selector.isdigit():
-        number = selector
-    else:
+    repo, number = pr.repo or "{owner}/{repo}", pr.selector
+    if pr.node_id:
+        node = f'{{node(id: "{pr.node_id}") {{... on PullRequest {{number repository {{nameWithOwner}}}}}}}}'
+        fields = '.data.node | "\\(.repository.nameWithOwner) \\(.number)"'
+        found = run(["gh", "api", "graphql", "-f", f"query={node}", "--jq", fields], pr.cwd)
+        repo, _, number = found.strip().partition(" ")
+    elif not (number or "").isdigit():
+        branch = number or run(["git", "branch", "--show-current"], pr.cwd).strip()
         open_prs = f"repos/{repo}/pulls?state=open&per_page=100"
-        query = f'[.[] | select(.head.ref == "{selector}") | .number][0] // empty'
+        query = f'[.[] | select(.head.ref == "{branch}") | .number][0] // empty'
         number = run(["gh", "api", open_prs, "--jq", query], pr.cwd).strip()
         if not number:
-            raise Unreadable(f"no open PR found for branch {selector}")
+            raise Unreadable(f"no open PR found for branch {branch}")
     path = f"repos/{repo}/pulls/{number}"
     files = run(["gh", "api", f"{path}/files?per_page=100", "--paginate", "--jq", ".[].filename"], pr.cwd)
-    body = pr.new_body
-    if body is None:
-        body = run(["gh", "api", path, "--jq", '.body // ""'], pr.cwd)
+    body = pr.edit.body if pr.edit else run(["gh", "api", path, "--jq", '.body // ""'], pr.cwd)
     return files.splitlines(), body
 
 
 # --- Deciding ----------------------------------------------------------------
 
 
-def body_problem(body: str, draft: bool) -> str | None:
+def body_problem(body: str | None, draft: bool) -> str | None:
+    if body is None:
+        return UNRESOLVED_BODY
     if NO_VISUAL_CHANGE.search(body):
         return None
     if MISSING.search(body):
@@ -341,16 +453,24 @@ def respond(**fields: str) -> None:
 def main() -> None:
     call = json.load(sys.stdin)
     tool, args, cwd = call["tool_name"], call["tool_input"], call["cwd"]
-    try:
-        prs = from_shell(args["command"], cwd) if tool == "Bash" else from_mcp(tool, args, cwd)
-        for pr in prs:
-            if reason := denial(pr):
-                respond(permissionDecision="deny", permissionDecisionReason=reason)
-                return
-    except Unreadable as error:
+    prs = from_shell(args["command"], cwd) if tool == "Bash" else from_mcp(tool, args, cwd)
+    unreadable = []
+    for pr in prs:
+        if isinstance(pr, Unreadable):
+            unreadable.append(str(pr))
+            continue
+        try:
+            reason = denial(pr)
+        except Unreadable as error:
+            unreadable.append(str(error))
+            continue
+        if reason:
+            respond(permissionDecision="deny", permissionDecisionReason=reason)
+            return
+    if unreadable:
         respond(
-            additionalContext=f"The PR screenshots check did not run ({error}). If this PR "
-            "changes the UI, confirm that its body shows or links before and after screenshots."
+            additionalContext=f"The PR screenshots check did not run ({'; '.join(unreadable)}). If "
+            "this PR changes the UI, confirm that its body shows or links before and after screenshots."
         )
 
 
