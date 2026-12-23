@@ -8,7 +8,8 @@ when the next need arrives.
 - **Last Responsible Moment.** Commit when progress or verifiable behavior needs the
   choice, or when delay would lose an important option. Until then, preserve
   changeability instead of guessing.
-- **Evolutionary Architecture.** Keep seams where change is already evident, so the next requirement extends the design instead of rewriting it.
+- **Evolutionary Architecture.** Keep seams where change is already evident, so the next
+  requirement extends the design instead of rewriting it.
 - **Minimize the diff.** Make the smallest change that solves the problem, even
   when more boilerplate would look more elegant. Every hunk belongs to the change:
   leave untouched lines as they are, with no reformatting, reordering, or renaming

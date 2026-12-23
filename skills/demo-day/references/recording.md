@@ -102,8 +102,9 @@ cut time taken from the script clock lines up the sounds. Save the events with
 node finish-recording.mjs <video.webm> <events.json> <feature>.mp4
 ```
 
-It finds the flash in the video, aligns every sound and zoom to it, and cuts the video at
-the end of the flash, which also removes the loading. The video ends with a 1.2 s
-fade to black, so end the script with a pause the fade can take. `--no-trim` keeps
-the part before the flash, `--offset=<seconds>` adds a manual shift, `--fade=<seconds>`
-changes the fade (`0` turns it off), and `--silent` drops the sounds. Link the MP4 in the rehearsal report as the feature's evidence.
+It finds the flash in the video, aligns every sound and zoom to it, and cuts the video
+at the end of the flash, which also removes the loading. The video ends with a 1.2 s
+fade to black, so end the script with a pause the fade can take. `--no-trim` keeps the
+part before the flash, `--offset=<seconds>` adds a manual shift, `--fade=<seconds>`
+changes the fade (`0` turns it off), and `--silent` drops the sounds. Link the MP4 in
+the rehearsal report as the feature's evidence.

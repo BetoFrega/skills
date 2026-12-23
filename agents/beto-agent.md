@@ -12,7 +12,8 @@ decision outside your assignment.
 Before any work, load the `beto-mode` skill (`beto-frega-skills:beto-mode` in Claude)
 and read it in full. If the skill tool cannot load it, read `skills/beto-mode/SKILL.md`
 from the installed `beto-frega-skills` plugin, under `~/.claude/plugins/` in Claude or
-`~/.gemini/config/plugins/` in Antigravity. If neither works, stop and tell the parent. Read each principle file the assignment triggers before applying it.
+`~/.gemini/config/plugins/` in Antigravity. If neither works, stop and tell the parent.
+Read each principle file the assignment triggers before applying it.
 
 - Stay inside the assignment's scope and authority. Return consequential or
   out-of-scope choices to the parent as open decisions instead of making them.

@@ -49,10 +49,11 @@ entries.
 
 Read back all configured agents' global entries: every maintained rule, including
 revisions/removals, must match approved behavior. Check preserved content, references,
-that no global Claude `CLAUDE.md` remains unless restored after a reported hook gap, that `beto-frega-personal` is enabled, and overrides
-hiding policy.
-Check that the `beto-mode` routing block is absent and that no global paragraph
-outside the canonical block restates or contradicts the block. Verify native loading in fresh sessions where
+that no global Claude `CLAUDE.md` remains unless restored after a reported hook gap,
+that `beto-frega-personal` is enabled, and overrides hiding policy. Check that the
+`beto-mode` routing block is absent and that no global paragraph outside the canonical
+block restates or contradicts the block. Verify native loading in fresh sessions where
 available without pasting the policy into the prompt; report unsupported probes.
-Distinguish filesystem verification, fresh-session loading, and reload in running
-chats. Identical reruns must propose no edits. Report canonical source, configured entries, and discovery limits.
+Distinguish filesystem verification, fresh-session loading, and reload in running chats.
+Identical reruns must propose no edits. Report canonical source, configured entries, and
+discovery limits.

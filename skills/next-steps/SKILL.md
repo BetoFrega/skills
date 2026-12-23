@@ -20,16 +20,16 @@ the sources or name the gap, and skip a recap of the whole task.
 
 ## Current work incomplete
 
-Open with progress toward the goal per
-[Sequence Verifiable Units](../beto-mode/principles/sequence-verifiable-units.md).
-List the required actions in execution order, immediate action first, with blockers
-and decisions next to the actions they affect. An action waits only for one whose
-result it needs: name that one next to it, and list every other action together as
-ready to start now. Take the requirements from the goal,
-acceptance, and project workflow: evidence, a rehearsed demo script ([demo-day](../demo-day/SKILL.md)) and the user's
-review of interaction changes, canonical updates, checks, review, integration,
-deployment, operational verification, and tracker closure, each only where required. Discovery work is complete when it produces its expected evidence or
-output, even without a feature.
+Open with progress toward the goal per [Sequence Verifiable
+Units](../beto-mode/principles/sequence-verifiable-units.md). List the required actions
+in execution order, immediate action first, with blockers and decisions next to the
+actions they affect. An action waits only for one whose result it needs: name that one
+next to it, and list every other action together as ready to start now. Take the
+requirements from the goal, acceptance, and project workflow: evidence, a rehearsed demo
+script ([demo-day](../demo-day/SKILL.md)) and the user's review of interaction changes,
+canonical updates, checks, review, integration, deployment, operational verification,
+and tracker closure, each only where required. Discovery work is complete when it
+produces its expected evidence or output, even without a feature.
 
 Each required condition needs verified evidence before you call the work complete,
 per [Evidence Before Claims](../beto-mode/principles/evidence-before-claims.md). Apply

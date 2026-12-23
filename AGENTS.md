@@ -14,7 +14,9 @@
 
 ## Language
 
-Write all skill content in English, including frontmatter descriptions, headings, instructions, and examples. Apply this rule when creating or editing skills in this repository. Respond to the user in their preferred language.
+Write all skill content in English, including frontmatter descriptions, headings,
+instructions, and examples. Apply this rule when creating or editing skills in this
+repository. Respond to the user in their preferred language.
 
 ## Global rule changes
 
@@ -24,6 +26,13 @@ reuse settled answers, and obtain approval. Update local global instructions and
 and verification guidance. Setup must reproduce approved behavior on other computers,
 including removals. Read back both destinations and verify configured agents' loading.
 Report blocked destinations and Git delivery separately; local-only changes are incomplete.
+
+## Markdown size
+
+Keep each Markdown file that agents load (`skills/`, `agents/`, `hooks/`, `personal/`,
+any `AGENTS.md`, `CONTEXT.md`) within 500 lines and 20,000 bytes, with lines up to 120
+characters wide. `.github/scripts/check-md-size.py` enforces this on every PR; run it
+before pushing.
 
 ## Skill installation
 

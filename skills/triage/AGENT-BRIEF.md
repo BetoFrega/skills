@@ -1,12 +1,20 @@
 # Writing Agent Briefs
 
-An agent brief is the authoritative execution contract posted as a GitHub issue or PR comment when it moves to `ready-for-agent`. The original body and discussion provide context.
+An agent brief is the authoritative execution contract posted as a GitHub issue or PR
+comment when it moves to `ready-for-agent`. The original body and discussion provide
+context.
 
-For an issue, specify the requested change. For a PR, describe the current diff and only the remaining work: completion, gaps, and review corrections.
+For an issue, specify the requested change. For a PR, describe the current diff and only
+the remaining work: completion, gaps, and review corrections.
 
-Describe behavior and contracts; leave implementation decisions to the agent. Identify work through stable types, signatures, interfaces, and configuration shapes rather than implementation paths or line numbers. The brief must remain useful after refactoring.
+Describe behavior and contracts; leave implementation decisions to the agent. Identify
+work through stable types, signatures, interfaces, and configuration shapes rather than
+implementation paths or line numbers. The brief must remain useful after refactoring.
 
-Use every field below. Include the expected failures (specified, observed, or certain at the system's known scale), where anything else must fail loudly with a signal, independently verifiable acceptance criteria, and explicit scope boundaries. Do not enumerate hypothetical edge cases.
+Use every field below. Include the expected failures (specified, observed, or certain at
+the system's known scale), where anything else must fail loudly with a signal,
+independently verifiable acceptance criteria, and explicit scope boundaries. Do not
+enumerate hypothetical edge cases.
 
 ## Template
 

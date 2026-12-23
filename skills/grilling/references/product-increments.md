@@ -26,8 +26,9 @@ when increment records already exist or their meanings need clarification.
 
 Establish the next usable result or set of increments the user wants to consider now.
 Develop the selection together when the user starts with a broad idea. Record future
-possibilities as deferred proposals and keep the current interview to the selection. A cross-cutting question belongs now when it materially affects the selected
-outcome, scope, acceptance, or prerequisites.
+possibilities as deferred proposals and keep the current interview to the selection. A
+cross-cutting question belongs now when it materially affects the selected outcome,
+scope, acceptance, or prerequisites.
 
 Resolve choices that could change this slice's consistency. Retrieve factual evidence
 from available sources; ask the user only for decisions.
