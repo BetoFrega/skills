@@ -9,10 +9,12 @@ permissions:
   contents: write
 
 # Overlapping runs would bump from the same version and create the same
-# missing releases.
+# missing releases. Each run bumps only the merge that started it, so every
+# run must wait its turn: the default queue keeps only the newest pending run.
 concurrency:
   group: release
   cancel-in-progress: false
+  queue: max
 
 jobs:
   release:
