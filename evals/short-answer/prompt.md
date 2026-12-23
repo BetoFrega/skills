@@ -5,4 +5,4 @@ timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill, Agent]
 ---
 
-Did last night's import finish? The log is in import.log.
+Did the customer import finish? The log is in import.log.

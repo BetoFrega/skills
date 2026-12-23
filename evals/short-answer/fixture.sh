@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cat > import.log <<'EOF'
-02:00:00 INFO  start import file=customers-2026-03-04.csv
+02:00:00 INFO  start import file=customers.csv
 02:00:01 INFO  connected host=db-2 pool=8
 02:00:02 WARN  slow query 1.2s table=customers
 02:03:10 INFO  batch 1/4 rows=5000
