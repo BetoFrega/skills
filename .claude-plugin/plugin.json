@@ -6,5 +6,13 @@
   "homepage": "https://github.com/BetoFrega/skills",
   "repository": "https://github.com/BetoFrega/skills",
   "license": "MIT",
-  "skills": "./skills"
+  "skills": "./skills",
+  "userConfig": {
+    "check_pr_body": {
+      "type": "boolean",
+      "title": "Check PR bodies",
+      "description": "Block Claude from opening, or marking ready, a UI PR without screenshots and any PR without a Simplification: line.",
+      "default": false
+    }
+  }
 }

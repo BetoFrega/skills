@@ -306,10 +306,12 @@ records. Use semantic compression when the task specifically needs that represen
 - [agents/](agents/): Claude and Antigravity subagents shipped with the plugin, such
   as `beto-agent`, the delegate that reads beto-mode before working.
 - [hooks/](hooks/): the Claude hooks. `/beto-mode on` turns on the ones that point a
-  session to `beto-mode` and its session memory file. `pr-body.py` is always on:
-  it denies opening, or marking ready, a PR that changes UI files when its body has no
-  screenshots, and any PR whose body has no `Simplification:` line.
-  It needs `python3`.
+  session to `beto-mode` and its session memory file. `pr-body.py` is off until you
+  turn on the plugin's "Check PR bodies" option (`check_pr_body`). It then denies opening,
+  or marking ready, a PR that changes UI files when its body has no screenshots, and any
+  PR whose body has no `Simplification:` line. It needs `python3`.
+  Turn it on with `/plugin configure`, or set `CLAUDE_PLUGIN_OPTION_CHECK_PR_BODY=true` in
+  the environment, for example in a Claude Code cloud environment.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace

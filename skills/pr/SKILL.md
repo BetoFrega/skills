@@ -159,9 +159,9 @@ which covers every changed file, including skills, docs, and other prose. Report
 result in the `Simplification:` line: name what it removed, and name each file it left
 as it is with the reason simplifying it makes no sense, grouping files that share one.
 
-In Claude, a plugin hook reads the body and denies opening or marking ready a UI PR
-with neither visuals nor the line that applies, and any PR without its
-`Simplification:` line.
+In Claude, when the plugin's `check_pr_body` option is on, a hook reads the body and
+denies opening or marking ready a UI PR with neither visuals nor the line that applies,
+and any PR without its `Simplification:` line.
 
 ### Merge Danger
 

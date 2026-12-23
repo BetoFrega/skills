@@ -51,7 +51,7 @@ class PrBody(unittest.TestCase):
             self.git("add", "-A")
             self.git("commit", "-qm", f"change {path}")
 
-    def call(self, tool, tool_input, cwd=None):
+    def call(self, tool, tool_input, cwd=None, option="true"):
         table = self.root / "answers.json"
         table.write_text(json.dumps(self.answers))
         done = subprocess.run(
@@ -65,6 +65,7 @@ class PrBody(unittest.TestCase):
                 **os.environ,
                 "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}",
                 "GH_ANSWERS": str(table),
+                "CLAUDE_PLUGIN_OPTION_CHECK_PR_BODY": option,
             },
         )
         self.assertEqual((done.returncode, done.stderr), (0, ""))
@@ -77,6 +78,13 @@ class PrBody(unittest.TestCase):
         self.assertEqual((output or {}).get("permissionDecision"), "deny", output)
         for fragment in fragments:
             self.assertIn(fragment, output["permissionDecisionReason"])
+
+    def test_does_nothing_unless_the_plugin_option_is_on(self):
+        self.change("src/Cart.tsx")
+        create = {"command": "gh pr create --title Cart --body Cart"}
+        self.assertDenied(self.call("Bash", create))
+        for off in ("", "false"):
+            self.assertIsNone(self.call("Bash", create, option=off))
 
     def test_ui_pr_needs_a_visual_in_its_body(self):
         self.change("src/Cart.tsx")

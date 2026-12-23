@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """PreToolUse hook: a PR opens, or leaves draft, with the evidence its files call for.
 
-Reads the hook input on stdin and denies the call in two cases:
+Runs only when the plugin's `check_pr_body` option is on. Reads the hook input on stdin
+and denies the call in two cases:
 - the PR changes UI files and its body neither shows nor links a visual, unless the
   body declares `No visual change:` or the PR is a draft that declares
   `Missing screenshots:`;
@@ -476,6 +477,8 @@ def respond(**fields: str) -> None:
 
 
 def main() -> None:
+    if os.environ.get("CLAUDE_PLUGIN_OPTION_CHECK_PR_BODY") != "true":
+        return
     call = json.load(sys.stdin)
     tool, args, cwd = call["tool_name"], call["tool_input"], call["cwd"]
     prs = from_shell(args["command"], cwd) if tool == "Bash" else from_mcp(tool, args, cwd)
