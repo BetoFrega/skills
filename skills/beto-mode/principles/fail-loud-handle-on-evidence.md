@@ -12,6 +12,8 @@ assertion tests it and the signal's count holds the result.
   directly from the system's known scale and frequency (a multi-million-row backfill
   will be interrupted; a production network call will time out). Handle expected
   cases as ordinary behavior.
+- When the code depends on a specific question you could not settle, weigh its possible
+  answers per [Survive a Wrong Assumption](survive-a-wrong-assumption.md).
 - Everything else is an edge case. Do not search for edge cases or reason through
   hypothetical chains to justify handling one.
 - Fix an edge case now only when the fix is small and the spec, a type, or a business

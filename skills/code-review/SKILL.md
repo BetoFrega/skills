@@ -225,8 +225,10 @@ Provide [Fail Loud, Handle on Evidence](../beto-mode/principles/fail-loud-handle
 in full and the edge-case policy when present. Return `N/A` only when the diff
 changes no runtime behavior. Check:
 
-- A new handler for a case with no evidence (spec, observed case, or the system's
-  scale): a non-blocking finding that asks the author for that evidence.
+- A new handler for a case with no evidence (spec, observed case, the system's scale,
+  or an open question the author names per
+  [Survive a Wrong Assumption](../beto-mode/principles/survive-a-wrong-assumption.md)):
+  a non-blocking finding that asks the author for that evidence.
 - A case whose harm is irreversible and that the diff does not refuse.
 - A case that would produce a wrong result with no assertion on that result.
 - The PR body's exposure estimate, as an order of magnitude of users who could reach

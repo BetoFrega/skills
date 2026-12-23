@@ -76,6 +76,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 - **Fail Loud, Handle on Evidence** (`fail-loud-handle-on-evidence`). Deciding which
   failures, edge cases, or concurrency risks the code handles; writing briefs, plans,
   or review findings about them.
+- **Survive a Wrong Assumption** (`survive-a-wrong-assumption`). Planning, writing, or
+  reviewing code that depends on something not confirmed: an external system's behavior,
+  the shape or volume of real data, the environment, or a pending decision.
 - **Boundary Discipline** (`boundary-discipline`). Wiring validation, parsing, error
   handling, or framework adapters, or designing types and signatures.
 - **Security by Design** (`security-by-design`). Touching a trust boundary: untrusted
