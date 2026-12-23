@@ -36,7 +36,7 @@ Missing configuration never blocks the review:
 
 | Configuration | Default location | When the repository has none |
 | --- | --- | --- |
-| Tracker | `docs/agents/issue-tracker.md` | The issues of the repository's host, from `origin` |
+| Tracker | `docs/agents/issue-tracker.md` | The issues of the PR's target repository, else of `origin` |
 | Observability | `OBSERVABILITY.md` | "Recommended decisions" in [observability defaults] |
 | Accessibility | `ACCESSIBILITY.md` | "Recommended decisions" in [accessibility defaults] |
 
