@@ -17,13 +17,9 @@ pick. An edge case that no open question points to belongs to
   ID makes a resend harmless whether or not the provider resends. When that costs about
   as much as betting on one answer, take it and skip the weighing below.
 - **Otherwise weigh each outcome:** its likelihood and damage against the cost to build,
-  test, and maintain its handling.
-  - Likely, or handled at trivial cost: handle it as ordinary behavior.
-  - Unlikely and costly to handle: leave it out, and assert the assumption so that a
-    wrong one fails with a signal.
-  - Unlikely but a permanent loss: likelihood does not discount it
-    ([Bound the Downside](bound-the-downside.md)). Refuse the operation with the
-    cheapest mechanism that prevents the loss; full handling still has to earn its cost.
+  test, and maintain its handling. Handle the outcomes worth that cost. Treat the rest
+  as edge cases under Fail Loud, Handle on Evidence: an assertion that signals the wrong
+  assumption, or a refusal when the harm would be irreversible.
 - **Keep the assumption in one place,** so that a wrong one costs one edit.
 
 **Check:** the plan or delivery report lists each open question with the outcome
