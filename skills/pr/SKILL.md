@@ -78,8 +78,9 @@ the action a Feature Blocker still needs.
 
 ## Draft or Ready
 
-A PR's state answers "can this merge once approved?" for readers who see only the PR
-list. Keep the state of a PR you opened true:
+People generally review a PR only once it is marked ready: a finished PR left in draft
+gets no review, and a held PR marked ready spends one too early. Keep the state of a
+PR you opened true:
 
 - **Draft** while anything besides review and approval must happen before the merge:
   unfinished work, failing checks, missing evidence, an open decision, or another PR,
