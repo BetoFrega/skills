@@ -1,0 +1,5 @@
+interface:
+  display_name: "Simplify Codebase"
+  short_description: "Find and remove dead code and needless complexity in small PRs"
+policy:
+  allow_implicit_invocation: true

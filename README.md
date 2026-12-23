@@ -257,6 +257,15 @@ Use [review-edge-cases](skills/review-edge-cases/SKILL.md) in a recurring slot w
 the project has an edge-case policy. It reads each registered case's event counts and
 proposes to handle the case, keep its hypothesis, or delete its assertion.
 
+Use [simplify-codebase](skills/simplify-codebase/SKILL.md), once or in a recurring
+slot, to find dead code and needless complexity in code that already exists. It proves
+that nothing uses each finding, opens one small PR per simplification, and records what
+it covered and what must stay, so the next run continues from there.
+
+```text
+$simplify-codebase Find dead code in the checkout service.
+```
+
 Use [next-steps](skills/next-steps/SKILL.md) for remaining completion requirements,
 learning-review triggers, and ready successors. Publishing new tickets or changing
 release controls still needs your approval.

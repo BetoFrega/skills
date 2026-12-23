@@ -2,7 +2,7 @@
 
 Read this when setup chooses configuration locations or a consuming skill resolves
 tracker, label, domain, product, observability, accessibility, or edge-case
-instructions.
+instructions, or the simplification record.
 Consumers use the resolution rules below; setup also uses the placement and discovery
 sections.
 
@@ -49,6 +49,7 @@ Confirm the external directory and how agents will receive its entry reference.
 | Observability baseline | `OBSERVABILITY.md` | `OBSERVABILITY.md` |
 | Accessibility baseline | `ACCESSIBILITY.md` | `ACCESSIBILITY.md` |
 | Edge-case policy | `EDGE-CASES.md` | `EDGE-CASES.md` |
+| Simplification record, created by [simplify-codebase](../../simplify-codebase/SKILL.md) | `docs/agents/simplification.md` | `simplification.md` |
 
 These are default placements; other names work. An external `agent-skills.md`
 contains the project binding, applicable information-density rule, and scoped
