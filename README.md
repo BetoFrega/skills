@@ -299,7 +299,7 @@ records. Use semantic compression when the task specifically needs that represen
 - [hooks/](hooks/): the Claude hooks. `/beto-mode on` turns on the ones that point a
   session to `beto-mode` and its session memory file. `pr-body.py` is always on:
   it denies opening, or marking ready, a PR that changes UI files when its body has no
-  screenshots, and a PR that changes code when its body has no `Simplification:` line.
+  screenshots, and any PR whose body has no `Simplification:` line.
   It needs `python3`.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.

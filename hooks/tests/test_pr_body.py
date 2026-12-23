@@ -109,28 +109,22 @@ class PrBody(unittest.TestCase):
         self.change("src/Cart.test.tsx")
         self.assertIsNone(self.bash(f"gh pr create --title Cart --body '{SIMPLIFIED}'"))
 
-    def test_ready_code_pr_needs_a_simplification_line(self):
-        self.change("src/cart.py")
+    def test_ready_pr_needs_a_simplification_line(self):
+        self.change("skills/cart/SKILL.md")
         create = "gh pr create --title Cart --body '## Evidence\n{}\n\n## Merge Danger' "
         self.assertDenied(
-            self.bash(create.format("Tests pass.")), "src/cart.py", "does not report a simplification"
+            self.bash(create.format("Tests pass.")), "does not report a simplification"
         )
         self.assertDenied(self.bash(create.format("- **Simplification:**")))
         self.assertIsNone(self.bash(create.format("- **Simplification:** inlined two helpers")))
         self.assertIsNone(self.bash(create.format("Tests pass.") + "--draft"))
         self.answers = {
-            "repos/{owner}/{repo}/pulls/7/files?per_page=100": "src/cart.py",
+            "repos/{owner}/{repo}/pulls/7/files?per_page=100": "skills/cart/SKILL.md",
             "repos/{owner}/{repo}/pulls/7": "Tests pass.",
         }
         self.assertDenied(self.bash("gh pr ready 7"), "does not report a simplification")
         self.answers["repos/{owner}/{repo}/pulls/7"] = SIMPLIFIED
         self.assertIsNone(self.bash("gh pr ready 7"))
-
-    def test_pr_without_code_needs_no_simplification_line(self):
-        self.change("docs/guide.md")
-        self.change("docs/cart.png")
-        self.change("package-lock.json")
-        self.assertIsNone(self.bash("gh pr create --title Guide --body Guide"))
 
     def test_one_denial_names_every_missing_part(self):
         self.change("src/Cart.tsx")
