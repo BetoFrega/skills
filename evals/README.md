@@ -39,6 +39,8 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
   --no-publish --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet
 ```
 
+One run per case is a quick look. Use `--runs 3` before deciding on a difference.
+
 Add `--case <name>` to run one case. Tune the plugin's text on the cases tagged `dev`, and
 use those tagged `holdout` only to check that a change helps on a request it was not written
 for. The report goes to `evals/results/`, which Git ignores.
