@@ -54,7 +54,8 @@ Scale depth to impact, uncertainty, and cost; start compact.
 Weigh the options before you choose. List the pros and cons of every viable
 option, the recommended one included, judged on the same criteria. For each pro and
 each con, name its concrete consequence for this user (what gets easier, harder,
-faster, riskier, or more expensive, and for whom) and assess its impact as high,
+faster, riskier, or more expensive, and for whom; which failure it prevents or still
+allows, and in which records or components) and assess its impact as high,
 medium, or low, with the reason: how much it matters under the user's priorities and
 how likely it is to happen. Rate a con that leaves a permanent loss by the size of
 that loss, not its likelihood, per [Bound the Downside](../beto-mode/principles/bound-the-downside.md).
@@ -83,7 +84,7 @@ Write the options as a Markdown list, one item per option, with its pros and con
 nested two spaces under it:
 
 ```
-- **A.** <option>: <what happens if chosen>
+- **A.** <option>: <what happens if chosen; for a behavior change, what it touches, the failure it prevents or allows, and what users newly see>
   - Pro: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
   - Con: <consequence> (<evidence | unverified: check>). Impact: <high|medium|low>, because <reason>.
   - Worst case: <outcome>; <undone by revert | flag | restore, or lost for good: what>.
