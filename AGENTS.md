@@ -31,8 +31,14 @@ Report blocked destinations and Git delivery separately; local-only changes are 
 
 Keep each Markdown file that agents load (`skills/`, `agents/`, `hooks/`, `personal/`,
 any `AGENTS.md`, `CONTEXT.md`) within 500 lines and 20,000 bytes, with lines up to 120
-characters wide. `.github/scripts/check-md-size.py` enforces this on every PR; run it
-before pushing.
+characters wide. `.github/scripts/check-md-size.py` enforces this.
+
+## Checks
+
+Every PR runs the jobs in `.github/workflows/lint.yml`: Markdown size, references
+(links, `beto-frega-skills:<name>` mentions, the beto-mode Principles index), Python
+tests, and `claude plugin validate --strict`. Before pushing, run the commands of the
+jobs your change can break.
 
 ## Skill installation
 

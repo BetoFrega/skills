@@ -64,8 +64,8 @@ Invocation-policy and retirement losses were made explicit.
   navigation/ARIA IDs. Browser/PDF rendering was not executed or claimed verified.
 - All 49 installed skills were readable through relative links. Two retired global
   links were removed only after verifying their targets belonged to this repository.
-  Installation must follow [the link workflow](../local-skill-links.md), pointing to
-  the synchronized primary checkout after delivery.
+  Installation follows [Skill installation](../../AGENTS.md#skill-installation): through
+  the plugin, without local links.
 - At delivery, package validation and archive readback covered all 49 surviving skills
   and excluded the retired files. The packaging workflow has since been retired.
 
