@@ -1,6 +1,7 @@
 ---
 name: ship-main
 description: Deliver current-task changes to main with validation, automatic reviews, and finding triage.
+disable-model-invocation: true
 ---
 
 # Ship Main

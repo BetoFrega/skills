@@ -1,6 +1,7 @@
 ---
 name: demo-day
 description: Prepare a demo day's feature-review demo: a story planned with the user, demo script, setup scenarios that seed test data and users, a rehearsal of each feature, and polished demo videos.
+disable-model-invocation: true
 ---
 
 # Demo day

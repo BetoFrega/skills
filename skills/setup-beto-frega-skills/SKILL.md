@@ -1,6 +1,7 @@
 ---
 name: setup-beto-frega-skills
 description: Configure global rules and project skill conventions, inside or outside the repository. Run explicitly before first use or for configuration gaps.
+disable-model-invocation: true
 ---
 
 # Setup Beto Frega skills

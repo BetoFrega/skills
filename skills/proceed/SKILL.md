@@ -1,6 +1,7 @@
 ---
 name: proceed
 description: Continue executing the agreed plan for the current task.
+disable-model-invocation: true
 ---
 
 # Proceed

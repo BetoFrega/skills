@@ -6,22 +6,27 @@ invocation choices, splitting, and routers.
 ## Invocation
 
 Keep required `name` and `description` frontmatter. Front-load trigger words in the
-description: discovery surfaces may shorten it. In Codex, configure implicit
-matching through `policy.allow_implicit_invocation` in `agents/openai.yaml`:
+description: discovery surfaces may shorten it. Choose who starts the skill, and
+configure the same choice for each agent:
 
-- **Model-invoked:** allow implicit invocation when the agent should select the skill
-  independently. Its description carries distinct trigger branches; explicit user
+- **Model-invoked:** the agent may select the skill independently. This is the default
+  in both agents. Its description carries distinct trigger branches; explicit user
   invocation remains available.
-- **User-invoked:** set `allow_implicit_invocation: false` when use requires explicit
-  selection. Keep a concise human-facing summary. Explicit `$skill` still works;
-  this policy disables only implicit matching; descriptions and file reading still apply.
+- **User-invoked:** use requires explicit selection. Set `disable-model-invocation: true`
+  in the `SKILL.md` frontmatter for Claude, and `policy.allow_implicit_invocation: false`
+  in `agents/openai.yaml` for Codex. Keep a concise human-facing summary. Explicit
+  `/skill` or `$skill` still works.
+
+Keep a skill model-invoked when a router such as [beto-mode](../beto-mode/SKILL.md)
+sends the agent to it. Reserve user invocation for a skill whose start is the user's
+decision, such as one that merges.
 
 Directly following a reference to a skill file is different from invoking that skill.
-A false implicit-invocation policy does not make its files unreadable to other skills.
-Treat loaded descriptions as context cost; do not promise zero load from this policy.
-Check another provider's mechanisms before applying Codex-specific configuration.
+A user-invoked policy does not make its files unreadable to other skills. Claude drops
+the description of a user-invoked skill from context; do not promise that for Codex.
 
-See [official skill documentation](https://learn.chatgpt.com/docs/build-skills).
+See the documentation for [Claude](https://code.claude.com/docs/en/skills) and
+[Codex](https://learn.chatgpt.com/docs/build-skills).
 
 ## Splitting by invocation
 

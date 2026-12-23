@@ -7,6 +7,13 @@ permissions:
   contents: read
 
 jobs:
+  invocation-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that Claude and Codex agree on who invokes each skill
+        run: .github/scripts/check-invocation-policy.py
+
   md-size:
     runs-on: ubuntu-latest
     steps:
