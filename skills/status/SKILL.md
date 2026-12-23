@@ -1,6 +1,7 @@
 ---
 name: status
 description: Summarize the current task's progress and blockers.
+disable-model-invocation: true
 ---
 
 # Status

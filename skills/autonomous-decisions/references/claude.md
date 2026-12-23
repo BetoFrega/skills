@@ -4,14 +4,6 @@ Install this skill and `model-selection` in Claude Code's skill search paths. Us
 `/autonomous-decisions` for explicit invocation. Keep the shared skill body and stage
 references unchanged.
 
-For a personal or project installation, merge the setting in
-[claude.settings.json](../agents/claude.settings.json) into the existing Claude settings,
-preserving unrelated settings. Alternatively pass that file with `--settings` for a
-session. It makes this skill user-invocable only without adding Claude-specific
-frontmatter to the shared entrypoint. `agents/openai.yaml` is Codex metadata and does
-not configure Claude. For plugin distribution, set `disable-model-invocation: true`
-in the generated Claude entrypoint: Claude's `skillOverrides` excludes plugin skills.
-
 ## Native agents
 
 Use a fresh agent per assignment, with only its role instructions and necessary

@@ -1,6 +1,7 @@
 ---
 name: handoff
 description: Prepare a concise continuation brief for the current task.
+disable-model-invocation: true
 ---
 
 # Handoff

@@ -1,6 +1,7 @@
 ---
 name: autonomous-decisions
 description: Resolve a specified set of decisions through independent deliberation and evidence-based judgment.
+disable-model-invocation: true
 ---
 
 # Autonomous Decisions

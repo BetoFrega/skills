@@ -1,6 +1,7 @@
 ---
 name: scope-check
 description: Compare current work with the agreed task scope.
+disable-model-invocation: true
 ---
 
 # Scope Check
