@@ -153,6 +153,8 @@ in settled decisions or records.
 
 - Coding selected work from a spec, tickets, or a request in chat → `implement`.
 - Module boundaries and seams → `codebase-design`; test-first work → `tdd`.
+- Simplifying existing code or finding dead code, with no feature or fix in progress →
+  `simplify-codebase`.
 - Hard bug or performance regression → `diagnosing-bugs`.
 - Stuck, repeated errors, or a consequential diagnosis → `advisory`.
 - Delegating work → `model-selection`; in Claude, spawn delegates as the
