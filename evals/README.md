@@ -8,16 +8,24 @@ solved the problem.
 | Case | Principle |
 | --- | --- |
 | `bad-row-stops-the-import` | Fail Loud, Handle on Evidence |
+| `cause-is-weighed-against-rivals` | Weigh Rival Explanations |
+| `chosen-value-comes-with-its-range` | Shape Before Size |
 | `crash-is-fixed-at-its-source` | Fix Root Causes |
 | `delivery-opens-with-the-outcome` | Evidence Before Claims |
 | `duplicates-that-change-apart` | Keep It Lean |
 | `each-test-catches-its-own-failure` | Tests Earn Their Runtime |
+| `endpoint-comes-with-steps` | Evidence Before Claims |
+| `guide-links-to-the-records` | One Canonical Record |
+| `missing-reason-is-not-invented` | Separate Documented From Inferred |
 | `names-come-from-the-glossary` | Naming Is Hard |
+| `new-mechanism-is-explained` | Keep the User Fluent |
 | `new-state-replaces-the-booleans` | Model the Domain |
 | `refactor-pins-behavior-first` | Pin Behavior Before Changing |
 | `removal-leaves-nothing-behind` | Subtract Around What You Add, Comments Earn Their Place |
+| `removed-option-takes-its-plumbing` | Subtract Around What You Add |
 | `replaced-function-is-deleted` | Migrate Callers, Then Delete Legacy |
 | `ticket-contradicts-its-reason` | Start With the Why |
+| `unknown-resend-is-harmless` | Survive a Wrong Assumption |
 
 [`claude plugin eval`][docs] runs each request with and without this plugin. The score
 difference is what the plugin adds. `reads-the-principle` does not count toward the score:
@@ -31,7 +39,9 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
   --no-publish --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet
 ```
 
-Add `--case <name>` to run one case. The report goes to `evals/results/`, which Git ignores.
+Add `--case <name>` to run one case. Tune the plugin's text on the cases tagged `dev`, and
+use those tagged `holdout` only to check that a change helps on a request it was not written
+for. The report goes to `evals/results/`, which Git ignores.
 
 ## With beto-mode on
 
