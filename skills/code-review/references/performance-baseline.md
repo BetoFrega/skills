@@ -35,6 +35,22 @@ regression and magnitude. When the chain is present but adequate measurement is 
 report `Impact: Unverified` and the smallest credible verification instead of asking
 the user to discover the mechanism.
 
+## Round trips per request
+
+For each path the diff touches, find I/O calls (database, network, or a port backed by
+either) that run once per item or page: in a loop, in a mapped `Promise.all`, or
+behind a helper the loop calls. Include scans that read every page to serve one. Each is
+a likely N+1 and establishes links 1 and 2 of the causal threshold. Link 3 holds
+unless the code or spec caps the count at a handful.
+
+Derive the round trips per request from the code: page caps, items per page, and calls
+per item, following each port to its production adapter. State the formula and the
+result in the finding, or beside `No findings` when a cap keeps it at a handful. An
+estimate in the PR body is a claim to check against that count, and tests on in-memory
+adapters say nothing about it. When the code cannot settle the count, report
+`Impact: Unverified` and ask for a test that counts statements at the production
+adapter.
+
 ## Evidence and acknowledgement
 
 Prefer repository-defined budgets and representative before-and-after evidence. Use or
