@@ -21,15 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Check out main's tip rather than the pushed commit: an earlier run may
-      # have pushed a version bump on top of it.
+      # have pushed a version bump on top of it. The deploy key pushes the bump:
+      # the main ruleset requires the Codex review check, and only deploy keys
+      # bypass it.
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       # PRs leave the versions alone, so parallel PRs never conflict on them.
       # The bump lands here, after the merge: patch when the merged PR has the
-      # `patch` label, minor otherwise. The push uses github.token, so it does
-      # not start another run.
+      # `patch` label, minor otherwise. [skip ci] keeps the bump commit from
+      # starting another run, which would bump again for marketplace.json.
       - name: Bump the versions the merge changed
         if: github.event_name == 'push'
         env:
@@ -50,7 +53,7 @@ jobs:
           if [ -n "$version" ]; then
             message="Release v$version"
           fi
-          git commit -am "$message"
+          git commit -am "$message" -m "[skip ci]"
           # Another PR can merge while this runs; replay the bump on top of it.
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
