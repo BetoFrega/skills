@@ -35,10 +35,8 @@ characters wide. `.github/scripts/check-md-size.py` enforces this.
 
 ## Checks
 
-Every PR runs the jobs in `.github/workflows/lint.yml`: Markdown size, references
-(links, `beto-frega-skills:<name>` mentions, the beto-mode Principles index), Python
-tests, and `claude plugin validate --strict`. Before pushing, run the commands of the
-jobs your change can break.
+Every PR runs the jobs in `.github/workflows/lint.yml`. Before pushing, run the commands
+of the jobs your change can break.
 
 ## Skill installation
 
