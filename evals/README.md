@@ -41,9 +41,9 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
 
 One run per case is a quick look. Use `--runs 3` before deciding on a difference.
 
-Add `--case <name>` to run one case. Tune the plugin's text on the cases tagged `dev`, and
-use those tagged `holdout` only to check that a change helps on a request it was not written
-for. The report goes to `evals/results/`, which Git ignores.
+Add `--case <name>` to run one case. To tune the plugin's text, run the cases with
+`--tag dev`. Run `--tag holdout` only afterwards, to check that a change helps on a request it
+was not written for. The report goes to `evals/results/`, which Git ignores.
 
 ## With beto-mode on
 
