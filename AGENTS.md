@@ -28,7 +28,7 @@ Report blocked destinations and Git delivery separately; local-only changes are 
 ## Markdown size
 
 Keep each Markdown file that agents load (`skills/`, `agents/`, `hooks/`, `personal/`,
-`AGENTS.md`, `CONTEXT.md`) within 500 lines. `.github/scripts/check-md-size.sh`
+any `AGENTS.md`, `CONTEXT.md`) within 500 lines. `.github/scripts/check-md-size.sh`
 enforces this on every PR; run it before pushing.
 
 ## Skill installation

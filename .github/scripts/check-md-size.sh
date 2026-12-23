@@ -23,5 +23,5 @@ while IFS= read -r file; do
     failed=1
   fi
 done < <(git -c core.quotePath=false ls-files --cached --others --exclude-standard -- \
-  'skills/*.md' 'agents/*.md' 'hooks/*.md' 'personal/*.md' AGENTS.md CONTEXT.md)
+  'skills/*.md' 'agents/*.md' 'hooks/*.md' 'personal/*.md' ':(glob)**/AGENTS.md' CONTEXT.md)
 exit "$failed"
