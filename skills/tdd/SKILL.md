@@ -20,7 +20,8 @@ strategy.
 ## Seams: where tests go
 
 Test only at public seams. Before writing any test, record seams and
-confirm them with the user; reuse prior agreement. Prioritize critical paths and
+confirm them with the user; reuse prior agreement. In unattended work, choose them,
+report the choice at delivery, and continue. Prioritize critical paths and
 complex logic instead of exhaustive edge coverage.
 
 When interface shape, module depth, or seam placement is unresolved, consult

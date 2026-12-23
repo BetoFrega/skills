@@ -51,7 +51,7 @@ Use this PR-body template:
 
 <optional: potential ramifications of merge>
 
-<optional, only if the user says yes:>
+<optional, only if the user or the repository asks for it:>
 ## Review Contract
 
 Classify each finding by what merging this PR causes, not by severity:
@@ -171,6 +171,6 @@ including affected consumers, layout, and responsiveness where relevant.
 
 ### Review Contract
 
-Before writing the body, ask the user whether to include the Review Contract. It
-tells the reviewer how to classify findings and when to approve. If the user says
-yes, copy it verbatim, even when the PR has no feature flag; otherwise leave it out.
+The Review Contract tells the reviewer how to classify findings and when to approve.
+Leave it out unless the user or the repository asks for it; then copy it verbatim,
+even when the PR has no feature flag.
