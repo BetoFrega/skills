@@ -33,4 +33,18 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
 
 Add `--case <name>` to run one case. The report goes to `evals/results/`, which Git ignores.
 
+## With beto-mode on
+
+The cases run with the plugin installed and beto-mode off. To see what the agent does after
+`/beto-mode on`, copy the cases with that text in the system prompt and run the copies
+without a baseline:
+
+```bash
+python3 evals/with-beto-mode.py
+claude plugin eval . --eval-dir evals-beto-mode-on --ablation none --trust-plugin --scaffold \
+  --allow-tools Bash Write Edit --no-publish --runs 3 -j 4 --max-cost-usd 15 --judge-model sonnet
+```
+
+Without a baseline, `reads-the-principle` counts toward the score.
+
 [docs]: https://code.claude.com/docs/en/plugin-evals
