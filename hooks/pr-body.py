@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: a PR that changes UI files opens, or leaves draft, with screenshots.
+"""PreToolUse hook: a PR opens, or leaves draft, with the evidence its files call for.
 
-Reads the hook input on stdin. Denies the call when the PR changes UI files and its
-body neither shows nor links a visual, unless the body declares `No visual change:`
-or the PR is a draft that declares `Missing screenshots:`. When it cannot read the
-PR's files, it lets the call through and tells Claude to check the body itself.
+Reads the hook input on stdin and denies the call in two cases:
+- the PR changes UI files and its body neither shows nor links a visual, unless the
+  body declares `No visual change:` or the PR is a draft that declares
+  `Missing screenshots:`;
+- the PR is not a draft and its body has no `Simplification:` line.
+When it cannot read the PR's files, it lets the call through and tells Claude to check
+the body itself.
 """
 
 from __future__ import annotations
@@ -29,11 +32,13 @@ VISUAL = re.compile(
     r"|https://claude\.ai/(\S*/)?artifacts?/\w|https://github\.com/user-attachments/",
     re.I,
 )
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+][ \t][^\w\n]*)?\w"
 MISSING = re.compile("missing screenshots" + DETAILS, re.I)
 NO_VISUAL_CHANGE = re.compile("no visual change" + DETAILS, re.I)
+SIMPLIFICATION = re.compile(r"\bsimplification" + DETAILS, re.I)
 
-DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
+UI_DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
 `beto-frega-skills:pr` and do one of these:
 - Show or link before and after screenshots of each changed screen and state under \
 Evidence. Screenshots you already captured count once the body has them.
@@ -41,6 +46,10 @@ Evidence. Screenshots you already captured count once the body has them.
 and what blocks them.
 - If nothing on screen changes, add a `No visual change:` line with the reason.
 For a PR that already exists, update its body first."""
+SIMPLIFICATION_DENIAL = """This PR's body {problem}. Audit the whole diff, prose included, per \
+Subtract Around What You Add, a principle in `beto-frega-skills:beto-mode`, then add a \
+`Simplification:` line under Evidence with what the audit removed and which files it left \
+as they are, with why. For a PR that already exists, update its body before marking it ready."""
 UNRESOLVED_BODY = (
     "cannot be read before the call runs (write it to a file in an earlier call and pass that file)"
 )
@@ -215,11 +224,11 @@ class Script:
             elsewhere = BODY_FROM_ELSEWHERE & {arg.split("=")[0] for arg in args}
             body = self.pr_body(args) if passes_body(args) else None if elsewhere else ""
             base, head = option(args, "-B", "--base"), option(args, "-H", "--head")
-            self.create(repo, base, head, "--draft" in args or "-d" in args, body)
+            self.create(repo, base, head, switched_on(args, "-d", "--draft"), body)
         elif args[:2] == ["pr", "edit"]:
             if passes_body(args):
                 self.edit(*target_pr(repo, args[2:]), self.pr_body(args))
-        elif args[:2] == ["pr", "ready"] and "--undo" not in args:
+        elif args[:2] == ["pr", "ready"] and not switched_on(args, "--undo"):
             self.ready(*target_pr(repo, args[2:]))
         elif args[:1] == ["api"]:
             self.follow_api(args)
@@ -289,6 +298,10 @@ def option(args: list[str], *names: str) -> str | None:
         if equals and name in names:
             return value
     return None
+
+
+def switched_on(args: list[str], *names: str) -> bool:
+    return any(arg.removesuffix("=true") in names for arg in args)
 
 
 def passes_body(args: list[str]) -> bool:
@@ -420,7 +433,7 @@ def existing_pr(pr: Readying) -> tuple[list[str], str | None]:
 # --- Deciding ----------------------------------------------------------------
 
 
-def body_problem(body: str | None, draft: bool) -> str | None:
+def visual_problem(body: str | None, draft: bool) -> str | None:
     if body is None:
         return UNRESOLVED_BODY
     if NO_VISUAL_CHANGE.search(body):
@@ -430,20 +443,32 @@ def body_problem(body: str | None, draft: bool) -> str | None:
     return None if VISUAL.search(body) else "neither shows nor links screenshots"
 
 
+def simplification_problem(body: str | None, draft: bool) -> str | None:
+    if draft:
+        return None
+    if body is None:
+        return UNRESOLVED_BODY
+    return None if SIMPLIFICATION.search(body) else "does not report a simplification pass"
+
+
 def denial(pr: Creation | Readying) -> str | None:
     if isinstance(pr, Creation):
-        problem = body_problem(pr.body, pr.draft)
-        if problem is None:
-            return None
-        files = created_files(pr)
+        files, body, draft = None, pr.body, pr.draft
     else:
         files, body = existing_pr(pr)
-        problem = body_problem(body, draft=False)
-    ui_files = [f for f in files if UI_FILE.search(f) and not NOT_SHIPPED_UI.search(f)]
-    if problem is None or not ui_files:
-        return None
-    named = ", ".join(ui_files[:3]) + (f" and {len(ui_files) - 3} more" if len(ui_files) > 3 else "")
-    return DENIAL.format(files=named, problem=problem)
+        draft = False
+    body = body and HTML_COMMENT.sub("", body)  # GitHub hides comments from reviewers
+    denials = []
+    if problem := visual_problem(body, draft):
+        files = created_files(pr) if files is None else files
+        ui_files = [f for f in files if UI_FILE.search(f) and not NOT_SHIPPED_UI.search(f)]
+        if ui_files:
+            named = ", ".join(ui_files[:3])
+            named += f" and {len(ui_files) - 3} more" if len(ui_files) > 3 else ""
+            denials.append(UI_DENIAL.format(files=named, problem=problem))
+    if problem := simplification_problem(body, draft):
+        denials.append(SIMPLIFICATION_DENIAL.format(problem=problem))
+    return "\n\n".join(denials) or None
 
 
 def respond(**fields: str) -> None:
@@ -469,8 +494,9 @@ def main() -> None:
             return
     if unreadable:
         respond(
-            additionalContext=f"The PR screenshots check did not run ({'; '.join(unreadable)}). If "
-            "this PR changes the UI, confirm that its body shows or links before and after screenshots."
+            additionalContext=f"The PR body check did not run ({'; '.join(unreadable)}). If this "
+            "PR changes the UI, confirm that its body shows or links before and after screenshots. "
+            "If it is not a draft, confirm that its body has a `Simplification:` line."
         )
 
 

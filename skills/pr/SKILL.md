@@ -39,6 +39,8 @@ Use this PR-body template:
 
 <UI changes: before and after screenshots of every changed screen and state>
 
+- **Simplification:** <what the diff audit removed; the files left as they are, and why>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -132,9 +134,17 @@ artifact, labelled by route, state, viewport and commit, and link it in the body
 instead. Until the body shows or links them, keep the PR in draft with a
 `Missing screenshots:` line that names which are missing and what blocks capturing or
 uploading them. When the diff touches UI files but nothing on screen changes, write
-`No visual change:` with the reason. In Claude, a plugin hook reads these lines and
-denies opening or marking ready a UI PR whose body has neither visuals nor the
-line that applies.
+`No visual change:` with the reason.
+
+A PR leaves draft only after the diff audit in
+[Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md),
+which covers every changed file, including skills, docs, and other prose. Report its
+result in the `Simplification:` line: name what it removed, and name each file it left
+as it is with the reason simplifying it makes no sense, grouping files that share one.
+
+In Claude, a plugin hook reads the body and denies opening or marking ready a UI PR
+with neither visuals nor the line that applies, and any PR without its
+`Simplification:` line.
 
 ### Merge Danger
 

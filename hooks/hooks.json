@@ -7,7 +7,7 @@
           {
             "type": "command",
             "if": "Bash(gh *)",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-screenshots.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-body.py\"",
             "timeout": 60
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-screenshots.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr-body.py\"",
             "timeout": 60
           }
         ]

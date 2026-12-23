@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement selected work from a spec or tickets, then simplify, review, and commit it. Use when starting to code a ticket or spec.
+description: Implement selected work from a spec, tickets, or a request in chat, then simplify, review, and commit it. Use when starting to code any of them.
 ---
 
 Read [beto-mode](../beto-mode/SKILL.md) first and apply the principles it routes to

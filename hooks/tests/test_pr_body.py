@@ -1,4 +1,4 @@
-"""Runs hooks/pr-screenshots.py as Claude Code does: hook input on stdin, in a real
+"""Runs hooks/pr-body.py as Claude Code does: hook input on stdin, in a real
 git checkout, with a stub `gh` that answers from a table of REST paths."""
 
 import json
@@ -9,8 +9,9 @@ import sys
 import tempfile
 import unittest
 
-HOOK = Path(__file__).resolve().parents[1] / "pr-screenshots.py"
-ARTIFACT = "[screens](https://claude.ai/artifact/E72SJgEAxZLW)"
+HOOK = Path(__file__).resolve().parents[1] / "pr-body.py"
+SIMPLIFIED = "Simplification: nothing to remove, one line changed"
+ARTIFACT = f"[screens](https://claude.ai/artifact/E72SJgEAxZLW) {SIMPLIFIED}"
 STUB_GH = """#!{python}
 import json, os, sys
 answers = json.load(open(os.environ["GH_ANSWERS"]))
@@ -20,7 +21,7 @@ print(answers[sys.argv[2]])
 """
 
 
-class PrScreenshots(unittest.TestCase):
+class PrBody(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -79,7 +80,7 @@ class PrScreenshots(unittest.TestCase):
 
     def test_ui_pr_needs_a_visual_in_its_body(self):
         self.change("src/Cart.tsx")
-        create = "gh pr create --title Cart --body '## Evidence\nChecked in the browser. {}'"
+        create = "gh pr create --title Cart --body '## Evidence\nChecked in the browser. {}\n" + f"{SIMPLIFIED}'"
         self.assertDenied(
             self.bash(create.format("")), "src/Cart.tsx", "neither shows nor links screenshots"
         )
@@ -99,14 +100,50 @@ class PrScreenshots(unittest.TestCase):
 
     def test_no_visual_change_needs_a_reason(self):
         self.change("src/Cart.tsx")
-        create = "gh pr create --title Cart --body '**No visual change:**{}'"
+        create = "gh pr create --title Cart --body '**No visual change:**{}\n" + f"{SIMPLIFIED}'"
         self.assertIsNone(self.bash(create.format(" renames a prop")))
         self.assertDenied(self.bash(create.format("\n\n## Merge Danger")))
 
     def test_pr_without_shipped_ui_files_passes(self):
         self.change("src/cart.ts")
         self.change("src/Cart.test.tsx")
-        self.assertIsNone(self.bash("gh pr create --title Cart --body Cart"))
+        self.assertIsNone(self.bash(f"gh pr create --title Cart --body '{SIMPLIFIED}'"))
+
+    def test_ready_pr_needs_a_simplification_line(self):
+        self.change("skills/cart/SKILL.md")
+        create = "gh pr create --title Cart --body '## Evidence\n{}\n\n## Merge Danger' "
+        self.assertDenied(
+            self.bash(create.format("Tests pass.")), "does not report a simplification"
+        )
+        self.assertDenied(self.bash(create.format("- **Simplification:**")))
+        self.assertIsNone(self.bash(create.format("- **Simplification:** inlined two helpers")))
+        for draft in ("--draft", "-d", "--draft=true"):
+            self.assertIsNone(self.bash(create.format("Tests pass.") + draft))
+        self.assertDenied(self.bash(create.format("Tests pass.") + "--draft=false"))
+        self.answers = {
+            "repos/{owner}/{repo}/pulls/7/files?per_page=100": "skills/cart/SKILL.md",
+            "repos/{owner}/{repo}/pulls/7": "Tests pass.",
+        }
+        self.assertDenied(self.bash("gh pr ready 7"), "does not report a simplification")
+        self.answers["repos/{owner}/{repo}/pulls/7"] = SIMPLIFIED
+        self.assertIsNone(self.bash("gh pr ready 7"))
+
+    def test_text_in_an_html_comment_does_not_count(self):
+        self.change("src/Cart.tsx")
+        self.assertDenied(
+            self.bash(f"gh pr create --title Cart --body '<!-- {ARTIFACT}\n-->\nTests pass.'"),
+            "neither shows nor links screenshots",
+            "does not report a simplification",
+        )
+        self.assertIsNone(self.bash(f"gh pr create --title Cart --body '<!-- hint -->{ARTIFACT}'"))
+
+    def test_one_denial_names_every_missing_part(self):
+        self.change("src/Cart.tsx")
+        self.assertDenied(
+            self.bash("gh pr create --title Cart --body Cart"),
+            "neither shows nor links screenshots",
+            "does not report a simplification",
+        )
 
     def test_only_the_submitted_body_counts(self):
         self.change("src/Cart.tsx")
@@ -198,6 +235,7 @@ class PrScreenshots(unittest.TestCase):
         self.assertIsNone(self.bash(f"{edit_here} && gh pr ready 7"))
         self.assertDenied(self.bash(f"{edit_here} && gh pr ready 7 -R acme/web"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
+        self.assertIsNone(self.bash("gh pr ready 7 --undo=true"))
         self.assertIsNone(self.bash("gh pr ready --help"))
         self.answers["repos/{owner}/{repo}/pulls/7"] = ARTIFACT
         self.assertIsNone(self.bash("gh pr ready 7"))
@@ -245,7 +283,7 @@ class PrScreenshots(unittest.TestCase):
     def test_unreadable_pr_passes_with_a_notice(self):
         output = self.bash("gh pr ready 9")
         self.assertNotIn("permissionDecision", output)
-        self.assertIn("The PR screenshots check did not run", output["additionalContext"])
+        self.assertIn("The PR body check did not run", output["additionalContext"])
 
 
 if __name__ == "__main__":
