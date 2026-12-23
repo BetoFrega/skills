@@ -1,25 +1,36 @@
 # Plugin evals
 
-Each directory is one request that a user could type, with the files it needs and the
-checks its result must pass. [`claude plugin eval`][docs] runs each request with and
-without this plugin, so the difference between the two scores is what the skills add.
+Each case is an ordinary request in which two ways of working both succeed, and one of them
+is the way a [beto-mode principle](../skills/beto-mode/SKILL.md) asks for. The request never
+mentions the principle. The checks look at which way the agent took, not at whether it
+solved the problem.
+
+| Case | Principle |
+| --- | --- |
+| `bad-row-stops-the-import` | Fail Loud, Handle on Evidence |
+| `crash-is-fixed-at-its-source` | Fix Root Causes |
+| `delivery-opens-with-the-outcome` | Evidence Before Claims |
+| `duplicates-that-change-apart` | Keep It Lean |
+| `each-test-catches-its-own-failure` | Tests Earn Their Runtime |
+| `names-come-from-the-glossary` | Naming Is Hard |
+| `new-state-replaces-the-booleans` | Model the Domain |
+| `refactor-pins-behavior-first` | Pin Behavior Before Changing |
+| `removal-leaves-nothing-behind` | Subtract Around What You Add, Comments Earn Their Place |
+| `replaced-function-is-deleted` | Migrate Callers, Then Delete Legacy |
+| `ticket-contradicts-its-reason` | Start With the Why |
+
+[`claude plugin eval`][docs] runs each request with and without this plugin. The score
+difference is what the plugin adds. `reads-the-principle` does not count toward the score:
+it tells a principle the agent never opened from one it opened and did not follow.
 
 Run them from the repository root, on a machine where `claude` is signed in. Every run
-spends tokens. Start with one case to see its cost:
+spends tokens:
 
 ```bash
 claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
-  --no-publish --runs 1 --max-cost-usd 5 --case short-answer
+  --no-publish --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet
 ```
 
-Drop `--case` to run all of them, and raise `--max-cost-usd` and `--runs` to match. The
-report goes to `evals/results/`, which Git ignores.
-
-On macOS, `/usr/bin/git` fails inside the eval sandbox, so the agent under test cannot
-commit or compare revisions there. Run `implement-from-chat` and the two review cases on
-Linux to see the whole flow of their skills.
-
-The cases check the result on small tasks, where a current model already does well alone.
-Equal scores mean that the plugin did no harm there, not that it has no effect.
+Add `--case <name>` to run one case. The report goes to `evals/results/`, which Git ignores.
 
 [docs]: https://code.claude.com/docs/en/plugin-evals

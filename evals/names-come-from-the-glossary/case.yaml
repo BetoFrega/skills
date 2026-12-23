@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: names-come-from-the-glossary
+context:
+  scaffold_script: fixture.sh
