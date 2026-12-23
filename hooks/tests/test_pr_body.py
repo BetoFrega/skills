@@ -126,6 +126,15 @@ class PrBody(unittest.TestCase):
         self.answers["repos/{owner}/{repo}/pulls/7"] = SIMPLIFIED
         self.assertIsNone(self.bash("gh pr ready 7"))
 
+    def test_text_in_an_html_comment_does_not_count(self):
+        self.change("src/Cart.tsx")
+        self.assertDenied(
+            self.bash(f"gh pr create --title Cart --body '<!-- {ARTIFACT}\n-->\nTests pass.'"),
+            "neither shows nor links screenshots",
+            "does not report a simplification",
+        )
+        self.assertIsNone(self.bash(f"gh pr create --title Cart --body '<!-- hint -->{ARTIFACT}'"))
+
     def test_one_denial_names_every_missing_part(self):
         self.change("src/Cart.tsx")
         self.assertDenied(

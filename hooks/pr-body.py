@@ -32,6 +32,7 @@ VISUAL = re.compile(
     r"|https://claude\.ai/(\S*/)?artifacts?/\w|https://github\.com/user-attachments/",
     re.I,
 )
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+][ \t][^\w\n]*)?\w"
 MISSING = re.compile("missing screenshots" + DETAILS, re.I)
 NO_VISUAL_CHANGE = re.compile("no visual change" + DETAILS, re.I)
@@ -452,6 +453,7 @@ def denial(pr: Creation | Readying) -> str | None:
     else:
         files, body = existing_pr(pr)
         draft = False
+    body = body and HTML_COMMENT.sub("", body)  # GitHub hides comments from reviewers
     denials = []
     if problem := visual_problem(body, draft):
         files = created_files(pr) if files is None else files
