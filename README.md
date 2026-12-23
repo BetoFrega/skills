@@ -294,11 +294,9 @@ Status, scope checks, handoffs, verification, and next steps only report. Use
 | Fix verb tense and mood | [verb-tense](skills/verb-tense/SKILL.md): the available tenses in English and Portuguese and the errors agents make, such as the present for finished or planned events and missing conditional or subjunctive. |
 | Prepare an explicitly delegated low-density tracker report | [report-low-density](skills/report-low-density/SKILL.md): a reproducible flag; publication requires explicit instruction or approval. |
 | Investigate a low-density flag | [investigate-low-density](skills/investigate-low-density/SKILL.md): causes and safe reduction options, without implementing fixes. |
-| Encode a dense semantic payload | [esds-compress](skills/esds-compress/SKILL.md): compression preserving required operational literals. |
-| Recover readable content from that payload | [esds-decompress](skills/esds-decompress/SKILL.md): compact human-readable expansion. |
 
 For ordinary documentation, start with clear prose and links to authoritative
-records. Use semantic compression when the task specifically needs that representation.
+records.
 
 ## Repository layout
 

@@ -3,8 +3,8 @@
 ## Approved scope
 
 The reviewed simplification updates 38 files and removes four files belonging to
-`esds-compress-compressed` and `last-responsible-moment-compressed`. Their contracts
-remain in [ESDS compression](../../skills/esds-compress/SKILL.md) and
+`esds-compress-compressed` and `last-responsible-moment-compressed`. At delivery, their
+contracts remained in `esds-compress`, since removed from the plugin, and
 [Last Responsible Moment](../../skills/last-responsible-moment/SKILL.md).
 The explicit [grill-me alias](../../skills/grill-me/SKILL.md) remains. At delivery,
 the repository contained 49 skills, down from 51. Removed command names have no
