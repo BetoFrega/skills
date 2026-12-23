@@ -16,7 +16,8 @@ Drop `--case` to run all of them, and raise `--max-cost-usd` and `--runs` to mat
 report goes to `evals/results/`, which Git ignores.
 
 On macOS, `/usr/bin/git` fails inside the eval sandbox, so the agent under test cannot
-commit there. Run `implement-from-chat` on Linux to see the skill's whole flow.
+commit or compare revisions there. Run `implement-from-chat` and the two review cases on
+Linux to see the whole flow of their skills.
 
 The cases check the result on small tasks, where a current model already does well alone.
 Equal scores mean that the plugin did no harm there, not that it has no effect.
