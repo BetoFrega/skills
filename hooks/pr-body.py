@@ -224,11 +224,11 @@ class Script:
             elsewhere = BODY_FROM_ELSEWHERE & {arg.split("=")[0] for arg in args}
             body = self.pr_body(args) if passes_body(args) else None if elsewhere else ""
             base, head = option(args, "-B", "--base"), option(args, "-H", "--head")
-            self.create(repo, base, head, "--draft" in args or "-d" in args, body)
+            self.create(repo, base, head, switched_on(args, "-d", "--draft"), body)
         elif args[:2] == ["pr", "edit"]:
             if passes_body(args):
                 self.edit(*target_pr(repo, args[2:]), self.pr_body(args))
-        elif args[:2] == ["pr", "ready"] and "--undo" not in args:
+        elif args[:2] == ["pr", "ready"] and not switched_on(args, "--undo"):
             self.ready(*target_pr(repo, args[2:]))
         elif args[:1] == ["api"]:
             self.follow_api(args)
@@ -298,6 +298,10 @@ def option(args: list[str], *names: str) -> str | None:
         if equals and name in names:
             return value
     return None
+
+
+def switched_on(args: list[str], *names: str) -> bool:
+    return any(arg.removesuffix("=true") in names for arg in args)
 
 
 def passes_body(args: list[str]) -> bool:

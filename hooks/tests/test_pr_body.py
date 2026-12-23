@@ -117,7 +117,9 @@ class PrBody(unittest.TestCase):
         )
         self.assertDenied(self.bash(create.format("- **Simplification:**")))
         self.assertIsNone(self.bash(create.format("- **Simplification:** inlined two helpers")))
-        self.assertIsNone(self.bash(create.format("Tests pass.") + "--draft"))
+        for draft in ("--draft", "-d", "--draft=true"):
+            self.assertIsNone(self.bash(create.format("Tests pass.") + draft))
+        self.assertDenied(self.bash(create.format("Tests pass.") + "--draft=false"))
         self.answers = {
             "repos/{owner}/{repo}/pulls/7/files?per_page=100": "skills/cart/SKILL.md",
             "repos/{owner}/{repo}/pulls/7": "Tests pass.",
@@ -233,6 +235,7 @@ class PrBody(unittest.TestCase):
         self.assertIsNone(self.bash(f"{edit_here} && gh pr ready 7"))
         self.assertDenied(self.bash(f"{edit_here} && gh pr ready 7 -R acme/web"))
         self.assertIsNone(self.bash("gh pr ready 7 --undo"))
+        self.assertIsNone(self.bash("gh pr ready 7 --undo=true"))
         self.assertIsNone(self.bash("gh pr ready --help"))
         self.answers["repos/{owner}/{repo}/pulls/7"] = ARTIFACT
         self.assertIsNone(self.bash("gh pr ready 7"))
