@@ -26,14 +26,20 @@ _Avoid_: Client, buyer, account
 
 - **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
 - **Keep definitions tight.** One or two sentences max. Define what the term is; leave out what it does.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
+- **Only include terms specific to this project's context.** General programming
+  concepts (timeouts, error types, utility patterns) don't belong even if the project
+  uses them extensively. Before adding a term, ask: is this a concept unique to this
+  context, or a general programming concept? Only the former belongs.
+- **Group terms under subheadings** when natural clusters emerge. If all terms belong to
+  a single cohesive area, a flat list is fine.
 
 ## Single vs multi-context repos
 
 **Single context (most repos):** One `CONTEXT.md` at the repo root.
 
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other. Illustrative example for a hypothetical project; its `src/` paths do not exist in this repository, so do not open them:
+**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where
+they live, and how they relate to each other. Illustrative example for a hypothetical
+project; its `src/` paths do not exist in this repository, so do not open them:
 
 ```md
 # Context Map

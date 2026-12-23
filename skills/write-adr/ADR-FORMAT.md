@@ -55,8 +55,9 @@ Describe expected benefits, costs, limitations, and commitments.
 Expected: <observable outcome> by <date or milestone>. Reopen if: <signal>.
 ```
 
-Add references to approval evidence, research, related ADRs, specs, tickets, or PRs
-when they support the record. Add open questions only when they affect the decision. Use repository-relative links for local files.
+Add references to approval evidence, research, related ADRs, specs, tickets, or PRs when
+they support the record. Add open questions only when they affect the decision. Use
+repository-relative links for local files.
 
 The default builds on [Michael Nygard's ADR format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions),
 with an explicit rationale and date.

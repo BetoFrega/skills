@@ -112,9 +112,13 @@ inventing a link.
 
 ## Self-Check (run before returning)
 
-Verify the named reader understands the intended knowledge/action after one reading;
-the main point appears in the first two lines; sentences/paragraphs hold one
-idea/topic; terms have one name and no unexplained jargon; all facts, numbers,
-conditions, and honest hedges of a rewritten text survive; nothing from the work log stays unless the reader will use it; no pattern from ai-isms.md remains; durable text carries no history of the work; the length matches what a person would write and every word has a reason to be there; each verb's tense matches when its event happens; every cited page, ticket, file, or item has a link or path and says what it contains.
+Verify the named reader understands the intended knowledge/action after one reading; the
+main point appears in the first two lines; sentences/paragraphs hold one idea/topic;
+terms have one name and no unexplained jargon; all facts, numbers, conditions, and
+honest hedges of a rewritten text survive; nothing from the work log stays unless the
+reader will use it; no pattern from ai-isms.md remains; durable text carries no history
+of the work; the length matches what a person would write and every word has a reason to
+be there; each verb's tense matches when its event happens; every cited page, ticket,
+file, or item has a link or path and says what it contains.
 
 For local rewrites, report [document delivery](../consolidate/references/local-document-delivery.md).
