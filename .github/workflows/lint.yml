@@ -13,3 +13,31 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the size of the Markdown files agents load
         run: .github/scripts/check-md-size.py
+
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links, skill names, and the principles index
+        run: .github/scripts/check-references.py
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hooks
+        run: python3 -m unittest discover -s hooks/tests
+      - name: Release scripts
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s .github/scripts/tests
+      - name: Prospective decisions evaluation
+        if: ${{ !cancelled() }}
+        working-directory: evaluations/prospective-decisions
+        run: python3 -m unittest
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the Claude plugin
+        run: npx --yes @anthropic-ai/claude-code@2.1.357 plugin validate . --strict
