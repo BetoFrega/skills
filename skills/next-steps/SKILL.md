@@ -23,7 +23,9 @@ the sources or name the gap, and skip a recap of the whole task.
 Open with progress toward the goal per
 [Sequence Verifiable Units](../beto-mode/principles/sequence-verifiable-units.md).
 List the required actions in execution order, immediate action first, with blockers
-and decisions next to the actions they affect. Take the requirements from the goal,
+and decisions next to the actions they affect. An action waits only for one whose
+result it needs: name that one next to it, and list every other action together as
+ready to start now. Take the requirements from the goal,
 acceptance, and project workflow: evidence, a rehearsed demo script ([demo-day](../demo-day/SKILL.md)) and the user's
 review of interaction changes, canonical updates, checks, review, integration,
 deployment, operational verification, and tracker closure, each only where required. Discovery work is complete when it produces its expected evidence or
@@ -57,7 +59,10 @@ open item per [Protect the User's Focus](../beto-mode/principles/protect-the-use
 ## Invocation boundary
 
 An explicit invocation only reports: return the guidance and end. During execution,
-finish the remaining authorized work before the final report, or name its blocker.
+start every authorized ready action together, long waits in the background, per
+[Don't Spend Avoidable Time](../beto-mode/principles/dont-spend-avoidable-time.md).
+Finish the remaining authorized work before the final report, or name its blocker,
+and ask for the approvals still needed in one request.
 Use execution skills for actions and consolidate for canonical records. A
 recommendation grants no new permission for work, decisions, publication, release, or
 scheduling, and existing authorization still applies. If no goal is known, ask which
