@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the size of the Markdown files agents load
-        run: .github/scripts/check-md-size.sh
+        run: .github/scripts/check-md-size.py
