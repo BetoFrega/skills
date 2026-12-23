@@ -25,6 +25,13 @@ and verification guidance. Setup must reproduce approved behavior on other compu
 including removals. Read back both destinations and verify configured agents' loading.
 Report blocked destinations and Git delivery separately; local-only changes are incomplete.
 
+## Markdown size
+
+Keep each Markdown file that agents load (`skills/`, `agents/`, `hooks/`, `personal/`,
+`AGENTS.md`, `CONTEXT.md`) within 1,000 words. A file already over the limit may
+change but not grow. `.github/scripts/check-md-size.sh` enforces this on every PR;
+run it before pushing.
+
 ## Skill installation
 
 Install repository skills only through the `beto-frega-skills` plugin in each agent;

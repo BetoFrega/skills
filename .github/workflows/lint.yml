@@ -1,0 +1,17 @@
+name: Lint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  md-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the size of the Markdown files agents load
+        run: .github/scripts/check-md-size.sh "origin/${{ github.base_ref }}"
