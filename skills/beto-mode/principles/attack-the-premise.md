@@ -2,6 +2,7 @@
 
 When two or more fixes that share one premise fail the same check, suspect the
 premise they share. Each failure is evidence against the assumption they share.
+When the fix is a value to tune, apply Shape Before Size before the first try.
 
 - Write the premise down: the one sentence every failed fix assumed.
 - Before the next fix, gather evidence that tests the premise directly, per Build the

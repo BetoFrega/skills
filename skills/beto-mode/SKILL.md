@@ -82,6 +82,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   input, authentication, authorization, secrets, personal data, permissions, or a new
   dependency or network exposure.
 - **Fix Root Causes** (`fix-root-causes`). Debugging a failure or regression.
+- **Shape Before Size** (`shape-before-size`). Adding, choosing, or changing a number
+  (timeout, retry count, threshold, limit, dimension) that decides whether something
+  works, including one meant to make a failed check pass.
 - **Attack the Premise** (`attack-the-premise`). Two or more fixes sharing one premise
   have failed the same check.
 - **Weigh Rival Explanations** (`weigh-rival-explanations`). Explaining why something
