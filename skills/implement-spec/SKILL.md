@@ -27,8 +27,10 @@ before adoption; reuse approved choices and keep routine execution autonomous.
 5. As implementers finish, use a merger subagent to integrate into the PR branch.
    Dispatch newly ready tickets as the frontier changes.
 6. After all tickets complete, run [code-review](../code-review/SKILL.md). Use one
-   implementer subagent to fix all issues raised.
-7. Mark the PR ready for review and clean up implementer worktrees.
+   implementer subagent for the findings [review-triage](../review-triage/SKILL.md)
+   requires fixing in this PR; it also decides what may be deferred.
+7. Complete the body and mark the PR ready per [pr](../pr/SKILL.md), then
+   clean up implementer worktrees.
 8. Reconcile affected product records through consolidate within existing documentation
    authority, preserving independent delivery/exposure evidence. Report implementation
    and delivery state through [next steps](../next-steps/SKILL.md).

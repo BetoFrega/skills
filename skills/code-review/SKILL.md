@@ -28,18 +28,26 @@ obtain the empty tree with `git hash-object -t tree /dev/null`, then use
 `git diff <empty-tree> HEAD` and `git log HEAD --oneline`; a tree has no merge-base.
 Stop on an invalid ref or empty diff.
 
-## 2. Require repository configuration
+## 2. Read repository configuration
 
 Read repository instructions and resolve applicable sources, including external
 project files, through [project configuration locations](../setup-beto-frega-skills/references/project-configuration.md).
-Require the tracker, observability, and accessibility configuration; defaults:
+Missing configuration never blocks the review:
 
-- `docs/agents/issue-tracker.md`
-- `OBSERVABILITY.md`
-- `ACCESSIBILITY.md`
+| Configuration | Default location | When the repository has none |
+| --- | --- | --- |
+| Tracker | `docs/agents/issue-tracker.md` | The issues of the PR's target repository, else of `origin` |
+| Observability | `OBSERVABILITY.md` | "Recommended decisions" in [observability defaults] |
+| Accessibility | `ACCESSIBILITY.md` | "Recommended decisions" in [accessibility defaults] |
 
-If any is absent, stop before dispatch, list gaps, and suggest explicit
-`$setup-beto-frega-skills`. Do not invoke setup autonomously or invent a baseline.
+[observability defaults]: ../setup-beto-frega-skills/references/observability-default.md
+[accessibility defaults]: ../setup-beto-frega-skills/references/accessibility-default.md
+
+Label every finding that rests on a default a judgement call: the team has not agreed
+to that rule. In the report, name in one line the defaults used and suggest
+`$setup-beto-frega-skills`; do not run setup yourself. A declared source you cannot
+read is a gap to report, not a reason to use the default.
+
 Read the resolved domain-layout document when present and its relevant context/ADR
 pointers. Repository rules override generic heuristics.
 
@@ -52,7 +60,7 @@ blocks review; the Edge Cases axis then checks the principle alone.
 
 ## 3. Resolve the spec
 
-Follow the configured tracker. Search in order:
+Follow the resolved tracker. Search in order:
 
 1. Issue/MR references in the captured commit list.
 2. User-supplied spec path or issue.
@@ -194,7 +202,7 @@ acknowledgement sources.
 
 ### Observability
 
-Provide the complete repository baseline. Check applicability to runtime behavior,
+Provide the complete resolved baseline. Check applicability to runtime behavior,
 failure modes, operational dependencies, or diagnostics. Examine lost failure
 visibility, unusable context/correlation, unsafe data, unbounded cardinality/volume,
 and unverifiable operation. For each new or changed log call, check that the message
@@ -206,7 +214,7 @@ baseline is silent.
 
 ### Accessibility
 
-Provide the complete repository baseline. Check applicability to user-facing surfaces,
+Provide the complete resolved baseline. Check applicability to user-facing surfaces,
 content, interaction, accessibility APIs, or assistive technology. Review the whole
 journey, states, and errors against applicable rules; cite each controlling rule.
 Automated checks do not prove requirements needing human or assistive verification.

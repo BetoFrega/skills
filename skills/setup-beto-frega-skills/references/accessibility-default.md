@@ -1,7 +1,9 @@
 # Accessibility baseline defaults
 
-Use this only to recommend answers while creating the project-scoped accessibility
-baseline at its resolved location. Consult that document once it exists.
+Use this to recommend answers while creating the project-scoped accessibility
+baseline at its resolved location. [code-review](../../code-review/SKILL.md) also uses
+the recommended decisions while that document does not exist. Once it exists, consult
+only the document.
 
 ## Recommended decisions
 
