@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: a PR that changes UI files opens, or leaves draft, with screenshots.
+"""PreToolUse hook: a PR opens, or leaves draft, with the evidence its files call for.
 
-Reads the hook input on stdin. Denies the call when the PR changes UI files and its
-body neither shows nor links a visual, unless the body declares `No visual change:`
-or the PR is a draft that declares `Missing screenshots:`. When it cannot read the
-PR's files, it lets the call through and tells Claude to check the body itself.
+Reads the hook input on stdin and denies the call in two cases:
+- the PR changes UI files and its body neither shows nor links a visual, unless the
+  body declares `No visual change:` or the PR is a draft that declares
+  `Missing screenshots:`;
+- the PR changes code, is not a draft, and its body has no `Simplification:` line.
+When it cannot read the PR's files, it lets the call through and tells Claude to check
+the body itself.
 """
 
 from __future__ import annotations
@@ -23,6 +26,11 @@ UI_FILE = re.compile(
     re.I,
 )
 NOT_SHIPPED_UI = re.compile(r"(^|/)(tests?|__tests__|__mocks__|e2e)/|\.(test|spec|stories)\.", re.I)
+NOT_CODE = re.compile(
+    r"\.(md|mdx|markdown|txt|rst|adoc|png|jpe?g|gif|webp|svg|ico|pdf|mp4|webm|mov|lock)$"
+    r"|(^|/)(LICENSE|package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|go\.sum)$",
+    re.I,
+)
 VISUAL = re.compile(
     r"!\[[^\]]*\]\([^)\s]+|<(img|video)\b"
     r"|(\]\(|https?://)[^)\s]+\.(png|jpe?g|gif|webp|mp4|webm|mov)\b"
@@ -32,8 +40,9 @@ VISUAL = re.compile(
 DETAILS = r"\W{0,2}:[^\w\n]*(\n\s*[-*+][ \t][^\w\n]*)?\w"
 MISSING = re.compile("missing screenshots" + DETAILS, re.I)
 NO_VISUAL_CHANGE = re.compile("no visual change" + DETAILS, re.I)
+SIMPLIFICATION = re.compile(r"\bsimplification" + DETAILS, re.I)
 
-DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
+UI_DENIAL = """This PR changes the UI ({files}) and its body {problem}. Load \
 `beto-frega-skills:pr` and do one of these:
 - Show or link before and after screenshots of each changed screen and state under \
 Evidence. Screenshots you already captured count once the body has them.
@@ -41,6 +50,10 @@ Evidence. Screenshots you already captured count once the body has them.
 and what blocks them.
 - If nothing on screen changes, add a `No visual change:` line with the reason.
 For a PR that already exists, update its body first."""
+CODE_DENIAL = """This PR changes code ({files}) and its body {problem}. Audit the whole \
+diff per Subtract Around What You Add, a principle in `beto-frega-skills:beto-mode`, then \
+add a `Simplification:` line under Evidence with what the audit removed, or "nothing to \
+remove" and why. For a PR that already exists, update its body before marking it ready."""
 UNRESOLVED_BODY = (
     "cannot be read before the call runs (write it to a file in an earlier call and pass that file)"
 )
@@ -420,7 +433,7 @@ def existing_pr(pr: Readying) -> tuple[list[str], str | None]:
 # --- Deciding ----------------------------------------------------------------
 
 
-def body_problem(body: str | None, draft: bool) -> str | None:
+def visual_problem(body: str | None, draft: bool) -> str | None:
     if body is None:
         return UNRESOLVED_BODY
     if NO_VISUAL_CHANGE.search(body):
@@ -430,20 +443,37 @@ def body_problem(body: str | None, draft: bool) -> str | None:
     return None if VISUAL.search(body) else "neither shows nor links screenshots"
 
 
+def simplification_problem(body: str | None, draft: bool) -> str | None:
+    if draft:
+        return None
+    if body is None:
+        return UNRESOLVED_BODY
+    return None if SIMPLIFICATION.search(body) else "does not report a simplification pass"
+
+
+def named(files: list[str]) -> str:
+    return ", ".join(files[:3]) + (f" and {len(files) - 3} more" if len(files) > 3 else "")
+
+
 def denial(pr: Creation | Readying) -> str | None:
     if isinstance(pr, Creation):
-        problem = body_problem(pr.body, pr.draft)
-        if problem is None:
-            return None
-        files = created_files(pr)
+        files, body, draft = None, pr.body, pr.draft
     else:
         files, body = existing_pr(pr)
-        problem = body_problem(body, draft=False)
-    ui_files = [f for f in files if UI_FILE.search(f) and not NOT_SHIPPED_UI.search(f)]
-    if problem is None or not ui_files:
+        draft = False
+    visual, simplification = visual_problem(body, draft), simplification_problem(body, draft)
+    if not (visual or simplification):
         return None
-    named = ", ".join(ui_files[:3]) + (f" and {len(ui_files) - 3} more" if len(ui_files) > 3 else "")
-    return DENIAL.format(files=named, problem=problem)
+    if files is None:
+        files = created_files(pr)
+    ui_files = [f for f in files if UI_FILE.search(f) and not NOT_SHIPPED_UI.search(f)]
+    code_files = [f for f in files if not NOT_CODE.search(f)]
+    denials = []
+    if visual and ui_files:
+        denials.append(UI_DENIAL.format(files=named(ui_files), problem=visual))
+    if simplification and code_files:
+        denials.append(CODE_DENIAL.format(files=named(code_files), problem=simplification))
+    return "\n\n".join(denials) or None
 
 
 def respond(**fields: str) -> None:
@@ -469,8 +499,9 @@ def main() -> None:
             return
     if unreadable:
         respond(
-            additionalContext=f"The PR screenshots check did not run ({'; '.join(unreadable)}). If "
-            "this PR changes the UI, confirm that its body shows or links before and after screenshots."
+            additionalContext=f"The PR body check did not run ({'; '.join(unreadable)}). If this "
+            "PR changes the UI, confirm that its body shows or links before and after screenshots. "
+            "If it changes code and is not a draft, confirm that its body has a `Simplification:` line."
         )
 
 

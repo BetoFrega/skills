@@ -164,7 +164,7 @@ still need product approval.
 
 | Route | Use it when |
 | --- | --- |
-| [implement](skills/implement/SKILL.md) | Implementing selected work from a specification or tickets. It validates, reviews, and commits the work. |
+| [implement](skills/implement/SKILL.md) | Implementing selected work from a specification, tickets, or a request in chat. It validates, reviews, and commits the work. |
 | [implement-spec](skills/implement-spec/SKILL.md) | Implementing an entire specification and ticket graph through delegated work, integrated into one PR. |
 
 ```text
@@ -297,9 +297,10 @@ records. Use semantic compression when the task specifically needs that represen
 - [agents/](agents/): Claude and Antigravity subagents shipped with the plugin, such
   as `beto-agent`, the delegate that reads beto-mode before working.
 - [hooks/](hooks/): the Claude hooks. `/beto-mode on` turns on the ones that point a
-  session to `beto-mode` and its session memory file. `pr-screenshots.py` is always on:
+  session to `beto-mode` and its session memory file. `pr-body.py` is always on:
   it denies opening, or marking ready, a PR that changes UI files when its body has no
-  screenshots. It needs `python3`.
+  screenshots, and a PR that changes code when its body has no `Simplification:` line.
+  It needs `python3`.
 - [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace

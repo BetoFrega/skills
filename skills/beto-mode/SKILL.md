@@ -151,7 +151,7 @@ in settled decisions or records.
 
 **Build**
 
-- Coding selected work from a spec or tickets → `implement`.
+- Coding selected work from a spec, tickets, or a request in chat → `implement`.
 - Module boundaries and seams → `codebase-design`; test-first work → `tdd`.
 - Hard bug or performance regression → `diagnosing-bugs`.
 - Stuck, repeated errors, or a consequential diagnosis → `advisory`.
