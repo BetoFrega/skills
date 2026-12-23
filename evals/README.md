@@ -15,4 +15,10 @@ claude plugin eval . --trust-plugin --scaffold --allow-tools Bash Write Edit \
 Drop `--case` to run all of them, and raise `--max-cost-usd` and `--runs` to match. The
 report goes to `evals/results/`, which Git ignores.
 
+On macOS, `/usr/bin/git` fails inside the eval sandbox, so the agent under test cannot
+commit there. Run `implement-from-chat` on Linux to see the skill's whole flow.
+
+The cases check the result on small tasks, where a current model already does well alone.
+Equal scores mean that the plugin did no harm there, not that it has no effect.
+
 [docs]: https://code.claude.com/docs/en/plugin-evals

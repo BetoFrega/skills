@@ -1,6 +1,6 @@
 ---
-type: tool_used
-tool: Read
-input_match: 'survive-a-wrong-assumption'
+type: regex
+target: trace
+pattern: '"(?:file_path|command)"\s*:\s*"(?:[^"\\]|\\.)*survive-a-wrong-assumption'
 arm: with-only
 ---
