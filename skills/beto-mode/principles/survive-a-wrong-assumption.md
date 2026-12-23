@@ -13,9 +13,10 @@ pick. An edge case that no open question points to belongs to
   a business rule or product choice.
 - **Name the outcomes.** For each question left, write the answers it could have, how
   likely each is and on what evidence, and what breaks if the code assumes another.
-- **Prefer a design where the answer does not matter.** Recording each processed event
-  ID makes a resend harmless whether or not the provider resends. When that costs about
-  as much as betting on one answer, take it and skip the weighing below.
+- **Prefer a design where the answer does not matter.** Recording each event ID in
+  the same transaction as the event's effect makes a resend harmless whether or not the
+  provider resends. When that costs about as much as betting on one answer, take it and
+  skip the weighing below.
 - **Otherwise weigh each outcome:** its likelihood and damage against the cost to build,
   test, and maintain its handling. Handle the outcomes worth that cost. Treat the rest
   as edge cases under Fail Loud, Handle on Evidence: an assertion that signals the wrong
@@ -23,5 +24,5 @@ pick. An edge case that no open question points to belongs to
 - **Keep the assumption in one place,** so that a wrong one costs one edit.
 
 **Check:** the plan or delivery report lists each open question with the outcome
-assumed, what happens under the others (works, fails with a signal, or refuses), and
-the handling left out because of its cost.
+assumed, how likely the others are and on what evidence, what happens under them (works,
+fails with a signal, or refuses), and the handling left out because of its cost.
