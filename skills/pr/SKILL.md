@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Use when writing a PR body, or when a PR must wait or becomes ready to merge (draft or ready state)."
 metadata:
   credits:
     skill: show-me
@@ -75,6 +75,23 @@ Improvements, and unconfirmed concerns go in its comments and do not hold the ap
 Otherwise, request changes for an open PR Blocker, or leave approval pending and name
 the action a Feature Blocker still needs.
 ```
+
+## Draft or Ready
+
+People generally review a PR only once it is marked ready: a finished PR left in draft
+gets no review, and a held PR marked ready spends one too early. Keep the state of a
+PR you opened true:
+
+- **Draft** while anything besides review and approval must happen before the merge:
+  unfinished work, failing checks, missing evidence, an open decision, or another PR,
+  deploy, or date it waits for. Name what holds it in the body. A ready PR that gains
+  a hold goes back to draft; a "do not merge yet" note on a ready PR does not hold it.
+- **Ready** as soon as nothing holds it. Mark it ready yourself in the same turn, also
+  when your environment opens PRs as drafts, and remove the hold from the body.
+
+Before you report on the PR, read its live state and correct it if it disagrees with
+what you are about to say. An instruction from the user or the repository to keep a
+PR in draft is a hold.
 
 ## Sections
 
