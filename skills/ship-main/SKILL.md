@@ -18,14 +18,14 @@ work.
 
 ## Automatic reviews and merge gate
 
-For PR delivery, mark the PR ready when it is reviewable. Inspect the repository
-configuration and the live PR and provider evidence for reviews that opening, marking
-ready, or updating the PR is expected to trigger: requests, checks and statuses,
-submitted reviews, comments, and provider state when the PR does not show it.
-Establish that each review started and finished for the current target. Passing CI,
-silence, or the lack of a pending request do not show that reviews finished. A
-missing, failed, or cancelled expected review keeps readiness pending; investigate it
-or retry.
+For PR delivery, mark the PR ready per [Draft or Ready](../pr/SKILL.md#draft-or-ready).
+Inspect the repository configuration and the live PR and provider evidence for reviews
+that opening, marking ready, or updating the PR is expected to trigger: requests,
+checks and statuses, submitted reviews, comments, and provider state when the PR does
+not show it. Establish that each review started and finished for the current target.
+Passing CI, silence, or the lack of a pending request do not show that reviews
+finished. A missing, failed, or cancelled expected review keeps readiness pending;
+investigate it or retry.
 
 After each event that can trigger a review, watch for at least 30 seconds, refreshing
 about every 10 seconds and once at the end, and longer for known provider delays.

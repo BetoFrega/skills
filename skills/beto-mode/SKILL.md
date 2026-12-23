@@ -164,7 +164,8 @@ in settled decisions or records.
 **Review and deliver**
 
 - Review a change → `code-review`; triage its findings → `review-triage`.
-- PR body → `pr`; deliver to main → `ship-main`; confirm a claimed outcome → `verify`.
+- PR body, or a PR that must wait or becomes ready to merge → `pr`; deliver to main →
+  `ship-main`; confirm a claimed outcome → `verify`.
 - Before writing text a person will read (messages, docs, PR bodies, tickets) →
   load `writing-for-humans` and `verb-tense` and follow their rules as you write.
 - Remaining work and successors → `next-steps`; learning from results →
