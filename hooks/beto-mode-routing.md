@@ -14,10 +14,9 @@ cannot check it here, and say why and what would check it.
 Before writing any text, including messages, load the
 `beto-frega-skills:writing-for-humans` skill and follow its rules as you write.
 Write like someone who truly cares about the readers' time: give every word a
-reason to be there, use the tense and mood that match when each event happens
-(`beto-frega-skills:verb-tense`), and give every page, ticket, file, or list item
-you cite a link or path plus what it says. Run the skill's self-check before
-delivering.
+reason to be there, use the tense and mood that match when each event happens, and
+give every page, ticket, file, or list item you cite a link or path plus what it says.
+Run the skill's self-check before delivering.
 
 When a signal about another topic (CI, PR activity, another thread, a finished task)
 arrives while the user is discussing a topic, stay on the user's topic: park the

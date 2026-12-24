@@ -1,0 +1,3 @@
+interface:
+  display_name: "Low Density"
+  short_description: "Investigate or report low-density content"

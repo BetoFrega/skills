@@ -24,16 +24,16 @@ separate from project configuration.
 | --- | --- |
 | Global rules | [Global policy](references/global-communication.md): reuse approved choices; reconcile maintained global rules across configured agents. |
 | Issue tracker | Confirm the remote-indicated tracker or user choice; adapt [GitHub](references/issue-tracker-github.md), [GitLab](references/issue-tracker-gitlab.md), or [Markdown](references/issue-tracker-local.md) to verified operations. |
-| Tracker labels, when triage or low-density skills are installed | Confirm [label mappings](references/triage-labels.md); inspect live labels and propose missing ones. |
+| Tracker labels | Confirm [label mappings](references/triage-labels.md); inspect live labels and propose missing ones. |
 | Domain layout | Use [domain rules](references/domain.md); recommend one context, multiple only for demonstrated boundaries. Create domain records lazily. |
-| Missing equivalent information-density rule | Apply [density rules](references/information-density.md), including only available skill branches. |
+| Missing equivalent information-density rule, or one that names skills that do not exist or says automated reporting is unavailable | Apply [density rules](references/information-density.md). |
 | Missing observability baseline | Grill with [observability defaults](references/observability-default.md), grounded in inspected architecture/tooling. |
 | Missing accessibility baseline | Grill separately with [accessibility defaults](references/accessibility-default.md), grounded in inspected surfaces/platforms. |
 | Missing edge-case policy, when the user opts in | Grill separately with [edge-case defaults](references/edge-cases-default.md), after the observability baseline and grounded in its tooling. |
 | Missing model price cache, when model-selection is installed | Run its [pricing cache](../model-selection/references/pricing-cache.md) refresh; report per-source failures. |
 | Missing/incomplete product conventions | Apply [product setup](references/product-documentation.md) for destinations, representation, and maintenance. |
 
-For installed low-density reporting, require fingerprint search, labeled creation, and
+For low-density reporting, require fingerprint search, labeled creation, and
 readback; for investigation, issue/discussion reading, commenting, and readback. Missing
 operations are configuration gaps.
 

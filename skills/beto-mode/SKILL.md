@@ -61,9 +61,9 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   testing, or asking someone to deliver it.
 - **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, simplifying a
   plan, or tempted to add an abstraction, option, dependency, or optimization.
-- **Last Responsible Moment** (`last-responsible-moment`). Deciding whether
-  to settle a choice now or later, or making or simplifying a plan that commits beyond
-  the next increment.
+- **Last Responsible Moment** (`last-responsible-moment`). Choosing a design,
+  deciding whether to settle a choice now or later, or making or simplifying a plan that
+  commits beyond the next increment.
 - **Subtract Around What You Add** (`subtract-around-what-you-add`). Adding to an existing area,
   refactoring, migrating, or simplifying a plan or document; finishing a working change
   before review. Remove first, build, then simplify again.
@@ -148,7 +148,8 @@ in settled decisions or records.
 
 **Decide**
 
-- Several viable alternatives → `recommend`; one pending decision → `decide`.
+- Several viable alternatives, or the user asks for the next pending decision →
+  `recommend`.
 - Approved decision to preserve → product or business, `consolidate`; architectural,
   `write-adr`.
 
@@ -176,7 +177,7 @@ in settled decisions or records.
 - PR body, or a PR that must wait or becomes ready to merge → `pr`; confirm a claimed
   outcome → `verify`; deliver to main → suggest `/ship-main`, which only the user runs.
 - Before writing text a person will read (messages, docs, PR bodies, tickets) →
-  load `writing-for-humans` and `verb-tense` and follow their rules as you write.
+  load `writing-for-humans` and follow its rules as you write.
 - Remaining work and successors → `next-steps`; learning from results →
   `review-learnings`.
 

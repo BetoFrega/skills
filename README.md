@@ -125,7 +125,7 @@ evidence for a product decision; the decision still needs approval.
 | Situation | Skill and result |
 | --- | --- |
 | Several alternatives are viable | [recommend](skills/recommend/SKILL.md): compare them and recommend an actionable choice. |
-| One pending decision needs an answer | [decide](skills/decide/SKILL.md): present options and a recommendation, then await your choice. |
+| You want to see the next pending decision | [recommend](skills/recommend/SKILL.md): present that decision's options and a recommendation, then await your choice. |
 | You explicitly delegate a specified decision set | [autonomous-decisions](skills/autonomous-decisions/SKILL.md): independent deliberation and evidence-based judgment within existing authority. |
 | The choice changes architecture | [write-adr](skills/write-adr/SKILL.md): record or supersede architectural rationale. |
 
@@ -289,9 +289,7 @@ Status, scope checks, handoffs, verification, and next steps only report. Use
 | Report a problem in a skill from this plugin | [report-skill-lesson](skills/report-skill-lesson/SKILL.md): an issue on the plugin's repository instead of an edit to the installed copy, with no fact about the repository or account the lesson came from, published only with approval. |
 | Reduce an agent document | [prune-agent-docs](skills/prune-agent-docs/SKILL.md): exact, independently reviewed cuts, applied only after authorization. |
 | Write reader-facing prose | [writing-for-humans](skills/writing-for-humans/SKILL.md): rules to follow while writing any produced text (plain language, no AI'isms, human length, right tense), plus a self-check before delivery. |
-| Fix verb tense and mood | [verb-tense](skills/verb-tense/SKILL.md): the available tenses in English and Portuguese and the errors agents make, such as the present for finished or planned events and missing conditional or subjunctive. |
-| Prepare an explicitly delegated low-density tracker report | [report-low-density](skills/report-low-density/SKILL.md): a reproducible flag; publication requires explicit instruction or approval. |
-| Investigate a low-density flag | [investigate-low-density](skills/investigate-low-density/SKILL.md): causes and safe reduction options, without implementing fixes. |
+| Investigate a low-density flag, or prepare an explicitly delegated tracker report of one | [low-density](skills/low-density/SKILL.md): causes and safe reduction options without implementing fixes, or a reproducible issue whose publication requires explicit instruction or approval. |
 
 For ordinary documentation, start with clear prose and links to authoritative
 records.
