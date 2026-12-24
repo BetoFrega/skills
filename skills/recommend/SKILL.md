@@ -26,9 +26,9 @@ settled until the user explicitly reopens them.
 ## One pending decision
 
 When the user asks what they need to decide, or for one pending decision, use this
-short form instead of the comparison below. Identify the next unresolved decision that
-materially affects the current goal, respecting decisions already made. Present only
-that decision, with the context and evidence needed to choose, the viable options,
+short form instead of the comparison below. The openness above does not apply here:
+earlier decisions stay settled. Identify the next unresolved decision that materially
+affects the current goal, and present only that decision, with the context and evidence needed to choose, the viable options,
 their consequences, and your recommendation. Distinguish verified facts from
 assumptions.
 
