@@ -203,7 +203,7 @@ Isso não recomenda coleta adicional de dados pessoais nem impõe o modelo de tr
 
 ## Implicações para este repositório
 
-Inspeção atual: [record-decision](../../skills/record-decision/SKILL.md) atualiza o documento canônico da tarefa e, se ele não existe, cria uma nota local. [write-adr](../../skills/write-adr/SKILL.md) já preserva justificativa, aprovação e substituições, mas fornece um destino Markdown local quando não encontra convenção. [setup-beto-frega-skills](../../skills/setup-beto-frega-skills/SKILL.md) configura um tracker adaptável e pede verificação de integrações; a seção de domínio presume documentos locais. Essas constatações são sobre os arquivos lidos nesta pesquisa, não sobre disponibilidade de conectores.
+Inspeção atual: `record-decision` atualiza o documento canônico da tarefa e, se ele não existe, cria uma nota local. [write-adr](../../skills/write-adr/SKILL.md) já preserva justificativa, aprovação e substituições, mas fornece um destino Markdown local quando não encontra convenção. [setup-beto-frega-skills](../../skills/setup-beto-frega-skills/SKILL.md) configura um tracker adaptável e pede verificação de integrações; a seção de domínio presume documentos locais. Essas constatações são sobre os arquivos lidos nesta pesquisa, não sobre disponibilidade de conectores.
 
 Recomendação de evolução:
 

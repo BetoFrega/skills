@@ -4,10 +4,15 @@ Build only what the current increment needs, and leave the design easy to change
 when the next need arrives.
 
 - **YAGNI.** Add no abstraction, pattern, framework, configuration, option, or
-  dependency that no current requirement uses.
-- **Last Responsible Moment.** Commit when progress or verifiable behavior needs the
-  choice, or when delay would lose an important option. Until then, preserve
-  changeability instead of guessing.
+  dependency that no current requirement or evidenced risk uses. In a plan, the same
+  goes for each phase. Avoid moving the complexity into callers or operations, and
+  keep correctness, permissions, data integrity, contracts, recovery, and required
+  checks.
+- **Proportional SOLID.** Keep a separation that stops dependency details from
+  scattering, or policies that change independently from mixing. A narrow seam may
+  serve testing, an external dependency, or required variation with a single
+  implementation. SOLID does not require interface types, inheritance, containers,
+  generic repositories, or pass-through layers.
 - **Evolutionary Architecture.** Keep seams where change is already evident, so the next
   requirement extends the design instead of rewriting it.
 - **Minimize the diff.** Make the smallest change that solves the problem, even

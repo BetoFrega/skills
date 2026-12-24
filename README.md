@@ -72,8 +72,10 @@ necessarily run its actions.
 
 [beto-mode](skills/beto-mode/SKILL.md) is the entry point for non-trivial work. It
 routes a task to short working principles, such as Keep It Lean, Subtract Around What
-You Add, and Fail Loud, Handle on Evidence, and to the workflow skills below. Setup
-installs a global pointer to it. Use a principle's name to steer an agent:
+You Add, and Fail Loud, Handle on Evidence, and to the workflow skills below. Principles
+also cover choosing what to decide now or defer, checking feasibility, simplifying a
+plan, and recording an approved decision. Setup installs a global pointer to it. Use a
+principle's name to steer an agent:
 
 ```text
 Apply fail loud, handle on evidence: reject the duplicate write and alert on it
@@ -107,7 +109,6 @@ resolve behavior, terminology, and the uncertainties that affect the first incre
 | You prefer the familiar explicit interview command | [grill-me](skills/grill-me/SKILL.md): an alias for grilling. |
 | Product and domain records already exist | [grill-with-docs](skills/grill-with-docs/SKILL.md): read them first, interview about selected increments, and preserve confirmed knowledge. |
 | A question needs trustworthy external evidence | [research](skills/research/SKILL.md): sourced findings with uncertainty retained. |
-| A proposed approach depends on actual platform capabilities | [check-feasibility](skills/check-feasibility/SKILL.md): verify those capabilities before recommending it. |
 | A small experiment can answer a design question | [prototype](skills/prototype/SKILL.md): a bounded, throwaway demonstrator. |
 | Terms or relationships are ambiguous or changing | [domain-modeling](skills/domain-modeling/SKILL.md): sharpen the shared vocabulary and domain records. |
 
@@ -126,9 +127,7 @@ evidence for a product decision; the decision still needs approval.
 | Several alternatives are viable | [recommend](skills/recommend/SKILL.md): compare them and recommend an actionable choice. |
 | One pending decision needs an answer | [decide](skills/decide/SKILL.md): present options and a recommendation, then await your choice. |
 | You explicitly delegate a specified decision set | [autonomous-decisions](skills/autonomous-decisions/SKILL.md): independent deliberation and evidence-based judgment within existing authority. |
-| A decision is already approved | [record-decision](skills/record-decision/SKILL.md): preserve it in the canonical record. |
 | The choice changes architecture | [write-adr](skills/write-adr/SKILL.md): record or supersede architectural rationale. |
-| You risk committing too early or deferring too long | [last-responsible-moment](skills/last-responsible-moment/SKILL.md): identify what must be decided now and what can wait. |
 
 ```text
 $recommend Compare the feasible identity approaches for this selected
@@ -145,7 +144,6 @@ you already granted.
 | --- | --- |
 | Confirmed knowledge is scattered across conversations and records | [consolidate](skills/consolidate/SKILL.md): maintain canonical behavior, rules, decisions, increments, and evidence. |
 | The selected outcome needs delivery cuts and tickets | [plan-increment](skills/plan-increment/SKILL.md): usable vertical slices, acceptance, dependencies, and executable work. |
-| A plan has speculative abstractions or unnecessary phases | [simplify-plan](skills/simplify-plan/SKILL.md): a smaller executable plan using YAGNI, Last Responsible Moment, and proportional SOLID. |
 | The change is a migration | [migration-planning](skills/migration-planning/SKILL.md): plan the transition and its operational constraints. |
 | An incoming issue or external PR needs classification and readiness | [triage](skills/triage/SKILL.md): verify the report and develop an agent-ready brief through the configured workflow. |
 

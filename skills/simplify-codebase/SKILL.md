@@ -5,9 +5,10 @@ description: Find dead code and needless complexity in an existing codebase and 
 
 # Simplify Codebase
 
-Read [beto-mode](../beto-mode/SKILL.md) first. A plan goes to
-[simplify-plan](../simplify-plan/SKILL.md), and a change in progress to the
-simplification pass in [implement](../implement/SKILL.md).
+Read [beto-mode](../beto-mode/SKILL.md) first. To simplify a plan, use
+[Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md)
+instead; for a change in progress, use the simplification pass in
+[implement](../implement/SKILL.md).
 
 A request to simplify or to find dead code covers opening the PRs below, not merging
 them. When the user asks only for a report, stop after proving the findings.
