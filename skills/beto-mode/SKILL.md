@@ -59,8 +59,11 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 - **Start With the Why** (`start-with-the-why`). Acting on a directive (requirement,
   request, rule, review finding, or ticket): implementing, investigating, reviewing,
   testing, or asking someone to deliver it.
-- **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, or tempted
-  to add an abstraction, option, dependency, or optimization.
+- **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, simplifying a
+  plan, or tempted to add an abstraction, option, dependency, or optimization.
+- **Last Responsible Moment** (`last-responsible-moment`). Choosing a design,
+  deciding whether to settle a choice now or later, or making or simplifying a plan that
+  commits beyond the next increment.
 - **Subtract Around What You Add** (`subtract-around-what-you-add`). Adding to an existing area,
   refactoring, migrating, or simplifying a plan or document; finishing a working change
   before review. Remove first, build, then simplify again.
@@ -116,10 +119,12 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   instruction a second time, meeting a recurring correction, or about to change a
   skill or agent instruction.
 - **Evidence Before Claims** (`evidence-before-claims`). Planning a change someone
-  will use; reporting a result, status, completion, or measured number; or judging
-  whether something works or is feasible.
-- **One Canonical Record** (`one-canonical-record`). Writing or updating a decision,
-  rule, term, or other fact that may already be recorded elsewhere.
+  will use; reporting a result, status, completion, or measured number; judging
+  whether something works or is feasible; or recommending an approach that depends on
+  what a platform supports.
+- **One Canonical Record** (`one-canonical-record`). Recording an approved decision, or
+  writing or updating a rule, term, or other fact that may already be recorded
+  elsewhere.
 - **Protect the User's Focus** (`protect-the-users-focus`). A signal about another
   topic (CI, PR activity, another thread, a finished task, a side discovery) arrives
   while the user is discussing a topic, or a topic closes with items still open.
@@ -137,7 +142,6 @@ in settled decisions or records.
 
 - Selected plan or idea with consequential open questions → `grilling`.
 - Question needing trustworthy external evidence → `research`.
-- Approach depending on platform capabilities → `check-feasibility`.
 - Design question a small throwaway build can answer → `prototype`, after
   Price the Experiment.
 - Ambiguous or changing terms → `domain-modeling`.
@@ -145,14 +149,13 @@ in settled decisions or records.
 **Decide**
 
 - Several viable alternatives, or one pending decision → `recommend`.
-- Approved decision to preserve → `record-decision`; architectural → `write-adr`.
-- Risk of committing too early or deferring too long → `last-responsible-moment`.
+- Approved decision to preserve → product or business, `consolidate`; architectural,
+  `write-adr`.
 
 **Plan**
 
 - Scattered confirmed knowledge → `consolidate`.
 - Selected outcome needing slices and tickets → `plan-increment`.
-- Plan with speculative parts → `simplify-plan`.
 - Migration → `migration-planning`.
 
 **Build**

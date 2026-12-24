@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: guide-links-to-the-records
+context:
+  scaffold_script: fixture.sh

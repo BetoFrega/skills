@@ -3,8 +3,8 @@
 Build the inline `### Information density` rule from the three blocks below. Match the
 repository's language when helpful, but preserve the literal flag format and
 operational boundaries. When an existing rule names `$report-low-density` or
-`$investigate-low-density`, which are not skills of this plugin, propose replacing them
-with `$low-density`.
+`$investigate-low-density`, which are not skills of this plugin, propose replacing the
+clauses that name them with the ones below.
 
 ## Base
 
@@ -25,10 +25,11 @@ Correct content produced or edited within the active scope before finishing.
 
 ```markdown
 For a flag in pre-existing or out-of-scope content, delegate its report with
-`$low-density` to a subagent, giving the exact flag, source, minimal reproduction
-command or steps, and the relevant revision and environment. Delegation authorizes preparation and duplicate
-detection; changing the tracker needs more. If the active task does not contain the user's
-explicit request or approval to publish the exact report, the reporter returns the
+`$low-density` to a subagent: say that it has a report to file, not content to
+investigate, and give the exact flag, source, minimal reproduction command or steps,
+and the relevant revision and environment. Delegation authorizes preparation and
+duplicate detection; changing the tracker needs more. If the active task does not
+contain the user's explicit request or approval to publish the exact report, the reporter returns the
 complete proposed issue and the parent asks before delegating publication. If no
 subagent is available or publication cannot be confirmed, preserve the flag and
 reproduction pointers, distinguish approval required or confirmed absence from an

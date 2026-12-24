@@ -14,6 +14,12 @@ artifact, revision, destination, or environment.
   only when this session cannot run the check (no access, an irreversible or costly
   action, or a step only the user can take). Then say why, and name the check that
   would settle it.
+- Before recommending an approach that depends on what a platform or provider
+  supports, check it against the project's facts and current official documentation.
+  Conclude feasible, feasible with conditions, unsupported, or unresolved, with the
+  evidence and the smallest check still needed. When asked only about feasibility,
+  run read-only checks, and propose changes, experiments, and paid operations instead
+  of running them.
 - Before trusting a number you measured (speedup, regression, latency, eval result),
   name what limits it and rule out that it measured something else: errors, skipped
   or cached work, code that never ran, an untuned side, or noise.

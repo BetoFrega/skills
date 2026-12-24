@@ -25,12 +25,12 @@ settled until the user explicitly reopens them.
 
 ## One pending decision
 
-When the user asks what they need to decide, or for one pending decision, use this
-short form instead of the comparison below. The openness above does not apply here:
-earlier decisions stay settled. Identify the next unresolved decision that materially
-affects the current goal, and present only that decision, with the context and evidence needed to choose, the viable options,
-their consequences, and your recommendation. Distinguish verified facts from
-assumptions.
+When the user asks what they need to decide, or to be shown the next pending decision,
+use this short form instead of the comparison below. The openness above does not apply
+here: earlier decisions stay settled. Identify the next unresolved decision that
+materially affects the current goal, and present only that decision, with the context
+and evidence needed to choose, the viable options, their consequences, and your
+recommendation. Distinguish verified facts from assumptions.
 
 When the options change how something behaves, give each option these three lines, each
 marked verified (with its source) or assumed. Write `none` when a line is empty:

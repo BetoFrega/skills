@@ -50,7 +50,7 @@ which bumps `beto-frega-skills` in `.claude-plugin/plugin.json`,
 changed what that plugin loads (`skills/`, `agents/`, `hooks/`, `hooks.json`,
 `commands/`, or the manifests), and bumps `beto-frega-personal` in
 `marketplace.json` and `personal/.antigravity-plugin/plugin.json` when it
-changed `personal/`. Changes limited to `evaluations/`, `docs/`, README, or tests
+changed `personal/`. Changes limited to `evals/`, `evaluations/`, `docs/`, README, or tests
 keep the current version. The bump is minor, or patch when the PR carries the
 `patch` label: add that label to PRs that fix behavior. A PR that needs a specific
 version, such as a major release, may set it; the workflow then leaves it. `beto-frega-personal` has no

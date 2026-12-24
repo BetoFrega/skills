@@ -1,6 +1,6 @@
 ---
 name: low-density
-description: Investigate flagged or suspected low information density (repetition, noise, unselected dumps, reducible content) in logs, docs, instructions, or responses, including `low-info-density` issues; or, when delegated, prepare a flag as a tracker issue.
+description: Investigate flagged or suspected low information density (repetition, noise, unselected dumps, reducible content) in logs, docs, instructions, or responses, including `low-info-density` issues; or, when delegated, prepare a flag as a tracker issue. Implements no reduction.
 ---
 
 # Low density
