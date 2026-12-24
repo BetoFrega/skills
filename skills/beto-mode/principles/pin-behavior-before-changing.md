@@ -11,6 +11,10 @@ changes. Without that test, a refactor can change behavior and no check will rep
   why it exists: blame, the commit or PR that added it, a linked ticket, its callers.
   Remove it only for a reason you found or for an approved behavior change. When you
   find no reason and callers may rely on it, ask the user before removing it.
+- **Delete what the change empties.** Code that an approved change leaves without a
+  purpose, such as a function that now returns its argument unchanged, needs no question
+  when every use is in the repository: delete it and say so in the delivery. Ask only
+  when something shows callers outside, such as a published package or a documented API.
 - **Report suspect pins.** A pin records what the code does today. When a pinned
   behavior looks wrong, report it. Change it in a separate step and update its pin
   in that step.
