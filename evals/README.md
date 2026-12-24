@@ -59,4 +59,20 @@ claude plugin eval . --eval-dir evals-beto-mode-on --ablation none --trust-plugi
 
 Without a baseline, `reads-the-principle` counts toward the score.
 
+## When beto-mode opens by itself
+
+Without `/beto-mode on`, an agent reads the principles only if the description in
+[`skills/beto-mode/SKILL.md`](../skills/beto-mode/SKILL.md) makes it open the skill. To check
+that description, write the cases in this directory as requests that should open it, plus a
+few quick questions that should not:
+
+```bash
+python3 evals/opens-beto-mode.py
+claude plugin eval . --eval-dir evals-opens-beto-mode --tag dev --ablation none \
+  --trust-plugin --scaffold --allow-tools Bash Write Edit --no-publish --runs 1 -j 4 \
+  --max-cost-usd 5
+```
+
+Runs that end with "Reached maximum number of turns" are expected and still graded.
+
 [docs]: https://code.claude.com/docs/en/plugin-evals
