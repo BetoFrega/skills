@@ -41,14 +41,15 @@ acknowledgements, and one-line status updates.
 
 ## Session Memory
 
-Keep a session memory file so long sessions keep what matters after compaction. Use
-the path the session names; with none, create it outside the repository and state
-its path in the conversation so a summary keeps it. It holds current state, not
-history, in these sections: Goal, Requests and corrections, Decisions (with who
-approved), Constraints, Facts, Open items, Parked topics. Write one line per entry
-when it comes up, edit it in place when it changes, and delete it once done. Leave
-out what the repository or tracker records. Past about 60 lines, rewrite it whole.
-After compaction or resume, read it before continuing.
+Start a session memory file when the work may outlast the context or continues past
+one delivery, or when you park a topic; it keeps what matters after compaction. A small
+request needs none. Use the path the session names; with none, create it outside the
+repository and state its path in the conversation so a summary keeps it. It holds
+current state, not history, in these sections: Goal, Requests and corrections,
+Decisions (with who approved), Constraints, Facts, Open items, Parked topics. Write one
+line per entry when it comes up, edit it in place when it changes, and delete it once
+done. Leave out what the repository or tracker records. Past about 60 lines, rewrite it
+whole. After compaction or resume, read it before continuing.
 
 ## Principles
 
