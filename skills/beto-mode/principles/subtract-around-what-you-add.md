@@ -20,6 +20,13 @@ capable, behind the same or a smaller surface than you found.
   no marked line is left. Removing a guard, branch, or check changes behavior unless
   a test fails without it: apply Pin Behavior Before Changing first, and keep the
   guard when its reason still holds.
+- **Simplify a plan into a usable replacement.** Cut its speculative parts per Keep It
+  Lean, Last Responsible Moment, and Fail Loud, Handle on Evidence. Preserve
+  requirements, accepted decisions, acceptance, and vertical slices, and flag
+  separately any of them the evidence challenges. Lead with the resulting plan, its
+  dependency order, and its verification, then explain the cuts, the complexity kept,
+  and each deferral's trigger. Return it in conversation; edit the plan file only when
+  asked.
 - Cut before you polish. Reach the minimum before investing in quality.
 - Design for observed usage.
 - Simplify instructions as well as code: remove redundant rules, excessive templates,

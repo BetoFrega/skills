@@ -17,7 +17,7 @@ flip would undo.
 - **Be bold where the downside is capped.** When every worst case is cheap to undo,
   take the option with more upside or learning and stop analysing.
 - **Keep exits open.** Between otherwise close options, prefer the one that leaves
-  more later choices, per `last-responsible-moment`.
+  more later choices, per Last Responsible Moment.
 - **Proven core, novelty at the edges.** Put what has survived long use where a
   failure spreads, and try the new where its failure stays local.
 
