@@ -11,6 +11,6 @@
 
 The generated document at the resolved tracker-label path maps each canonical purpose to
 the label actually used by the repository. Include `low information density` and
-`needs triage` when either low-density skill is installed. Preserve existing tracker
+`needs triage`, which `low-density` uses. Preserve existing tracker
 vocabulary rather than creating synonyms, and record whether each mapped value is a
 workflow state or an additive category.

@@ -1,8 +1,3 @@
----
-name: investigate-low-density
-description: Deeply investigate flagged or suspected low information density (repetition, noise, unselected dumps, reducible content) in logs, docs, instructions, or responses, including `low-info-density` issues. Finds causes and safe reductions; implements none.
----
-
 # Investigate low density
 
 Investigate the user-defined scope. If none is explicit, use only the artifacts or
@@ -13,9 +8,6 @@ When starting from an issue, read it and its discussion through the repository's
 configured tracker workflow. Reproduce from its pointers before forming a diagnosis.
 
 ## Investigation
-
-Content is low-density only when it is substantially reducible without losing facts,
-constraints, decisions, or relevant evidence. Length alone is not a defect.
 
 For every candidate cause:
 
@@ -33,9 +25,7 @@ attempts that materially limit the conclusion.
 
 ## Findings
 
-Emit one finding per distinct cause and group similar occurrences:
-
-`‼️ LOW INFORMATION DENSITY ‼️ — <location>: <concrete evidence>; <proposed reduction>.`
+Emit one flag per finding, in the format of [low-density](../SKILL.md).
 
 Include the reproduced scope, retained evidence, proposed reduction, verification, and
 remaining uncertainty. If nothing qualifies, state that no low-density finding was

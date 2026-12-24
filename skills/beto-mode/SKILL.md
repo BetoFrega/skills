@@ -144,7 +144,7 @@ in settled decisions or records.
 
 **Decide**
 
-- Several viable alternatives → `recommend`; one pending decision → `decide`.
+- Several viable alternatives, or one pending decision → `recommend`.
 - Approved decision to preserve → `record-decision`; architectural → `write-adr`.
 - Risk of committing too early or deferring too long → `last-responsible-moment`.
 
@@ -173,7 +173,7 @@ in settled decisions or records.
 - PR body, or a PR that must wait or becomes ready to merge → `pr`; confirm a claimed
   outcome → `verify`; deliver to main → suggest `/ship-main`, which only the user runs.
 - Before writing text a person will read (messages, docs, PR bodies, tickets) →
-  load `writing-for-humans` and `verb-tense` and follow their rules as you write.
+  load `writing-for-humans` and follow its rules as you write.
 - Remaining work and successors → `next-steps`; learning from results →
   `review-learnings`.
 

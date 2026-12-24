@@ -1,8 +1,3 @@
----
-name: report-low-density
-description: Prepare one delegated low-information-density flag as a reproducible tracker issue; publish only with the user's explicit request or approval. Use neither for investigation nor remediation.
----
-
 # Report low density
 
 Run only as a subagent delegated under the repository's information-density rule.
@@ -16,7 +11,7 @@ source is a skill from an installed plugin, create nothing here: return the flag
 
 ## Resolve the tracker contract
 
-Resolve [project configuration](../setup-beto-frega-skills/references/project-configuration.md),
+Resolve [project configuration](../../setup-beto-frega-skills/references/project-configuration.md),
 including external files, and read the repository instructions and tracker and label
 contracts. Resolve the category `low information density` and the workflow value
 `needs triage`. Use the defaults `low-info-density` and `needs-triage` only when
@@ -34,8 +29,7 @@ The body contains only:
 - revision and environment when reproduction depends on them;
 - the minimum reproduction steps or command;
 - `low-density-fingerprint: sha256:<hex>`;
-- `Investigate with $investigate-low-density.` if that skill is available, otherwise
-  `Investigation required.`
+- `Investigate with $low-density.`
 
 Leave out diagnosis, severity, reductions, copied dumps, plans, and speculative
 context. Redact sensitive data and prefer reproducible pointers. Compute the
@@ -73,5 +67,5 @@ unresolved and do not retry the create. On an access or authentication failure o
 unresolved write, say that no issue was confirmed and that creation may be
 unresolved, keep the exact flag and reproduction pointers, and stop.
 
-For local Markdown issues, carry [document delivery](../consolidate/references/local-document-delivery.md)
+For local Markdown issues, carry [document delivery](../../consolidate/references/local-document-delivery.md)
 in the parent handoff.
