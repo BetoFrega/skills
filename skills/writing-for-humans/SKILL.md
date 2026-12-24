@@ -169,10 +169,12 @@ give a link or path the reader can open, and say what the cited part contains:
 - "the fifth point of the list": give the file's path and the point's text.
 - "as discussed above": restate the point; the reader may not find it.
 - "the cleanup still waits on your approval": restate a pending ask (a permission
-  prompt, an approval, a decision) every time, in reminders and one-line statuses too:
-  what it is, where the reader acts (a link, the place, or the exact command), what a
-  yes will do, and what stays blocked meanwhile. A label you made up for it tells the
-  reader nothing.
+  prompt, an approval, a decision) once in every message that mentions it, reminders
+  and one-line statuses included: what it is, where the reader acts (a link, the
+  place, or the exact command), what a yes will do, and what stays blocked meanwhile.
+  A label you made up for it tells the reader nothing. A signal parked under
+  [Protect the User's Focus](../beto-mode/principles/protect-the-users-focus.md)
+  keeps its one-line flag until its topic opens.
 
 Resolve the target before citing it. Show or summarize content you read but did
 not show before you refer to it. If you cannot link a target, say so instead of
@@ -188,7 +190,7 @@ reader will use it; no pattern from ai-isms.md remains; durable text carries no 
 of the work; the length matches what a person would write and every word has a reason to
 be there; each verb's tense and mood match when its event happens and how certain it
 is, and every present-tense verb passes the right-now test; every cited page, ticket,
-file, or item has a link or path and says what it contains; every pending ask says what
-it is, where to act, what a yes will do, and what it blocks.
+file, or item has a link or path and says what it contains; every pending ask, unless
+parked, says what it is, where to act, what a yes will do, and what it blocks.
 
 For local rewrites, report [document delivery](../consolidate/references/local-document-delivery.md).
