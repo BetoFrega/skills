@@ -68,9 +68,9 @@ few quick questions that should not:
 
 ```bash
 python3 evals/opens-beto-mode.py
-claude plugin eval . --eval-dir evals-opens-beto-mode --tag dev --ablation none \
+claude plugin eval . --eval-dir evals-first-turn --tag dev --ablation none \
   --trust-plugin --scaffold --allow-tools Bash Write Edit --no-publish --runs 1 -j 4 \
-  --max-cost-usd 5
+  --max-cost-usd 3
 ```
 
 Runs that end with "Reached maximum number of turns" are expected and still graded.

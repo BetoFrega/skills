@@ -2,7 +2,8 @@
 """Writes the cases that show when an agent opens the beto-mode skill by itself.
 
 Each case in evals/ becomes a request that should open it. The questions below should not.
-A run stops after a few turns, because an agent that opens the skill does it at the start.
+A run stops after one turn, because an agent that opens the skill does it first. The agent
+sees the name of the directory in its sandbox rules, so the name must not mention the skill.
 Every third case is held out."""
 
 import re
@@ -10,8 +11,8 @@ import shutil
 from pathlib import Path
 
 EVALS = Path(__file__).resolve().parent
-TARGET = EVALS.parent / "evals-opens-beto-mode"
-MAX_TURNS = 5
+TARGET = EVALS.parent / "evals-first-turn"
+MAX_TURNS = 1
 QUESTIONS = {
     "asks-a-status-code": "What does HTTP status 409 mean?",
     "asks-for-a-date": "How many days are there from January 15 to March 1, 2027?",
