@@ -125,7 +125,7 @@ evidence for a product decision; the decision still needs approval.
 | Situation | Skill and result |
 | --- | --- |
 | Several alternatives are viable | [recommend](skills/recommend/SKILL.md): compare them and recommend an actionable choice. |
-| One pending decision needs an answer | [recommend](skills/recommend/SKILL.md): present that decision's options and a recommendation, then await your choice. |
+| You want to see the next pending decision | [recommend](skills/recommend/SKILL.md): present that decision's options and a recommendation, then await your choice. |
 | You explicitly delegate a specified decision set | [autonomous-decisions](skills/autonomous-decisions/SKILL.md): independent deliberation and evidence-based judgment within existing authority. |
 | The choice changes architecture | [write-adr](skills/write-adr/SKILL.md): record or supersede architectural rationale. |
 

@@ -2,9 +2,9 @@
 
 Build the inline `### Information density` rule from the three blocks below. Match the
 repository's language when helpful, but preserve the literal flag format and
-operational boundaries. When an existing rule names `$report-low-density` or
-`$investigate-low-density`, which are not skills of this plugin, propose replacing the
-clauses that name them with the ones below.
+operational boundaries. Propose replacing the clauses of an existing rule with the ones
+below when they name `$report-low-density` or `$investigate-low-density`, which are not
+skills of this plugin, or say that automated reporting is unavailable.
 
 ## Base
 

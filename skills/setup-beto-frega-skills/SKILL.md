@@ -26,7 +26,7 @@ separate from project configuration.
 | Issue tracker | Confirm the remote-indicated tracker or user choice; adapt [GitHub](references/issue-tracker-github.md), [GitLab](references/issue-tracker-gitlab.md), or [Markdown](references/issue-tracker-local.md) to verified operations. |
 | Tracker labels | Confirm [label mappings](references/triage-labels.md); inspect live labels and propose missing ones. |
 | Domain layout | Use [domain rules](references/domain.md); recommend one context, multiple only for demonstrated boundaries. Create domain records lazily. |
-| Missing information-density rule, or one naming skills that do not exist | Apply [density rules](references/information-density.md). |
+| Missing equivalent information-density rule, or one that names skills that do not exist or says automated reporting is unavailable | Apply [density rules](references/information-density.md). |
 | Missing observability baseline | Grill with [observability defaults](references/observability-default.md), grounded in inspected architecture/tooling. |
 | Missing accessibility baseline | Grill separately with [accessibility defaults](references/accessibility-default.md), grounded in inspected surfaces/platforms. |
 | Missing edge-case policy, when the user opts in | Grill separately with [edge-case defaults](references/edge-cases-default.md), after the observability baseline and grounded in its tooling. |

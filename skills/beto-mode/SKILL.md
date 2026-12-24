@@ -148,7 +148,8 @@ in settled decisions or records.
 
 **Decide**
 
-- Several viable alternatives, or one pending decision → `recommend`.
+- Several viable alternatives, or the user asks for the next pending decision →
+  `recommend`.
 - Approved decision to preserve → product or business, `consolidate`; architectural,
   `write-adr`.
 
