@@ -12,7 +12,8 @@ EVALS = Path(__file__).resolve().parent
 ROUTING = EVALS.parent / "hooks" / "beto-mode-routing.md"
 TARGET = EVALS.parent / "evals-beto-mode-on"
 
-shutil.rmtree(TARGET, ignore_errors=True)
+for old in TARGET.glob("*/prompt.md"):
+    shutil.rmtree(old.parent)
 for case in sorted(EVALS.glob("*/prompt.md")):
     copy = TARGET / case.parent.name
     shutil.copytree(case.parent, copy)

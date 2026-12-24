@@ -1,6 +1,6 @@
 ---
 name: beto-mode
-description: Load before the first look at the project when asked to add, fix, change, remove, refactor, test, review, investigate, or document something in it, even if the request is one line. Gives the working principles that shape the task. Skip for quick questions that need no project files.
+description: Load before the first look at the project when asked to add, fix, change, remove, refactor, test, review, investigate, or document something in it, even if the request is one line, and before planning, designing, or choosing between approaches, with or without project files. Gives the working principles that shape the task. Skip for quick questions that need no project files.
 ---
 
 # Beto mode

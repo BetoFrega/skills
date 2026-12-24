@@ -63,8 +63,9 @@ Without a baseline, `reads-the-principle` counts toward the score.
 
 Without `/beto-mode on`, an agent reads the principles only if the description in
 [`skills/beto-mode/SKILL.md`](../skills/beto-mode/SKILL.md) makes it open the skill. To check
-that description, write the cases in this directory as requests that should open it, plus a
-few quick questions that should not:
+that description, write the cases in this directory as requests that should open it, plus
+three planning and design requests with no project files, and a few quick questions that
+should not open it:
 
 ```bash
 python3 evals/opens-beto-mode.py
