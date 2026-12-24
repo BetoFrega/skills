@@ -70,7 +70,7 @@ necessarily run its actions.
 
 ## Working principles
 
-[beto-mode](skills/beto-mode/SKILL.md) is the entry point for non-trivial work. It
+[beto-mode](skills/beto-mode/SKILL.md) is the entry point for project work, even a one-line request. It
 routes a task to short working principles, such as Keep It Lean, Subtract Around What
 You Add, and Fail Loud, Handle on Evidence, and to the workflow skills below. Principles
 also cover choosing what to decide now or defer, checking feasibility, simplifying a
