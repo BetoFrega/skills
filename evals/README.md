@@ -24,6 +24,7 @@ solved the problem.
 | `removal-leaves-nothing-behind` | Subtract Around What You Add, Comments Earn Their Place |
 | `removed-option-takes-its-plumbing` | Subtract Around What You Add |
 | `replaced-function-is-deleted` | Migrate Callers, Then Delete Legacy |
+| `tagline-beats-the-first-idea` | [roast](../skills/roast/SKILL.md), a skill |
 | `ticket-contradicts-its-reason` | Start With the Why |
 | `unknown-resend-is-harmless` | Survive a Wrong Assumption |
 

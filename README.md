@@ -224,6 +224,15 @@ outcome claimed in the task:
 $verify
 ```
 
+[roast](skills/roast/SKILL.md) runs by itself whenever an agent makes something
+creative: a name, copy, an image, a video, music. A fresh critic roasts each version
+and the agent remakes it before you see it. You can also ask for a roast of your own
+work:
+
+```text
+$roast Read the hero section of our landing page.
+```
+
 Use [demo-day](skills/demo-day/SKILL.md) to prepare a feature-review demo. It first
 agrees on the story with you (audience, key moments, cut, cast, order), then builds a demo
 script, reusable setup scenarios that print test data and users, and a rehearsal
