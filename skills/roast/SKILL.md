@@ -19,9 +19,10 @@ author's words are not.
 1. **Make a version, and experience it as the audience will.** Look at the rendered
    image, read the text aloud in your head, capture each state of a screen at desktop
    and narrow widths, and sample frames across the final video, with every key moment
-   and transition. Read copy in every situation that shows it: "Rewrite it and see
-   what improves" fails the person who has just rewritten. When each render costs real
-   money or a long wait, roast the cheap form first: script, storyboard, still, lyrics.
+   and transition. A message shown both before and after the reader acts must work in
+   both moments: "Rewrite it and see what improves" fails the person who has just
+   rewritten. When each render costs real money or a long wait, roast the cheap form
+   first: script, storyboard, still, lyrics.
 2. **Have it read.** Dispatch one fresh subagent that took no part in the work,
    following [delegation](../model-selection/references/delegation.md), with the brief
    below.
@@ -44,11 +45,11 @@ strongest version with the read it never answered.
 
 - **Copy that sells starts with the person:** what they feel, want, or fear. Features
   come after, as proof, and claim only what the product does.
-- **Tone is shown.** Reach it through details only an insider would know. "Made by
-  bakers, for bakers" announces a tone the copy should already have.
+- **Tone is shown.** Reach it through details this audience would recognize as true.
+  "Made by bakers, for bakers" announces a tone the copy should already have.
 - **Each language gets its own writing.** Start again from the idea, in words that
-  audience uses, and roast each language version; a translation carries over jokes,
-  rhythm, and loanwords that die there.
+  audience uses, and give all versions to the same critic; a translation carries over
+  jokes, rhythm, and loanwords that die there.
 - **A chosen direction settles the idea only.** Hold the drawing, motion, and lines to
   professional work in that medium; a rough sketch that won the choice is still rough.
 
@@ -90,4 +91,5 @@ read that changed it most, and any read still standing. The user's taste decides
 after that.
 
 When the user asks for a roast of their own work, run step 2 once, drop the reads the
-piece does not show, and return the rest. Change the work only when they ask.
+piece does not show, and return the rest, saying in one line what you dropped and why.
+Change the work only when they ask.
