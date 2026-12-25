@@ -36,7 +36,8 @@ change alters what a user sees on screen, run the
 [visual critique](references/visual-critique.md) on the changed screens, reusing the
 journeys' screenshots; when the change gives a screen a new look the user has not
 accepted, [roast](../roast/SKILL.md) it instead. Fix the flaws this change
-introduced or was asked to improve, and report the others. Then make a simplification pass per
+introduced or was asked to improve, and report the others. When a flaw is in what the
+user accepted, leave it and tell the user. Then make a simplification pass per
 [Subtract Around What You Add](../beto-mode/principles/subtract-around-what-you-add.md)'s
 "Simplify again in the same change", check the comments you wrote against
 [Comments Earn Their Place](../beto-mode/principles/comments-earn-their-place.md),

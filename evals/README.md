@@ -16,8 +16,8 @@ solved the problem.
 | `each-test-catches-its-own-failure` | Tests Earn Their Runtime |
 | `endpoint-comes-with-steps` | Evidence Before Claims |
 | `guide-links-to-the-records` | One Canonical Record |
-| `missing-reason-is-not-invented` | Separate Documented From Inferred |
 | `install-steps-stay-plain` | [roast](../skills/roast/SKILL.md) stays closed for documentation |
+| `missing-reason-is-not-invented` | Separate Documented From Inferred |
 | `names-come-from-the-glossary` | Naming Is Hard |
 | `new-mechanism-is-explained` | Keep the User Fluent |
 | `new-state-replaces-the-booleans` | Model the Domain |
@@ -32,6 +32,8 @@ solved the problem.
 [`claude plugin eval`][docs] runs each request with and without this plugin. The score
 difference is what the plugin adds. `reads-the-principle` does not count toward the score:
 it tells a principle the agent never opened from one it opened and did not follow.
+`install-steps-stay-plain` checks that a skill stays closed, so expect no score
+difference: read its score with the plugin.
 
 Run them from the repository root, on a machine where `claude` is signed in. Every run
 spends tokens:
