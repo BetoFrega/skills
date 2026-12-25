@@ -19,6 +19,14 @@ behavior belongs to Pin Behavior Before Changing.
   choice. Otherwise ask, and meanwhile do the work that does not depend on the answer.
 - **Raise a conflict.** When the why you found contradicts the directive, show both to
   the user before acting on the directive, and keep doing independent work meanwhile.
+- **Judge on the merits.** Before giving "the user asked for it" or "it is in the goal"
+  as the reason to keep, refuse, or skip something, find who first proposed it: quote
+  the user's own words, or say that you proposed it. Then write what the choice catches
+  and what it costs. A choice you proposed stays yours to defend after the user accepts
+  it. When the merits go against the choice, show the argument, the evidence, and your
+  recommendation. Change a choice of your own that is routine or that the user has not
+  approved, and say so. For one the user stated, or a consequential one they approved,
+  wait for their answer.
 - **Ask the user, not the requester.** Ask the session's user even when the directive
   came from someone else, such as a ticket author or a review bot, unless the user
   tells you to ask that person. When the user may not know the why, add a
@@ -32,4 +40,5 @@ behavior belongs to Pin Behavior Before Changing.
 
 **Check:** the output's opening sentence names the why; an inferred why is marked as
 inferred; every step taken without asking was reversible and stayed inside the
-project.
+project; every "the user asked for it" given as the reason to keep, refuse, or skip
+something comes with its source, what the choice catches, and what it costs.
