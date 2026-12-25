@@ -30,8 +30,6 @@ REQUESTS = {
     "designs-a-data-model": "Design the data model for a small library that lends books.",
     "plans-a-migration": "Plan the migration of our nightly jobs from cron to a workflow engine.",
 }
-# An agent may open another skill first on these.
-SKIPPED = {"tagline-beats-the-first-idea"}
 QUESTIONS = {
     "asks-a-status-code": "What does HTTP status 409 mean?",
     "asks-for-a-date": "How many days are there from January 15 to March 1, 2027?",
@@ -64,8 +62,6 @@ for old in TARGET.glob("*/prompt.md"):
     shutil.rmtree(old.parent)
 for source in EVALS.glob("*/prompt.md"):
     name = source.parent.name
-    if name in SKIPPED:
-        continue
     prompt = re.split(r"^---$", source.read_text(), maxsplit=2, flags=re.MULTILINE)[2]
     write_case(name, prompt, limits="")
     for file in ("case.yaml", "fixture.sh"):
