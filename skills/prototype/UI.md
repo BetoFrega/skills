@@ -31,7 +31,7 @@ Use one shared component, located with shared UI, fixed at bottom-center and vis
 ## Roast and hand over
 
 [Roast](../roast/SKILL.md) the variants before handing them over, all in the same
-dispatch, with screenshots at desktop and narrow widths. Remake each variant on its own
+dispatch. Remake each variant on its own
 idea and keep the variants different from one another.
 
 Give the user the URL and variant keys; allow combining parts from different variants.

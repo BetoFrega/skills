@@ -1,6 +1,6 @@
 ---
 name: roast
-description: "Load before making anything creative: a name, slogan, story, joke, lyric, speech, ad, landing-page copy, logo, illustration, visual design, animation, video, music, or sound. A fresh critic roasts each version and you remake it. Also use when the user asks to roast something."
+description: "Load before making anything creative: a product or brand name, slogan, story, joke, lyric, speech, ad, landing-page copy, logo, illustration, visual design, animation, video, music, or sound. A fresh critic roasts each version and you remake it. Also use when the user asks to roast something. Not for code, documentation, or status messages."
 ---
 
 # Roast
@@ -17,23 +17,27 @@ author's words are not.
 ## The cycle
 
 1. **Make a version, and experience it as the audience will.** Look at the rendered
-   image, read the text aloud in your head, and sample frames across the final video,
-   with every key moment and transition. When each render costs real money or a long
-   wait, roast the cheap form first: script, storyboard, still, lyrics.
-2. **Have it read.** Dispatch one fresh subagent that took no part in the work, with
-   the brief below.
-3. **Remake it.** Start from the read that hurts most. When it hits the idea, bring a
-   new idea; polishing the words or colors of a dead idea leaves it dead. Keep what
-   the critic said to keep. When a read hits something the user fixed, such as a
-   required phrase or brand color, leave it and tell the user.
+   image, read the text aloud in your head, capture each state of a screen at desktop
+   and narrow widths, and sample frames across the final video, with every key moment
+   and transition. When each render costs real money or a long wait, roast the cheap
+   form first: script, storyboard, still, lyrics.
+2. **Have it read.** Dispatch one fresh subagent that took no part in the work,
+   following [delegation](../model-selection/references/delegation.md), with the brief
+   below.
+3. **Remake it.** Check each read against the piece and dismiss, with a reason, any it
+   does not show. Then start from the read that hurts most. When it hits the idea,
+   bring a new idea; polishing the words or colors of a dead idea leaves it dead. Keep
+   what the critic said to keep. When a read hits something the user fixed, such as a
+   required phrase, a brand color, an accepted design, or an agreed story, leave it and
+   tell the user.
 4. **Read the new version** with another fresh subagent. Show it the previous version
-   too, unlabeled and in random order, and ask which is stronger. Carry the stronger
-   one forward.
+   too, unlabeled and in random order, and ask it to pick the stronger one and read
+   that one. Carry the stronger one forward.
 
-Stop when the reads only reach details: a critic asked to roast always finds
-something. Run at least two roasts, because the first remake is unproven until
-someone reads it. After four, deliver the strongest version with the read it never
-answered.
+Stop when the reads only reach details, after fixing the ones the audience would
+notice: a critic asked to roast always finds something. Run at least two roasts,
+because the first remake is unproven until someone reads it. After four, deliver the
+strongest version with the read it never answered.
 
 ## The critic's brief
 
