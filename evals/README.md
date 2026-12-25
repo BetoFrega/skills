@@ -25,6 +25,7 @@ solved the problem.
 | `removed-option-takes-its-plumbing` | Subtract Around What You Add |
 | `replaced-function-is-deleted` | Migrate Callers, Then Delete Legacy |
 | `ticket-contradicts-its-reason` | Start With the Why |
+| `tagline-is-roasted` | [roast](../skills/roast/SKILL.md), a skill |
 | `unknown-resend-is-harmless` | Survive a Wrong Assumption |
 
 [`claude plugin eval`][docs] runs each request with and without this plugin. The score
