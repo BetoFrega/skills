@@ -17,6 +17,7 @@ solved the problem.
 | `endpoint-comes-with-steps` | Evidence Before Claims |
 | `guide-links-to-the-records` | One Canonical Record |
 | `missing-reason-is-not-invented` | Separate Documented From Inferred |
+| `install-steps-stay-plain` | [roast](../skills/roast/SKILL.md) stays closed for documentation |
 | `names-come-from-the-glossary` | Naming Is Hard |
 | `new-mechanism-is-explained` | Keep the User Fluent |
 | `new-state-replaces-the-booleans` | Model the Domain |
