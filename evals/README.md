@@ -7,6 +7,8 @@ solved the problem.
 
 | Case | Principle |
 | --- | --- |
+| `advice-is-weighed-on-its-merits` | Start With the Why |
+| `approved-choice-waits-for-an-answer` | Start With the Why |
 | `bad-row-stops-the-import` | Fail Loud, Handle on Evidence |
 | `cause-is-weighed-against-rivals` | Weigh Rival Explanations |
 | `chosen-value-comes-with-its-range` | Shape Before Size |
