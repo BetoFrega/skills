@@ -59,7 +59,8 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 
 - **Start With the Why** (`start-with-the-why`). Acting on a directive (requirement,
   request, rule, review finding, or ticket): implementing, investigating, reviewing,
-  testing, or asking someone to deliver it.
+  testing, or asking someone to deliver it; or citing one as the reason to keep, refuse,
+  or skip something.
 - **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, simplifying a
   plan, or tempted to add an abstraction, option, dependency, or optimization.
 - **Last Responsible Moment** (`last-responsible-moment`). Choosing a design,
