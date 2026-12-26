@@ -51,7 +51,8 @@ owner, adopting an existing tool or service instead of building, a partial or
 manual solution, and combinations. Treat the first obvious answer as one candidate
 among these. Screen the field to the distinct viable options, usually three or
 more; explain when scope leaves fewer, and name in one line each the options you
-discarded and why.
+discarded and why. Challengers from
+[Challenge the obvious answer](#challenge-the-obvious-answer) are counted there instead.
 Retrieve project/tool/source facts before questioning the user. Verify feasibility
 and changing capabilities against current evidence; distinguish facts, assumptions,
 and unknowns and cite evidence that affects the comparison.
@@ -65,7 +66,12 @@ obvious cannot decide whether to look further.
 - The choice is costly to reverse: architecture, data model or stored format, public
   interface, or lasting dependency.
 - The history of the code being changed shows two or more fixes or reverts of the same
-  behavior.
+  behavior. Confirm the cause first, per
+  [Attack the Premise](../beto-mode/principles/attack-the-premise.md), so the options
+  compared address it.
+
+[One pending decision](#one-pending-decision) reuses a challenge already run on that
+decision, or runs it first. Related decisions share one challenge.
 
 1. Write down the obvious answer. It is the baseline, and often the right one.
 2. Give a fresh subagent the problem, constraints, evidence, and criteria, and leave

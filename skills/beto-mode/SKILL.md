@@ -155,8 +155,9 @@ in settled decisions or records.
 - Several viable alternatives, or the user asks for the next pending decision →
   `recommend`.
 - Choosing architecture, a data model, a public interface, or a lasting dependency, or
-  changing behavior already fixed or reverted twice, even when one answer looks
-  obvious → `recommend`, starting at its Challenge the obvious answer.
+  changing behavior already fixed or reverted twice once its cause is confirmed, even
+  when one answer looks obvious → `recommend`, starting at its Challenge the obvious
+  answer.
 - Approved decision to preserve → product or business, `consolidate`; architectural,
   `write-adr`.
 
