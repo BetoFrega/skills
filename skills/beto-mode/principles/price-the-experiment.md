@@ -8,9 +8,10 @@ business decision and proceeding with an adjustment path. Weigh time, tokens,
 attention, delay, execution, and expected rework; qualitative judgment is enough.
 
 - Uncertainty alone is not a reason to experiment: compare the options in text.
-- Build when the choice is costly to reverse, or when the options differ in something
-  text cannot predict, such as performance. Set the limit first: the smallest throwaway
-  that separates the options, and when to stop.
+- Build only when the answer could change the decision and the choice is costly to
+  reverse, or the options differ in something text cannot predict, such as performance.
+  Set the limit first: the smallest throwaway that separates the options, and when to
+  stop.
 - When the experiment loses, obtain the needed business choice, proceed within
   authorization, and preserve changeability.
 - Required correctness, security, and data-integrity verification stays proportional

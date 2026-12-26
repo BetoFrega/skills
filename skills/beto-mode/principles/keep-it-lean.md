@@ -28,8 +28,9 @@ when the next need arrives.
   different reasons stay apart: merging them couples changes that should be
   independent, for agents as for humans. Apply the same test to code, tests, and
   instructions.
-- **Write small needs yourself.** For a short, well-understood piece of behavior, write
-  it with its tests instead of adding a dependency. Keep maintained libraries for
+- **Write small needs yourself.** When the platform, the project, and its installed
+  dependencies do not already cover a short, well-understood piece of behavior, write it
+  with its tests instead of adding a dependency. Keep maintained libraries for
   security mechanisms, per [Security by Design](security-by-design.md), and for problems
   with many hidden cases, such as time zones or format parsing.
 - **No premature optimization.** In existing code, optimize after a measurement shows
