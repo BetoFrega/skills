@@ -63,6 +63,8 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
   or skip something.
 - **Keep It Lean** (`keep-it-lean`). Scoping a change, choosing a design, simplifying a
   plan, or tempted to add an abstraction, option, dependency, or optimization.
+- **Compute Where It's Cheap** (`compute-where-its-cheap`). Planning, writing, or
+  reviewing CPU-heavy work that grows with the data or runs often.
 - **Last Responsible Moment** (`last-responsible-moment`). Choosing a design,
   deciding whether to settle a choice now or later, or making or simplifying a plan that
   commits beyond the next increment.
