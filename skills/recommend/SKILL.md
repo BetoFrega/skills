@@ -87,7 +87,8 @@ cost, size, support, compatibility, maturity, adoption):
 
 1. Find evidence in this session and cite it inline. Memory is not evidence. When
    official docs are silent, search where the claim gets measured: issue trackers,
-   benchmarks, user reports; or run a quick experiment.
+   benchmarks, user reports; run a quick check; or build an experiment that
+   [Price the Experiment](../beto-mode/principles/price-the-experiment.md) justifies.
 2. Mark an item you still cannot check `(unverified: <check that would settle it>)`.
 3. For each unverified item, ask whether the preferred option would change if the
    claim were false. If it would, the item is a decisive gap: do not weigh it.
