@@ -28,4 +28,11 @@ when the next need arrives.
   different reasons stay apart: merging them couples changes that should be
   independent, for agents as for humans. Apply the same test to code, tests, and
   instructions.
-- **No premature optimization.** Optimize after a measurement shows the need.
+- **Write small needs yourself.** For a short, well-understood piece of behavior, write
+  it with its tests instead of adding a dependency. Keep maintained libraries for
+  security mechanisms, per [Security by Design](security-by-design.md), and for problems
+  with many hidden cases, such as time zones or format parsing.
+- **No premature optimization.** In existing code, optimize after a measurement shows
+  the need. A new computation has nothing to measure yet: when its expected load is
+  clearly heavy, estimate the volume and decide where it runs at design time, per
+  [Compute Where It's Cheap](compute-where-its-cheap.md).
