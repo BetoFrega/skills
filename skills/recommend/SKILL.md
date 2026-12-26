@@ -56,6 +56,34 @@ Retrieve project/tool/source facts before questioning the user. Verify feasibili
 and changing capabilities against current evidence; distinguish facts, assumptions,
 and unknowns and cite evidence that affects the comparison.
 
+## Challenge the obvious answer
+
+Run this when either test holds, however clear the answer looks. A model's first answer
+is its most probable one and reads as the right one, so its own sense that a problem is
+obvious cannot decide whether to look further.
+
+- The choice is costly to reverse: architecture, data model or stored format, public
+  interface, or lasting dependency.
+- The history of the code being changed shows two or more fixes or reverts of the same
+  behavior.
+
+1. Write down the obvious answer. It is the baseline, and often the right one.
+2. Give a fresh subagent the problem, constraints, evidence, and criteria, and leave
+   your answer out, following [delegation](../model-selection/references/delegation.md).
+   Ask for every structurally different approach it can find, pushing past the first
+   ones with each of these: invert an assumption the problem takes for granted, borrow
+   how another field solves it, remove the part that creates the problem. Without a
+   subagent, generate them yourself and say they were not independent.
+3. Keep a challenger only when it beats the baseline on a criterion that matters here,
+   such as cost, risk, or fit to a constraint, with the evidence required under
+   [Compare and recommend](#compare-and-recommend). Being new is not a criterion.
+4. Compare only the baseline and the challengers you kept, saying what each one gains
+   and costs. Instead of naming the discarded ones, write one line:
+   `Challenged: <n> approaches, <k> beat the obvious one.`
+
+When no challenger is kept, the baseline stands. The result changes no approval rule: a
+choice the user had to approve still goes to them.
+
 ## Resolve decisive gaps
 
 A gap is decisive if its answer could change the preferred option under the user's
