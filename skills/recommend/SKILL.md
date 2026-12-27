@@ -83,8 +83,8 @@ decision, or runs it first. Related decisions share one challenge.
 3. Keep a challenger only when it beats the baseline on a criterion that matters here,
    such as cost, risk, or fit to a constraint, with the evidence required under
    [Compare and recommend](#compare-and-recommend). Being new is not a criterion.
-4. Compare only the baseline and the challengers you kept, saying what each one gains
-   and costs. Instead of naming the discarded ones, write one line:
+4. Compare the baseline, any alternatives the user supplied, and the challengers you
+   kept, saying what each one gains and costs. Instead of naming the discarded ones, write one line:
    `Challenged: <n> approaches, <k> beat the obvious one.`
 
 When no challenger is kept, the baseline stands. The result changes no approval rule: a
