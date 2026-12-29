@@ -111,7 +111,7 @@ Each entry says when it applies. Files live at `principles/<name>.md`.
 - **Bound the Downside** (`bound-the-downside`). Comparing options, or about to take a
   step that neither a revert nor a flag flip would undo.
 - **Price the Experiment** (`price-the-experiment`). Tempted to prototype, spike, or
-  measure before deciding.
+  measure before deciding, or deciding something costly to reverse or hard to predict.
 - **Don't Spend Avoidable Time** (`dont-spend-avoidable-time`). Choosing between paths,
   sequencing work, deliberating longer than the next step needs, or about to run a
   test suite, benchmark, or other slow check.
