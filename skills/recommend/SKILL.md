@@ -51,8 +51,7 @@ owner, adopting an existing tool or service instead of building, a partial or
 manual solution, and combinations. Treat the first obvious answer as one candidate
 among these. Screen the field to the distinct viable options, usually three or
 more; explain when scope leaves fewer, and name in one line each the options you
-discarded and why. Challengers from
-[Challenge the obvious answer](#challenge-the-obvious-answer) are counted there instead.
+discarded and why.
 Retrieve project/tool/source facts before questioning the user. Verify feasibility
 and changing capabilities against current evidence; distinguish facts, assumptions,
 and unknowns and cite evidence that affects the comparison.
@@ -84,11 +83,12 @@ decision, or runs it first. Related decisions share one challenge.
    such as cost, risk, or fit to a constraint, with the evidence required under
    [Compare and recommend](#compare-and-recommend). Being new is not a criterion.
 4. Compare the baseline, any alternatives the user supplied, and the challengers you
-   kept, saying what each one gains and costs. Instead of naming the discarded ones, write one line:
-   `Challenged: <n> approaches, <k> beat the obvious one.`
+   kept, saying what each one gains and costs. Then name each discarded challenger in
+   one line, with the reason it lost.
 
-When no challenger is kept, the baseline stands. The result changes no approval rule: a
-choice the user had to approve still goes to them.
+When no challenger is kept, the baseline stands and the discarded ones are still
+listed. The result changes no approval rule: a choice the user had to approve still
+goes to them.
 
 ## Resolve decisive gaps
 
