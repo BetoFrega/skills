@@ -1,6 +1,6 @@
 {
   "name": "beto-frega-personal",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Beto Frega's personal global agent rules. Not meant for other users.",
   "author": { "name": "Beto Frega" },
   "homepage": "https://github.com/BetoFrega/skills",
