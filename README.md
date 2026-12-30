@@ -29,6 +29,10 @@ codex plugin marketplace add BetoFrega/skills
 codex plugin add beto-frega-skills@beto-frega-skills
 ```
 
+For the author's personal global rules, also add `beto-frega-personal@beto-frega-skills`,
+then trust its `SessionStart` hook in `/hooks`; Codex asks again after each update. Other
+users should not install it.
+
 Antigravity (App, CLI, and IDE share the install):
 
 ```sh
@@ -48,7 +52,7 @@ resume and compaction. While on, they route the session to `beto-mode` and give 
 memory file next to its transcript (or in the conversation's artifact directory in
 Antigravity). The Claude marketplace also lists `beto-frega-personal`, whose
 `SessionStart` hook injects the author's personal global rules into every Claude
-session; other users should not install it.
+and Codex session; other users should not install it.
 
 Skills are namespaced in Claude and Codex, for example `beto-frega-skills:grilling`.
 Agents receive a change to skills, agents, or hooks only after the plugin is updated
@@ -313,7 +317,7 @@ records.
   it denies opening, or marking ready, a PR that changes UI files when its body has no
   screenshots, and any PR whose body has no `Simplification:` line.
   It needs `python3`.
-- [personal/](personal/): the `beto-frega-personal` plugin and the canonical text of
+- [personal/](personal/): the `beto-frega-personal` plugin (Claude, Codex, Antigravity) and the canonical text of
   the author's global rules.
 - `.claude-plugin/`, `.codex-plugin/`, and `.agents/plugins/`: plugin and marketplace
   manifests for Claude and Codex. `.antigravity-plugin/` holds the Antigravity
