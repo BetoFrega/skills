@@ -63,4 +63,5 @@ if grep -q '^personal/' <<<"$changed" &&
   new_personal=$(next "$(jq -r "$personal_entry" "$market")")
   set_entry beto-frega-personal "$new_personal"
   set_version personal/.antigravity-plugin/plugin.json "$new_personal"
+  set_version personal/.codex-plugin/plugin.json "$new_personal"
 fi

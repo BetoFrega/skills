@@ -10,7 +10,7 @@ import unittest
 SCRIPT = Path(__file__).resolve().parents[1] / "bump-version.sh"
 ROOT = SCRIPT.parents[2]
 MARKET = ".claude-plugin/marketplace.json"
-PERSONAL = "personal/.antigravity-plugin/plugin.json"
+PERSONAL = ["personal/.antigravity-plugin/plugin.json", "personal/.codex-plugin/plugin.json"]
 SKILLS = [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".antigravity-plugin/plugin.json"]
 
 
@@ -19,7 +19,7 @@ class BumpVersion(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.repo = Path(folder.name)
-        for name in [MARKET, PERSONAL, *SKILLS]:
+        for name in [MARKET, *PERSONAL, *SKILLS]:
             (self.repo / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, self.repo / name)
         self.set_versions(skills="1.2.3", personal="0.5.6")
@@ -48,8 +48,8 @@ class BumpVersion(unittest.TestCase):
         (self.repo / name).write_text(json.dumps(manifest, indent=2) + "\n")
 
     def set_versions(self, skills, personal):
-        for name in [*SKILLS, PERSONAL]:
-            self.write(name, self.read(name) | {"version": personal if name == PERSONAL else skills})
+        for name in [*SKILLS, *PERSONAL]:
+            self.write(name, self.read(name) | {"version": personal if name in PERSONAL else skills})
         market = self.read(MARKET)
         for plugin in market["plugins"]:
             plugin["version"] = skills if plugin["name"] == "beto-frega-skills" else personal
@@ -65,7 +65,7 @@ class BumpVersion(unittest.TestCase):
         listed = {plugin["name"]: plugin["version"] for plugin in self.read(MARKET)["plugins"]}
         self.assertEqual(listed, {"beto-frega-skills": skills, "beto-frega-personal": personal})
         self.assertEqual([self.read(name)["version"] for name in SKILLS], [skills] * 3)
-        self.assertEqual(self.read(PERSONAL)["version"], personal)
+        self.assertEqual([self.read(name)["version"] for name in PERSONAL], [personal] * 2)
 
     def test_a_loaded_file_bumps_every_manifest_of_its_plugin(self):
         after = self.commit("skills/cart/SKILL.md")
